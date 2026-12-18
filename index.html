@@ -259,19 +259,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         margin: 0 !important;
         width: 215mm !important;
       }
-      body.standby-blur #print-modal {
+      body.standby-blur .tabular-nums {
         filter: none !important;
       }
     }
-    /* Standby Privacy Blur */
-    #app-shell, #trx-modal, #trx-detail-modal, #print-modal {
-      transition: filter 0.35s ease;
+    /* Standby Privacy Blur (Hanya Angka / Nominal) */
+    .tabular-nums, #trx-qty, #trx-harga, #trx-dp {
+      transition: filter 0.3s ease;
     }
-    body.standby-blur #app-shell,
-    body.standby-blur #trx-modal,
-    body.standby-blur #trx-detail-modal,
-    body.standby-blur #print-modal {
-      filter: blur(8px);
+    body.standby-blur #app-shell .tabular-nums,
+    body.standby-blur #trx-modal .tabular-nums,
+    body.standby-blur #trx-detail-modal .tabular-nums,
+    body.standby-blur #trx-qty,
+    body.standby-blur #trx-harga,
+    body.standby-blur #trx-dp {
+      filter: blur(6px);
       user-select: none;
     }
   </style>
@@ -494,7 +496,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
             <div>
               <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Daftar Pesanan</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Kelola transaksi, kirim tagihan WA, atau centang hingga 4 nota untuk cetak F4.</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Kelola transaksi, kirim tagihan WA, cetak kwitansi.</p>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-sm">
               <button id="btn-print-selected" onclick="openPrintModalMode3()" class="hidden inline-flex items-center gap-gutter-sm bg-light-inverse-surface hover:bg-light-on-surface text-light-inverse-on-surface px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
