@@ -300,6 +300,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- ==================== HALAMAN KEAMANAN / LOGIN ==================== -->
   <div id="login-screen" class="relative overflow-hidden min-h-[1024px] flex flex-col items-center justify-center p-6 bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="pointer-events-none absolute inset-0 z-[1]" style="background: radial-gradient(circle at center, rgba(247,250,248,0.88) 0%, rgba(247,250,248,0.45) 52%, rgba(247,250,248,0) 100%);"></div>
     <div class="relative z-10 w-full max-w-sm flex flex-col items-center gap-gutter-lg">
       <!-- Logo Berukuran Besar -->
       <div id="login-logo-box" class="w-32 h-32 rounded-xl bg-light-primary text-light-on-primary font-headline font-bold text-display-lg flex items-center justify-center shadow-xl overflow-hidden shrink-0">
@@ -422,6 +423,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <section id="tab-dashboard" class="flex flex-col gap-gutter-xl">
           <div id="dashboard-hero-vanta" class="relative overflow-hidden rounded-lg border border-light-outline-variant/60 bg-light-surface p-6 atelier-card">
+            <div class="pointer-events-none absolute inset-0 z-[1]" style="background: linear-gradient(90deg, rgba(247,250,248,0.92) 0%, rgba(247,250,248,0.62) 60%, rgba(247,250,248,0.25) 100%);"></div>
             <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
               <div>
                 <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Ringkasan Bisnis</h2>
@@ -436,73 +438,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- KPI CARDS -->
-          <div class="flex flex-col gap-gutter-md">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-primary/30 atelier-card flex flex-col justify-between gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-primary">Total Omzet</span>
-                  <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-chart-line text-sm" aria-hidden="true"></i>
+          <!-- KPI CARDS (1, 2, 2 Layout) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Kiri (1): Total Omzet setinggi 2 baris di kanan -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-6 border border-light-primary/30 atelier-card flex flex-col justify-between gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-primary">Total Omzet</span>
+                <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-chart-line text-base" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div>
+                <p id="stat-omzet" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-primary tabular-nums leading-tight">Rp 0</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1.5">Pemasukan + Piutang</p>
+              </div>
+            </article>
+
+            <!-- Kanan (2x2): 2 atas, 2 bawah dengan ukuran lebih ringkas -->
+            <div class="lg:col-span-2 grid grid-cols-2 gap-gutter-md h-full">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Total Pemasukan</span>
+                  <div class="w-8 h-8 rounded-DEFAULT bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-wallet text-xs" aria-hidden="true"></i>
                   </div>
                 </div>
                 <div>
-                  <p id="stat-omzet" class="font-headline text-headline-md text-light-primary tabular-nums">Rp 0</p>
-                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Pemasukan + Piutang</p>
+                  <p id="stat-pemasukan" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface tabular-nums leading-tight">Rp 0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Akumulasi DP &amp; Lunas</p>
                 </div>
               </article>
 
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Total Pemasukan</span>
-                  <div class="w-9 h-9 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-wallet text-sm" aria-hidden="true"></i>
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Total Piutang</span>
+                  <div class="w-8 h-8 rounded-DEFAULT bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-hand-holding-dollar text-xs" aria-hidden="true"></i>
                   </div>
                 </div>
                 <div>
-                  <p id="stat-pemasukan" class="font-headline text-headline-md text-light-on-surface tabular-nums">Rp 0</p>
-                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Akumulasi DP &amp; Lunas</p>
+                  <p id="stat-piutang" class="font-headline text-headline-md sm:text-headline-lg text-warning tabular-nums leading-tight">Rp 0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Sisa tagihan pelanggan</p>
                 </div>
               </article>
 
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Total Piutang</span>
-                  <div class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-hand-holding-dollar text-sm" aria-hidden="true"></i>
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Pesanan Aktif</span>
+                  <div class="w-8 h-8 rounded-DEFAULT bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-spinner text-xs" aria-hidden="true"></i>
                   </div>
                 </div>
                 <div>
-                  <p id="stat-piutang" class="font-headline text-headline-md text-warning tabular-nums">Rp 0</p>
-                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Sisa tagihan pelanggan</p>
-                </div>
-              </article>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Pesanan Aktif</span>
-                  <div class="w-9 h-9 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-spinner text-sm" aria-hidden="true"></i>
-                  </div>
-                </div>
-                <div>
-                  <p id="stat-aktif" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
-                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Antrian &amp; Dalam Proses</p>
+                  <p id="stat-aktif" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface tabular-nums leading-tight">0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Antrian &amp; Dalam Proses</p>
                 </div>
               </article>
 
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Transaksi Hari Ini</span>
-                  <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-calendar-day text-sm" aria-hidden="true"></i>
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Transaksi Hari Ini</span>
+                  <div class="w-8 h-8 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-calendar-day text-xs" aria-hidden="true"></i>
                   </div>
                 </div>
                 <div>
-                  <p id="stat-hari-ini" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
-                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Pesanan masuk hari ini</p>
+                  <p id="stat-hari-ini" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface tabular-nums leading-tight">0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Pesanan masuk hari ini</p>
                 </div>
               </article>
             </div>
@@ -1159,19 +1161,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function initVantaNet() {
       if (typeof VANTA === 'undefined' || !VANTA.NET || prefersReducedMotion()) return;
+      const isMobile = window.innerWidth < 640;
       const vantaOpts = {
         mouseControls: true,
         touchControls: true,
         gyroControls: false,
-        minHeight: 160.00,
+        minHeight: isMobile ? Math.max(700, window.innerHeight) : 200.00,
         minWidth: 200.00,
         scale: 1.00,
         scaleMobile: 1.00,
-        color: 0x005C55,
+        color: 0x0F766E,
         backgroundColor: 0xF7FAF8,
-        points: 9.00,
-        maxDistance: 21.00,
-        spacing: 18.00,
+        points: isMobile ? 6.00 : 9.00,
+        maxDistance: isMobile ? 16.00 : 20.00,
+        spacing: isMobile ? 22.00 : 19.00,
         showDots: true
       };
       try {
@@ -1183,7 +1186,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       try {
         const dashHeroEl = document.getElementById('dashboard-hero-vanta');
         if (dashHeroEl && !vantaDashboardInstance) {
-          vantaDashboardInstance = VANTA.NET(Object.assign({ el: dashHeroEl }, vantaOpts, { points: 8.00, maxDistance: 19.00, spacing: 19.00 }));
+          vantaDashboardInstance = VANTA.NET(Object.assign({ el: dashHeroEl }, vantaOpts, { minHeight: 140.00, points: isMobile ? 5.00 : 8.00, maxDistance: 18.00, spacing: 20.00 }));
         }
       } catch (e) {}
     }
