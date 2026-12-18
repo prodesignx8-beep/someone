@@ -1,0 +1,1889 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SOMEONE - Manajemen Jasa &amp; Pesanan</title>
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#005C55">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SOMEONE">
+  <!-- Dynamic SVG Icon & Web App Manifest via Script -->
+  <link id="pwa-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 512 512&#39;%3E%3Crect width=&#39;512&#39; height=&#39;512&#39; rx=&#39;100&#39; fill=&#39;%23005C55&#39;/%3E%3Ctext x=&#39;50%25&#39; y=&#39;54%25&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;%23A3FAEF&#39; font-family=&#39;sans-serif&#39; font-weight=&#39;bold&#39; font-size=&#39;280&#39;%3ES%3C/text%3E%3C/svg%3E">
+  <link id="apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 512 512&#39;%3E%3Crect width=&#39;512&#39; height=&#39;512&#39; rx=&#39;100&#39; fill=&#39;%23005C55&#39;/%3E%3Ctext x=&#39;50%25&#39; y=&#39;54%25&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;%23A3FAEF&#39; font-family=&#39;sans-serif&#39; font-weight=&#39;bold&#39; font-size=&#39;280&#39;%3ES%3C/text%3E%3C/svg%3E">
+  <!-- Tailwind CSS + Design System Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#075985',
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#A3FAEF',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E6E1',
+        'light-on-secondary-container': '#4A6864',
+        'light-tertiary': '#734700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#945D00',
+        'light-on-tertiary-container': '#FFE6CC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E5E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#80D5CB',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <!-- Google Fonts: Space Grotesk, Instrument Sans, Space Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- html2pdf.js untuk ekspor PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background-color: #F7FAF8;
+      color: #181C1C;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F4F3; }
+    ::-webkit-scrollbar-thumb { background: #BDC9C6; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6E7977; }
+    /* Soft Atelier Card Shadow */
+    .atelier-card {
+      box-shadow: 0 1px 3px rgba(24, 28, 28, 0.04), 0 8px 24px -8px rgba(0, 92, 85, 0.06);
+    }
+    /* Print Container & Presisi Kertas F4 (215mm x 330mm) */
+    #print-sheet-wrapper {
+      background: #EBEFED;
+      padding: 16px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .a4-page {
+      width: 215mm;
+      min-height: 330mm;
+      background: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      position: relative;
+      color: #0f172a;
+    }
+    .a4-page.single-mode {
+      min-height: auto;
+      height: auto;
+    }
+    .a4-grid-2x2 {
+      width: 215mm;
+      height: 329mm;
+      padding: 6mm 8mm;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      box-sizing: border-box;
+    }
+    .receipt-cell {
+      width: 100%;
+      flex: 1;
+      padding: 6mm 4mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: none;
+      border-bottom: 1.5px dashed #64748b;
+      overflow: hidden;
+      background: #fff;
+    }
+    .receipt-cell:last-child {
+      border-bottom: none;
+    }
+    .a5-single {
+      width: 215mm;
+      min-height: auto;
+      height: auto;
+      padding: 10mm 12mm;
+      box-sizing: border-box;
+      border-bottom: none;
+    }
+    /* CSS @media print presisi tinggi F4 */
+    @media print {
+      @page {
+        size: 215mm 330mm;
+        margin: 0mm;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #print-modal, #print-sheet-wrapper, #print-area, #print-area * {
+        visibility: visible !important;
+      }
+      #print-modal {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #print-modal-inner {
+        box-shadow: none !important;
+        max-width: none !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-sheet-wrapper {
+        background: #fff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      .a4-page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 215mm !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased bg-light-surface text-light-on-surface font-body">
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-gutter-sm pointer-events-none"></div>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loading-overlay" class="fixed inset-0 bg-light-scrim/40 z-50 hidden items-center justify-center">
+    <div class="bg-light-surface-container-lowest rounded-lg px-6 py-5 shadow-xl border border-light-outline-variant/60 flex items-center gap-gutter-md">
+      <div class="w-5 h-5 border-2 border-light-primary border-t-transparent rounded-full animate-spin"></div>
+      <span id="loading-text" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Menghubungkan ke server...</span>
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN KEAMANAN / LOGIN ==================== -->
+  <div id="login-screen" class="min-h-[1024px] flex flex-col items-center justify-center p-6 bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-sm flex flex-col items-center gap-gutter-lg">
+      <!-- Logo Berukuran Besar -->
+      <div id="login-logo-box" class="w-32 h-32 rounded-xl bg-light-primary text-light-on-primary font-headline font-bold text-display-lg flex items-center justify-center shadow-xl overflow-hidden shrink-0">
+        S
+      </div>
+      <div class="text-center">
+        <h1 id="login-brand-name" class="font-headline text-headline-lg text-light-on-surface tracking-tight">SOMEONE</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Masukkan kode keamanan untuk melanjutkan</p>
+      </div>
+
+      <form id="form-login" onsubmit="handleLogin(event); return false;" novalidate class="w-full bg-light-surface-container-lowest rounded-lg p-6 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="login-username" class="font-label text-label-md text-light-on-surface-variant">Username</label>
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-user absolute left-3.5 text-light-on-surface-variant text-xs pointer-events-none" aria-hidden="true"></i>
+            <input id="login-username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();handleLogin(event);}" placeholder="Masukkan username" class="w-full pl-10 pr-4 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="login-password" class="font-label text-label-md text-light-on-surface-variant">Password</label>
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-lock absolute left-3.5 text-light-on-surface-variant text-xs pointer-events-none" aria-hidden="true"></i>
+            <input id="login-password" type="password" autocomplete="current-password" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();handleLogin(event);}" placeholder="Masukkan password" class="w-full pl-10 pr-10 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            <button type="button" onclick="toggleLoginPassword()" aria-label="Tampilkan atau sembunyikan password" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface">
+              <i id="login-eye-icon" class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error" role="alert" class="hidden px-3 py-2 rounded-DEFAULT bg-light-error-container text-light-on-error-container font-label text-label-sm text-center">
+          Username atau password salah.
+        </p>
+
+        <button type="button" onclick="handleLogin(event)" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary hover:bg-light-primary-container text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+          <i class="fa-solid fa-right-to-bracket text-xs" aria-hidden="true"></i>
+          <span>Masuk</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LAYOUT UTAMA -->
+  <div id="app-shell" class="hidden min-h-[1024px] flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- SIDEBAR (PC / Desktop) -->
+    <aside class="hidden md:flex md:flex-col md:w-64 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 fixed inset-y-0 left-0 z-30" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-5 border-b border-light-surface-container flex items-center gap-gutter-md">
+        <div id="sidebar-logo-box" class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary font-headline font-bold flex items-center justify-center text-title-lg shadow-sm overflow-hidden shrink-0">
+          S
+        </div>
+        <div class="overflow-hidden">
+          <h1 id="sidebar-brand-name" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight truncate">SOMEONE</h1>
+          <p id="sidebar-brand-owner" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">MUFLICHUN</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-4 flex flex-col gap-gutter-xs" aria-label="Navigasi utama">
+        <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change bg-light-primary text-light-on-primary shadow-sm">
+          <i class="fa-solid fa-chart-pie w-5 text-center" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </button>
+        <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+          <i class="fa-solid fa-file-invoice-dollar w-5 text-center" aria-hidden="true"></i>
+          <span>Daftar Pesanan</span>
+        </button>
+        <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+          <i class="fa-solid fa-sliders w-5 text-center" aria-hidden="true"></i>
+          <span>Pengaturan Instansi</span>
+        </button>
+
+        <div class="pt-4 mt-2 border-t border-light-surface-container">
+          <button onclick="openTransactionModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full flex items-center justify-center gap-gutter-sm px-4 py-3 rounded-md font-label text-label-lg bg-light-secondary-container text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <i class="fa-solid fa-circle-plus text-sm" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Catat Pesanan Baru</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="p-4 border-t border-light-surface-container flex flex-col gap-gutter-sm">
+        <button id="btn-install-pwa-desktop" onclick="triggerInstallPWA()" class="hidden w-full flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Install Aplikasi
+        </button>
+        <button onclick="refreshAllData()" class="w-full flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <i class="fa-solid fa-rotate" aria-hidden="true"></i> Sinkronkan Data
+        </button>
+        <button onclick="logoutApp()" class="w-full flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-error-container/50 hover:bg-light-error-container text-light-on-error-container font-label text-label-md transition-colors duration-state-change">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i> Kunci Aplikasi
+        </button>
+      </div>
+    </aside>
+
+    <!-- HEADER MOBILE -->
+    <header class="md:hidden bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 py-3 sticky top-0 z-30 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div id="mobile-logo-box" class="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary font-headline font-bold flex items-center justify-center text-title-md overflow-hidden shrink-0">
+          S
+        </div>
+        <div>
+          <h1 id="mobile-brand-name" class="font-headline text-title-md text-light-on-surface leading-tight">SOMEONE</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Manajemen Jasa &amp; Pesanan</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-install-pwa-mobile" onclick="triggerInstallPWA()" class="hidden px-3 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md">
+          <i class="fa-solid fa-download mr-1" aria-hidden="true"></i> Install
+        </button>
+        <button onclick="refreshAllData()" aria-label="Sinkronkan Data" class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container">
+          <i class="fa-solid fa-rotate text-sm" aria-hidden="true"></i>
+        </button>
+        <button onclick="logoutApp()" aria-label="Kunci Aplikasi" class="w-9 h-9 rounded-DEFAULT bg-light-error-container/60 text-light-on-error-container flex items-center justify-center hover:bg-light-error-container">
+          <i class="fa-solid fa-lock text-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 md:ml-64 pb-24 md:pb-12">
+      <div class="max-w-7xl mx-auto p-4 md:p-8">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Ringkasan Bisnis</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Pantau pemasukan, piutang, dan pesanan aktif hari ini.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button onclick="openTransactionModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm bg-light-primary hover:bg-light-primary-container text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Pesanan Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Total Pemasukan</span>
+                <div class="w-9 h-9 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-wallet text-sm" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div>
+                <p id="stat-pemasukan" class="font-headline text-headline-md text-light-on-surface tabular-nums">Rp 0</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Akumulasi DP &amp; Lunas</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Total Piutang</span>
+                <div class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-hand-holding-dollar text-sm" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div>
+                <p id="stat-piutang" class="font-headline text-headline-md text-warning tabular-nums">Rp 0</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Sisa tagihan pelanggan</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Pesanan Aktif</span>
+                <div class="w-9 h-9 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-spinner text-sm" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div>
+                <p id="stat-aktif" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Antrian &amp; Dalam Proses</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Transaksi Hari Ini</span>
+                <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-calendar-day text-sm" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div>
+                <p id="stat-hari-ini" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Pesanan masuk hari ini</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- TRANSAKSI TERBARU -->
+          <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 atelier-card overflow-hidden">
+            <div class="px-6 py-4 border-b border-light-surface-container flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">5 Transaksi Terbaru</h3>
+              <button onclick="switchTab(&#39;transaksi&#39;)" class="font-label text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">Lihat Semua →</button>
+            </div>
+            <div id="dashboard-recent-list" class="divide-y divide-light-surface-container"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: DAFTAR TRANSAKSI ==================== -->
+        <section id="tab-transaksi" class="hidden flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Daftar Pesanan</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Kelola transaksi, kirim tagihan WA, atau centang hingga 4 nota untuk cetak F4.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="btn-print-selected" onclick="openPrintModalMode3()" class="hidden inline-flex items-center gap-gutter-sm bg-light-inverse-surface hover:bg-light-on-surface text-light-inverse-on-surface px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-print text-xs" aria-hidden="true"></i> Cetak 4 Nota Terpilih (<span id="selected-count">0</span>/4)
+              </button>
+              <button onclick="openTransactionModal()" class="inline-flex items-center gap-gutter-sm bg-light-primary hover:bg-light-primary-container text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Pesanan Baru
+              </button>
+            </div>
+          </div>
+
+          <!-- FILTER & SEARCH BAR -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+            <div class="relative md:col-span-2 flex items-center">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-light-on-surface-variant text-xs pointer-events-none" aria-hidden="true"></i>
+              <input id="filter-search" type="text" oninput="renderTransactions()" placeholder="Cari nama pelanggan, ID, atau jenis jasa..." class="w-full pl-10 pr-4 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            </div>
+            <input id="filter-date" type="date" onchange="renderTransactions()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            <select id="filter-status" onchange="renderTransactions()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+              <option value>Semua Status Bayar</option>
+              <option value="Lunas">Lunas</option>
+              <option value="DP">DP</option>
+              <option value="Belum Bayar">Belum Bayar</option>
+            </select>
+          </div>
+
+          <!-- INFO CETAK BATCH -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs font-body text-body-sm text-light-on-surface-variant px-1">
+            <span id="trx-summary-count">Menampilkan 0 transaksi</span>
+            <span>Tips: Centang kotak di kiri hingga 4 transaksi untuk mode <strong class="font-semibold text-light-on-surface">Cetak 4 Kwitansi Berbeda</strong>.</span>
+          </div>
+
+          <!-- TABEL DESKTOP -->
+          <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="hidden lg:block bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 atelier-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant/70 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th scope="col" class="p-4 w-12 text-center">Pilih</th>
+                    <th scope="col" class="p-4">ID &amp; Tanggal</th>
+                    <th scope="col" class="p-4">Pelanggan</th>
+                    <th scope="col" class="p-4">Jasa / Pesanan</th>
+                    <th scope="col" class="p-4 text-right">Total &amp; Sisa</th>
+                    <th scope="col" class="p-4 text-center">Status</th>
+                    <th scope="col" class="p-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="trx-table-body" class="divide-y divide-light-surface-container font-body text-body-md"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- KARTU MOBILE -->
+          <div id="trx-card-list" class="lg:hidden flex flex-col gap-gutter-sm"></div>
+        </section>
+
+        <!-- ==================== TAB 3: PENGATURAN INSTANSI ==================== -->
+        <section id="tab-pengaturan" class="hidden max-w-3xl flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Pengaturan Instansi</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Data ini otomatis tampil sebagai kop surat &amp; tanda tangan di seluruh cetakan nota/kwitansi.</p>
+          </div>
+
+          <form id="form-settings" onsubmit="handleSaveSettings(event)" class="bg-light-surface-container-lowest rounded-lg p-6 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md pb-4 border-b border-light-surface-container">
+              <div id="preview-settings-logo" class="w-16 h-16 rounded-lg bg-light-primary text-light-on-primary font-headline font-bold text-headline-md flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                S
+              </div>
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface" id="preview-settings-name">SOMEONE</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Pratinjau identitas instansi pada nota</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="set-nama" class="font-label text-label-md text-light-on-surface-variant">Nama Instansi / Usaha</label>
+                <input id="set-nama" type="text" required class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="set-owner" class="font-label text-label-md text-light-on-surface-variant">Atas Nama / Pemilik (TTD)</label>
+                <input id="set-owner" type="text" required class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="set-hp" class="font-label text-label-md text-light-on-surface-variant">Nomor HP / WhatsApp</label>
+                <input id="set-hp" type="text" required class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="set-logo" class="font-label text-label-md text-light-on-surface-variant">Logo Instansi (URL atau Unggah Foto)</label>
+                <div class="flex items-center gap-gutter-xs">
+                  <input id="set-logo" type="text" oninput="previewLogoFromInput()" placeholder="https://contoh.com/logo.png atau unggah foto" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+                  <input id="set-logo-file" type="file" accept="image/*" class="hidden" onchange="handleLogoFileUpload(event)">
+                  <button type="button" onclick="document.getElementById(&#39;set-logo-file&#39;).click()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                    <i class="fa-solid fa-upload text-xs" aria-hidden="true"></i>
+                    <span>Unggah Foto</span>
+                  </button>
+                  <button id="btn-clear-logo" type="button" onclick="clearLogo()" title="Hapus Logo" aria-label="Hapus Logo" class="hidden shrink-0 w-10 h-10 rounded-md bg-light-error-container hover:bg-light-error text-light-on-error-container hover:text-light-on-error flex items-center justify-center transition-colors duration-state-change">
+                    <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="set-alamat" class="font-label text-label-md text-light-on-surface-variant">Alamat Lengkap</label>
+              <textarea id="set-alamat" rows="2" required class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary"></textarea>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="set-catatan" class="font-label text-label-md text-light-on-surface-variant">Catatan Kaki Nota / Kwitansi</label>
+              <input id="set-catatan" type="text" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button type="submit" class="inline-flex items-center gap-gutter-sm bg-light-primary hover:bg-light-primary-container text-light-on-primary px-6 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-floppy-disk text-xs" aria-hidden="true"></i> Simpan Pengaturan
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- BOTTOM NAVIGATION (Mobile) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-light-surface-container-lowest border-t border-light-outline-variant/60 z-30 flex items-center justify-around px-2 py-2 shadow-lg" aria-label="Navigasi seluler">
+      <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn-mob flex flex-col items-center gap-1 px-3 py-1 rounded-md text-light-primary">
+        <i class="fa-solid fa-chart-pie text-base" aria-hidden="true"></i>
+        <span class="font-label text-label-sm">Dashboard</span>
+      </button>
+      <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn-mob flex flex-col items-center gap-1 px-3 py-1 rounded-md text-light-on-surface-variant">
+        <i class="fa-solid fa-file-invoice-dollar text-base" aria-hidden="true"></i>
+        <span class="font-label text-label-sm">Pesanan</span>
+      </button>
+      <button onclick="openTransactionModal()" aria-label="Catat Pesanan Baru" class="flex flex-col items-center justify-center -mt-6 w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg border-4 border-light-surface">
+        <i class="fa-solid fa-plus text-lg" aria-hidden="true"></i>
+      </button>
+      <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn-mob flex flex-col items-center gap-1 px-3 py-1 rounded-md text-light-on-surface-variant">
+        <i class="fa-solid fa-gear text-base" aria-hidden="true"></i>
+        <span class="font-label text-label-sm">Pengaturan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL FORM INPUT / EDIT TRANSAKSI ==================== -->
+  <div id="trx-modal" class="fixed inset-0 bg-light-scrim/50 z-40 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-light-surface-container-lowest rounded-lg w-full max-w-xl shadow-2xl border border-light-outline-variant/60 overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-light-primary text-light-on-primary flex items-center justify-between">
+        <h3 id="trx-modal-title" class="font-headline text-title-lg">Catat Pesanan Baru</h3>
+        <button onclick="closeTransactionModal()" aria-label="Tutup modal" class="w-8 h-8 rounded-DEFAULT hover:bg-light-primary-container flex items-center justify-center transition-colors duration-state-change">
+          <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
+        </button>
+      </div>
+      <form id="form-trx" onsubmit="handleSaveTransaction(event)" class="p-6 flex flex-col gap-gutter-md max-h-[819px] overflow-y-auto" data-stitch-vh="max-h-[819px]===max-h-[80vh]">
+        <input type="hidden" id="trx-is-edit" value="false">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="trx-id" class="font-label text-label-md text-light-on-surface-variant">ID Transaksi (Otomatis)</label>
+            <input id="trx-id" type="text" readonly placeholder="Otomatis dibuat sistem" class="w-full px-3.5 py-2 bg-light-surface-container border border-light-outline-variant rounded-md font-mono text-mono-sm text-light-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="trx-tanggal" class="font-label text-label-md text-light-on-surface-variant">Tanggal *</label>
+            <input id="trx-tanggal" type="date" required class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="trx-nama" class="font-label text-label-md text-light-on-surface-variant">Nama Pelanggan *</label>
+            <input id="trx-nama" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="trx-hp" class="font-label text-label-md text-light-on-surface-variant">No. HP / WhatsApp</label>
+            <input id="trx-hp" type="text" placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="trx-jasa" class="font-label text-label-md text-light-on-surface-variant">Jenis Jasa / Pesanan *</label>
+          <input id="trx-jasa" type="text" required placeholder="Contoh: Cetak Banner / Servis / Jahit" class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="trx-deskripsi" class="font-label text-label-md text-light-on-surface-variant">Deskripsi / Detail Pesanan</label>
+          <textarea id="trx-deskripsi" rows="2" placeholder="Ukuran, warna, catatan khusus..." class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm bg-light-surface-container-low p-4 rounded-md border border-light-outline-variant/60">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="trx-qty" class="font-label text-label-sm text-light-on-surface-variant">Qty</label>
+            <input id="trx-qty" type="number" min="1" value="1" oninput="calculateTrx()" required class="w-full px-3 py-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT font-label text-label-lg tabular-nums">
+          </div>
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <label for="trx-harga" class="font-label text-label-sm text-light-on-surface-variant">Harga Satuan (Rp)</label>
+            <input id="trx-harga" type="number" min="0" value="0" oninput="calculateTrx()" required class="w-full px-3 py-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT font-label text-label-lg tabular-nums">
+          </div>
+          <div>
+            <span class="block font-label text-label-sm text-light-primary mb-1">Total Harga</span>
+            <div id="trx-total-display" class="font-headline text-title-md text-light-on-surface py-1 tabular-nums">Rp 0</div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="trx-dp" class="font-label text-label-sm text-light-on-surface-variant">DP / Bayar (Rp)</label>
+            <input id="trx-dp" type="number" min="0" value="0" oninput="calculateTrx()" class="w-full px-3 py-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT font-label text-label-lg tabular-nums">
+          </div>
+          <div>
+            <span class="block font-label text-label-sm text-warning mb-1">Sisa Tagihan</span>
+            <div id="trx-sisa-display" class="font-headline text-title-md text-warning py-1 tabular-nums">Rp 0</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">Status Pembayaran (Auto)</span>
+            <div id="trx-status-bayar-badge" class="px-3.5 py-2 bg-light-error-container text-light-on-error-container rounded-md font-label text-label-md text-center">
+              Belum Bayar
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="trx-status-pesanan" class="font-label text-label-md text-light-on-surface-variant">Status Pesanan</label>
+            <select id="trx-status-pesanan" class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="Antrian">Antrian</option>
+              <option value="Proses">Proses</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Diambil">Diambil</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-3 flex items-center justify-end gap-gutter-sm border-t border-light-surface-container">
+          <button type="button" onclick="closeTransactionModal()" class="px-4 py-2.5 rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">Batal</button>
+          <button type="submit" class="px-6 py-2.5 rounded-md font-label text-label-lg bg-light-primary hover:bg-light-primary-container text-light-on-primary shadow-sm transition-colors duration-state-change">Simpan Pesanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DETAIL TRANSAKSI ==================== -->
+  <div id="trx-detail-modal" class="fixed inset-0 bg-light-scrim/50 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeTransactionDetailModal()">
+    <div class="bg-light-surface-container-lowest rounded-lg w-full max-w-lg shadow-2xl border border-light-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-4 border-b border-light-surface-container flex items-center justify-between gap-gutter-sm">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary" id="detail-id">INV-000</span>
+          <h3 class="font-headline text-title-lg text-light-on-surface">Detail Transaksi</h3>
+        </div>
+        <button type="button" onclick="closeTransactionDetailModal()" aria-label="Tutup detail transaksi" class="w-8 h-8 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-gutter-md">
+        <!-- Status & Tanggal -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-body text-body-sm">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+            <span id="detail-tanggal">-</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span id="detail-status-pesanan" class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container">Antrian</span>
+            <span id="detail-status-bayar" class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-success-container text-on-success-container">Lunas</span>
+          </div>
+        </div>
+
+        <!-- Info Pelanggan -->
+        <div class="bg-light-surface-container-low rounded-md p-4 border border-light-outline-variant/50 flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Pelanggan</span>
+          <p id="detail-nama" class="font-headline text-title-md text-light-on-surface">-</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1.5">
+            <i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>
+            <span id="detail-hp">-</span>
+          </p>
+        </div>
+
+        <!-- Rincian Pesanan -->
+        <div class="bg-light-surface-container-low rounded-md p-4 border border-light-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Rincian Jasa / Pesanan</span>
+          <p id="detail-jasa" class="font-label text-label-lg text-light-on-surface">-</p>
+          <p id="detail-deskripsi" class="font-body text-body-sm text-light-on-surface-variant">-</p>
+          <p id="detail-qty-harga" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums mt-1">-</p>
+        </div>
+
+        <!-- Ringkasan Pembayaran -->
+        <div class="grid grid-cols-3 gap-gutter-sm bg-light-surface-container-low p-4 rounded-md border border-light-outline-variant/50">
+          <div>
+            <span class="block font-label text-label-sm text-light-on-surface-variant">Total Harga</span>
+            <span id="detail-total" class="font-headline text-title-md text-light-on-surface tabular-nums">Rp 0</span>
+          </div>
+          <div>
+            <span class="block font-label text-label-sm text-light-primary">DP / Dibayar</span>
+            <span id="detail-dp" class="font-headline text-title-md text-light-primary tabular-nums">Rp 0</span>
+          </div>
+          <div>
+            <span class="block font-label text-label-sm text-warning">Sisa Tagihan</span>
+            <span id="detail-sisa" class="font-headline text-title-md text-warning tabular-nums">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Aksi Cepat -->
+        <div class="pt-3 border-t border-light-surface-container flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" onclick="detailPrint()" class="px-3.5 py-2 rounded-md bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface font-label text-label-md transition-colors duration-state-change flex items-center gap-1.5">
+              <i class="fa-solid fa-print text-xs" aria-hidden="true"></i> Cetak Nota
+            </button>
+            <button type="button" onclick="detailWA()" class="px-3.5 py-2 rounded-md bg-success-container hover:bg-success hover:text-on-success text-on-success-container font-label text-label-md transition-colors duration-state-change flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Kirim WA
+            </button>
+            <button type="button" onclick="detailEdit()" class="px-3.5 py-2 rounded-md bg-info-container hover:bg-info hover:text-on-info text-on-info-container font-label text-label-md transition-colors duration-state-change flex items-center gap-1.5">
+              <i class="fa-solid fa-pen text-xs" aria-hidden="true"></i> Edit
+            </button>
+          </div>
+          <button type="button" onclick="closeTransactionDetailModal()" class="px-4 py-2 rounded-md font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CETAK & EKSPOR PDF ==================== -->
+  <div id="print-modal" class="fixed inset-0 bg-light-scrim/70 z-50 hidden items-start justify-center p-2 md:p-6 overflow-y-auto">
+    <div id="print-modal-inner" class="bg-light-surface-container-lowest rounded-lg w-full max-w-5xl shadow-2xl overflow-hidden my-auto">
+      <!-- Toolbar Kontrol (Tidak Ikut Tercetak) -->
+      <div class="no-print px-5 py-4 bg-light-inverse-surface text-light-inverse-on-surface flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <i class="fa-solid fa-print text-light-inverse-primary text-lg" aria-hidden="true"></i>
+          <div>
+            <h3 class="font-headline text-title-md">Preview Cetak Nota &amp; Kwitansi (F4)</h3>
+            <p class="font-body text-body-sm text-light-outline-variant">Ukuran F4 (215×330mm) dengan jeda antar kwitansi.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Mode Selector -->
+          <div class="flex bg-light-on-surface p-1 rounded-md font-label text-label-md">
+            <button onclick="setPrintMode(1)" id="pmode-1" class="px-3 py-1.5 rounded-DEFAULT transition-colors bg-light-primary text-light-on-primary">1 Nota A5</button>
+            <button onclick="setPrintMode(2)" id="pmode-2" class="px-3 py-1.5 rounded-DEFAULT transition-colors text-light-outline-variant hover:text-light-inverse-on-surface">4 Kwitansi Sama</button>
+            <button onclick="setPrintMode(3)" id="pmode-3" class="px-3 py-1.5 rounded-DEFAULT transition-colors text-light-outline-variant hover:text-light-inverse-on-surface">4 Berbeda</button>
+          </div>
+          <button onclick="executePrint()" class="px-4 py-2 rounded-md bg-info hover:opacity-90 text-on-info font-label text-label-md flex items-center gap-1.5">
+            <i class="fa-solid fa-print" aria-hidden="true"></i> Cetak Langsung
+          </button>
+          <button onclick="downloadPDF()" class="px-4 py-2 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-md flex items-center gap-1.5">
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download PDF
+          </button>
+          <button onclick="sharePDFToWA()" class="px-4 py-2 rounded-md bg-success hover:opacity-90 text-on-success font-label text-label-md flex items-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Share PDF WA
+          </button>
+          <button onclick="closePrintModal()" aria-label="Tutup preview cetak" class="w-8 h-8 rounded-DEFAULT bg-light-on-surface hover:bg-light-error text-light-inverse-on-surface flex items-center justify-center">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Area Preview Kertas F4 -->
+      <div id="print-sheet-wrapper">
+        <div id="print-area" class="a4-page">
+          <!-- Dirender secara dinamis oleh JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APLIKASI ==================== -->
+  <script>
+    // Safe Storage Helpers (mencegah SecurityError pada iframe sandboxed)
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+    function safeGetSession(key) {
+      try { return sessionStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetSession(key, val) {
+      try { sessionStorage.setItem(key, val); } catch (e) {}
+    }
+
+    // ==================== KEAMANAN / LOGIN ====================
+    const AUTH_USER = 'admin';
+    const AUTH_PASS = '1212';
+
+    function showLoginGate(isLoggedIn) {
+      const loginEl = document.getElementById('login-screen');
+      const shellEl = document.getElementById('app-shell');
+      if (isLoggedIn) {
+        loginEl.classList.add('hidden');
+        loginEl.classList.remove('flex');
+        shellEl.classList.remove('hidden');
+        shellEl.classList.add('flex');
+      } else {
+        shellEl.classList.add('hidden');
+        shellEl.classList.remove('flex');
+        loginEl.classList.remove('hidden');
+        loginEl.classList.add('flex');
+      }
+    }
+
+    function checkAuthOnLoad() {
+      const isAuthed = safeGetSession('someone_auth') === 'true';
+      showLoginGate(isAuthed);
+    }
+
+    function handleLogin(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const user = document.getElementById('login-username').value.trim().toLowerCase();
+      const pass = document.getElementById('login-password').value.trim();
+      const errEl = document.getElementById('login-error');
+
+      if (!user || !pass) {
+        errEl.innerText = 'Masukkan username dan password.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (user === AUTH_USER && pass === AUTH_PASS) {
+        errEl.classList.add('hidden');
+        safeSetSession('someone_auth', 'true');
+        showLoginGate(true);
+        showToast('Selamat datang kembali, ' + AUTH_USER + '!');
+      } else {
+        errEl.innerText = 'Username atau password salah.';
+        errEl.classList.remove('hidden');
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-password').focus();
+      }
+    }
+
+    function toggleLoginPassword() {
+      const input = document.getElementById('login-password');
+      const icon = document.getElementById('login-eye-icon');
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      icon.classList.toggle('fa-eye', !isPassword);
+      icon.classList.toggle('fa-eye-slash', isPassword);
+    }
+
+    function logoutApp() {
+      safeSetSession('someone_auth', '');
+      document.getElementById('form-login').reset();
+      document.getElementById('login-error').classList.add('hidden');
+      showLoginGate(false);
+      showToast('Aplikasi dikunci.', 'info');
+    }
+
+    // State Global
+    let appSettings = JSON.parse(safeGetStorage('someone_settings')) || {
+      Nama_Instansi: 'SOMEONE',
+      Atas_Nama: 'MUFLICHUN',
+      No_HP: '085225109223',
+      Alamat: 'BAKALANKRAPYAK RT 03 RW 03 KALIWUNGU KUDUS',
+      Logo_URL: '',
+      Catatan_Kaki: 'Terima kasih atas kepercayaan Anda.'
+    };
+    let allTransactions = [];
+    let selectedPrintIds = []; // Maksimal 4 ID untuk Mode 3
+    let activeSinglePrintTrx = null;
+    let currentPrintMode = 1;
+    let deferredPrompt = null;
+    // Deteksi apakah berjalan di dalam Google Apps Script
+    const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      initPWA();
+      applySettingsToUI();
+      checkAuthOnLoad();
+      document.getElementById('trx-tanggal').value = getTodayDate();
+      refreshAllData();
+    });
+
+    // ==================== PWA MANIFEST & INSTALLER ====================
+    function initPWA() {
+      const iconSvg = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23005C55'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23A3FAEF' font-family='sans-serif' font-weight='bold' font-size='280'%3E${encodeURIComponent((appSettings.Nama_Instansi || 'S')[0].toUpperCase())}%3C/text%3E%3C/svg%3E`;
+      const manifest = {
+        name: appSettings.Nama_Instansi + ' - Manajemen Jasa & Pesanan',
+        short_name: appSettings.Nama_Instansi || 'SOMEONE',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#F7FAF8',
+        theme_color: '#005C55',
+        icons: [{ src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+      };
+      try {
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(blob);
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestURL;
+        document.head.appendChild(link);
+      } catch (e) {}
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('btn-install-pwa-desktop').classList.remove('hidden');
+        document.getElementById('btn-install-pwa-mobile').classList.remove('hidden');
+      });
+    }
+
+    function triggerInstallPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+          document.getElementById('btn-install-pwa-desktop').classList.add('hidden');
+          document.getElementById('btn-install-pwa-mobile').classList.add('hidden');
+        });
+      } else {
+        showToast('Gunakan menu browser "Tambahkan ke Layar Utama" / "Install App".', 'info');
+      }
+    }
+
+    // ==================== HELPER FORMAT & TERBILANG ====================
+    function formatRupiah(num) {
+      return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+    }
+    function getTodayDate() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+    function formatTanggalIndo(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${parts[2]} ${bulan[parseInt(parts[1], 10) - 1] || parts[1]} ${parts[0]}`;
+    }
+    function terbilang(nilai) {
+      nilai = Math.floor(Math.abs(Number(nilai) || 0));
+      const huruf = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
+      let temp = '';
+      if (nilai < 12) temp = ' ' + huruf[nilai];
+      else if (nilai < 20) temp = terbilang(nilai - 10) + ' Belas';
+      else if (nilai < 100) temp = terbilang(Math.floor(nilai / 10)) + ' Puluh' + terbilang(nilai % 10);
+      else if (nilai < 200) temp = ' Seratus' + terbilang(nilai - 100);
+      else if (nilai < 1000) temp = terbilang(Math.floor(nilai / 100)) + ' Ratus' + terbilang(nilai % 100);
+      else if (nilai < 2000) temp = ' Seribu' + terbilang(nilai - 1000);
+      else if (nilai < 1000000) temp = terbilang(Math.floor(nilai / 1000)) + ' Ribu' + terbilang(nilai % 1000);
+      else if (nilai < 1000000000) temp = terbilang(Math.floor(nilai / 1000000)) + ' Juta' + terbilang(nilai % 1000000);
+      return temp.trim();
+    }
+    function terbilangRupiah(angka) {
+      const hasil = terbilang(angka);
+      return hasil ? hasil + ' Rupiah' : 'Nol Rupiah';
+    }
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-success text-on-success' : type === 'error' ? 'bg-light-error text-light-on-error' : 'bg-light-inverse-surface text-light-inverse-on-surface';
+      el.className = `${bg} px-4 py-3 rounded-md shadow-lg font-label text-label-md flex items-center gap-gutter-sm pointer-events-auto transition-opacity`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}" aria-hidden="true"></i><span>${escapeHtml(msg)}</span>`;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+    function setLoading(show, text = 'Memproses...') {
+      const overlay = document.getElementById('loading-overlay');
+      document.getElementById('loading-text').innerText = text;
+      overlay.classList.toggle('hidden', !show);
+      overlay.classList.toggle('flex', show);
+    }
+
+    // ==================== NAVIGASI TAB ====================
+    function switchTab(tab) {
+      ['dashboard', 'transaksi', 'pengaturan'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.className = active
+          ? 'nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change bg-light-primary text-light-on-primary shadow-sm'
+          : 'nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface';
+      });
+      document.querySelectorAll('.nav-btn-mob').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.classList.toggle('text-light-primary', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== SINKRONISASI DATA ====================
+    function refreshAllData() {
+      if (!isGAS) {
+        allTransactions = JSON.parse(safeGetStorage('someone_demo_trx')) || [
+          {
+            ID_Transaksi: 'INV-20261218-001',
+            Tanggal: getTodayDate(),
+            Nama_Pelanggan: 'Ahmad Fauzi',
+            No_HP_Pelanggan: '081234567890',
+            Jenis_Jasa_Pesanan: 'Cetak Banner 3x1m',
+            Deskripsi_Detail: 'Finishing mata ayam 4 sudut',
+            Qty: 2,
+            Harga_Satuan: 75000,
+            Total_Harga: 150000,
+            DP_Bayar: 150000,
+            Sisa_Tagihan: 0,
+            Status_Pembayaran: 'Lunas',
+            Status_Pesanan: 'Selesai'
+          },
+          {
+            ID_Transaksi: 'INV-20261218-002',
+            Tanggal: getTodayDate(),
+            Nama_Pelanggan: 'Siti Aminah',
+            No_HP_Pelanggan: '085678901234',
+            Jenis_Jasa_Pesanan: 'Undangan Pernikahan Softcover',
+            Deskripsi_Detail: 'Kertas Jasmine 210gsm + Plastik OPP',
+            Qty: 200,
+            Harga_Satuan: 2500,
+            Total_Harga: 500000,
+            DP_Bayar: 250000,
+            Sisa_Tagihan: 250000,
+            Status_Pembayaran: 'DP',
+            Status_Pesanan: 'Proses'
+          },
+          {
+            ID_Transaksi: 'INV-20261217-003',
+            Tanggal: getTodayDate(),
+            Nama_Pelanggan: 'Bengkel Maju Jaya',
+            No_HP_Pelanggan: '082134567899',
+            Jenis_Jasa_Pesanan: 'Nota Rangkap 2 NCR',
+            Deskripsi_Detail: '10 Buku ukuran 1/4 folio, tinta biru',
+            Qty: 10,
+            Harga_Satuan: 35000,
+            Total_Harga: 350000,
+            DP_Bayar: 0,
+            Sisa_Tagihan: 350000,
+            Status_Pembayaran: 'Belum Bayar',
+            Status_Pesanan: 'Antrian'
+          }
+        ];
+        renderAll();
+        return;
+      }
+      setLoading(true, 'Menyinkronkan Google Sheets...');
+      google.script.run
+        .withSuccessHandler(res => {
+          setLoading(false);
+          if (res.status === 'success') {
+            appSettings = res.settings;
+            safeSetStorage('someone_settings', JSON.stringify(appSettings));
+            allTransactions = res.transactions || [];
+            applySettingsToUI();
+            renderAll();
+          } else {
+            showToast(res.message, 'error');
+          }
+        })
+        .withFailureHandler(err => {
+          setLoading(false);
+          showToast('Gagal memuat data: ' + err, 'error');
+        })
+        .getInitialData();
+    }
+
+    function renderLogoBoxes(logoUrl) {
+      const initial = (appSettings.Nama_Instansi || 'S')[0].toUpperCase();
+      const logoHtml = logoUrl
+        ? `<img src="${escapeHtml(logoUrl)}" alt="Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerText='${initial}'">`
+        : initial;
+      document.getElementById('sidebar-logo-box').innerHTML = logoHtml;
+      document.getElementById('mobile-logo-box').innerHTML = logoHtml;
+      document.getElementById('preview-settings-logo').innerHTML = logoHtml;
+      const loginLogo = document.getElementById('login-logo-box');
+      if (loginLogo) loginLogo.innerHTML = logoHtml;
+      const clearBtn = document.getElementById('btn-clear-logo');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !logoUrl);
+    }
+
+    function previewLogoFromInput() {
+      const val = document.getElementById('set-logo').value.trim();
+      renderLogoBoxes(val);
+    }
+
+    function clearLogo() {
+      document.getElementById('set-logo').value = '';
+      const fileInput = document.getElementById('set-logo-file');
+      if (fileInput) fileInput.value = '';
+      renderLogoBoxes('');
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Pilih file gambar yang valid (PNG, JPG, WebP).', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 256;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/png', 0.9);
+          document.getElementById('set-logo').value = dataUrl;
+          renderLogoBoxes(dataUrl);
+          showToast('Foto logo dimuat! Klik Simpan Pengaturan untuk menyimpan.', 'info');
+        };
+        img.onerror = function() {
+          showToast('Gagal membaca file gambar.', 'error');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applySettingsToUI() {
+      renderLogoBoxes(appSettings.Logo_URL);
+      document.getElementById('sidebar-brand-name').innerText = appSettings.Nama_Instansi;
+      document.getElementById('sidebar-brand-owner').innerText = appSettings.Atas_Nama;
+      document.getElementById('mobile-brand-name').innerText = appSettings.Nama_Instansi;
+      document.getElementById('preview-settings-name').innerText = appSettings.Nama_Instansi;
+      const loginBrand = document.getElementById('login-brand-name');
+      if (loginBrand) loginBrand.innerText = appSettings.Nama_Instansi;
+      document.getElementById('set-nama').value = appSettings.Nama_Instansi || '';
+      document.getElementById('set-owner').value = appSettings.Atas_Nama || '';
+      document.getElementById('set-hp').value = appSettings.No_HP || '';
+      document.getElementById('set-logo').value = appSettings.Logo_URL || '';
+      document.getElementById('set-alamat').value = appSettings.Alamat || '';
+      document.getElementById('set-catatan').value = appSettings.Catatan_Kaki || '';
+    }
+
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      const newSet = {
+        Nama_Instansi: document.getElementById('set-nama').value.trim(),
+        Atas_Nama: document.getElementById('set-owner').value.trim(),
+        No_HP: document.getElementById('set-hp').value.trim(),
+        Logo_URL: document.getElementById('set-logo').value.trim(),
+        Alamat: document.getElementById('set-alamat').value.trim(),
+        Catatan_Kaki: document.getElementById('set-catatan').value.trim()
+      };
+      if (!isGAS) {
+        appSettings = newSet;
+        safeSetStorage('someone_settings', JSON.stringify(appSettings));
+        applySettingsToUI();
+        showToast('Pengaturan disimpan secara lokal!');
+        return;
+      }
+      setLoading(true, 'Menyimpan pengaturan...');
+      google.script.run
+        .withSuccessHandler(res => {
+          setLoading(false);
+          if (res.status === 'success') {
+            appSettings = res.settings;
+            safeSetStorage('someone_settings', JSON.stringify(appSettings));
+            applySettingsToUI();
+            showToast(res.message);
+          } else showToast(res.message, 'error');
+        })
+        .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+        .saveSettings(newSet);
+    }
+
+    // ==================== RENDER DASHBOARD & DAFTAR TRANSAKSI ====================
+    function renderAll() {
+      renderDashboard();
+      renderTransactions();
+    }
+
+    function renderDashboard() {
+      const today = getTodayDate();
+      let pemasukan = 0, piutang = 0, aktif = 0, hariIni = 0;
+      allTransactions.forEach(t => {
+        pemasukan += Number(t.DP_Bayar) || 0;
+        piutang += Number(t.Sisa_Tagihan) || 0;
+        if (t.Status_Pesanan === 'Antrian' || t.Status_Pesanan === 'Proses') aktif++;
+        if (t.Tanggal === today) hariIni++;
+      });
+      document.getElementById('stat-pemasukan').innerText = formatRupiah(pemasukan);
+      document.getElementById('stat-piutang').innerText = formatRupiah(piutang);
+      document.getElementById('stat-aktif').innerText = aktif;
+      document.getElementById('stat-hari-ini').innerText = hariIni;
+
+      const recentEl = document.getElementById('dashboard-recent-list');
+      const recent = allTransactions.slice(0, 5);
+      if (recent.length === 0) {
+        recentEl.innerHTML = `<div class="p-8 text-center font-body text-body-md text-light-on-surface-variant">Belum ada transaksi tercatat.</div>`;
+        return;
+      }
+      recentEl.innerHTML = recent.map(t => `
+        <div role="button" tabindex="0" onclick="openTransactionDetail('${escapeHtml(t.ID_Transaksi)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTransactionDetail('${escapeHtml(t.ID_Transaksi)}');}" class="px-6 py-4 flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low/80 active:bg-light-surface-container transition-colors duration-state-change cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+          <div class="min-w-0">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <p class="font-body text-title-md text-light-on-surface">${escapeHtml(t.Nama_Pelanggan)}</p>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">${escapeHtml(t.ID_Transaksi)}</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">${escapeHtml(t.Jenis_Jasa_Pesanan)} &bull; ${formatTanggalIndo(t.Tanggal)}</p>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <div class="text-right">
+              <p class="font-headline text-title-md text-light-on-surface tabular-nums">${formatRupiah(t.Total_Harga)}</p>
+              <span class="inline-block px-2.5 py-0.5 rounded-full font-label text-label-sm mt-1 ${badgeBayarClass(t.Status_Pembayaran)}">${escapeHtml(t.Status_Pembayaran)}</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-light-on-surface-variant/60" aria-hidden="true"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function badgeBayarClass(status) {
+      if (status === 'Lunas') return 'bg-success-container text-on-success-container';
+      if (status === 'DP') return 'bg-warning-container text-on-warning-container';
+      return 'bg-light-error-container text-light-on-error-container';
+    }
+
+    function getFilteredTransactions() {
+      const q = document.getElementById('filter-search').value.toLowerCase().trim();
+      const date = document.getElementById('filter-date').value;
+      const status = document.getElementById('filter-status').value;
+      return allTransactions.filter(t => {
+        const matchQ = !q || t.Nama_Pelanggan.toLowerCase().includes(q) || t.ID_Transaksi.toLowerCase().includes(q) || t.Jenis_Jasa_Pesanan.toLowerCase().includes(q);
+        const matchDate = !date || t.Tanggal === date;
+        const matchStatus = !status || t.Status_Pembayaran === status;
+        return matchQ && matchDate && matchStatus;
+      });
+    }
+
+    function toggleSelectPrint(id) {
+      if (selectedPrintIds.includes(id)) {
+        selectedPrintIds = selectedPrintIds.filter(x => x !== id);
+      } else {
+        if (selectedPrintIds.length >= 4) {
+          showToast('Maksimal 4 transaksi untuk cetak 4 baris F4.', 'error');
+          renderTransactions();
+          return;
+        }
+        selectedPrintIds.push(id);
+      }
+      updateSelectedButton();
+    }
+
+    function updateSelectedButton() {
+      const btn = document.getElementById('btn-print-selected');
+      document.getElementById('selected-count').innerText = selectedPrintIds.length;
+      btn.classList.toggle('hidden', selectedPrintIds.length === 0);
+    }
+
+    function renderTransactions() {
+      const list = getFilteredTransactions();
+      document.getElementById('trx-summary-count').innerText = `Menampilkan ${list.length} transaksi`;
+      updateSelectedButton();
+      const tbody = document.getElementById('trx-table-body');
+      const cards = document.getElementById('trx-card-list');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-10 text-center font-body text-body-md text-light-on-surface-variant">Tidak ada data transaksi yang sesuai.</td></tr>`;
+        cards.innerHTML = `<div class="bg-light-surface-container-lowest rounded-lg p-8 text-center font-body text-body-md text-light-on-surface-variant border border-light-outline-variant/60">Tidak ada data transaksi.</div>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(t => {
+        const checked = selectedPrintIds.includes(t.ID_Transaksi) ? 'checked' : '';
+        return `
+        <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+          <td class="p-4 text-center">
+            <input type="checkbox" ${checked} onchange="toggleSelectPrint('${t.ID_Transaksi}')" aria-label="Pilih ${escapeHtml(t.ID_Transaksi)}" class="w-4 h-4 rounded-sm accent-light-primary cursor-pointer">
+          </td>
+          <td class="p-4">
+            <div class="font-mono text-mono-sm text-light-on-surface">${escapeHtml(t.ID_Transaksi)}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant mt-0.5">${formatTanggalIndo(t.Tanggal)}</div>
+          </td>
+          <td class="p-4">
+            <div class="font-body text-title-md text-light-on-surface">${escapeHtml(t.Nama_Pelanggan)}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(t.No_HP_Pelanggan || '-')}</div>
+          </td>
+          <td class="p-4">
+            <div class="font-label text-label-lg text-light-on-surface">${escapeHtml(t.Jenis_Jasa_Pesanan)}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${t.Qty} &times; ${formatRupiah(t.Harga_Satuan)}</div>
+          </td>
+          <td class="p-4 text-right">
+            <div class="font-headline text-title-md text-light-on-surface tabular-nums">${formatRupiah(t.Total_Harga)}</div>
+            <div class="font-label text-label-sm tabular-nums ${t.Sisa_Tagihan > 0 ? 'text-warning' : 'text-success'}">
+              ${t.Sisa_Tagihan > 0 ? 'Sisa: ' + formatRupiah(t.Sisa_Tagihan) : 'Lunas'}
+            </div>
+          </td>
+          <td class="p-4 text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeBayarClass(t.Status_Pembayaran)}">${escapeHtml(t.Status_Pembayaran)}</span>
+            <div class="font-body text-body-sm text-light-on-surface-variant mt-1">${escapeHtml(t.Status_Pesanan)}</div>
+          </td>
+          <td class="p-4 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <button onclick="openPrintModalSingle('${t.ID_Transaksi}')" title="Cetak Nota" aria-label="Cetak Nota" class="w-8 h-8 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface-variant transition-colors duration-state-change"><i class="fa-solid fa-print text-xs" aria-hidden="true"></i></button>
+              <button onclick="sendWhatsApp('${t.ID_Transaksi}')" title="Kirim WA" aria-label="Kirim WhatsApp" class="w-8 h-8 rounded-DEFAULT bg-success-container hover:bg-success hover:text-on-success text-on-success-container transition-colors duration-state-change"><i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i></button>
+              <button onclick="editTransaction('${t.ID_Transaksi}')" title="Edit" aria-label="Edit Pesanan" class="w-8 h-8 rounded-DEFAULT bg-info-container hover:bg-info hover:text-on-info text-on-info-container transition-colors duration-state-change"><i class="fa-solid fa-pen text-xs" aria-hidden="true"></i></button>
+              <button onclick="deleteTrx('${t.ID_Transaksi}')" title="Hapus" aria-label="Hapus Pesanan" class="w-8 h-8 rounded-DEFAULT bg-light-error-container hover:bg-light-error hover:text-light-on-error text-light-on-error-container transition-colors duration-state-change"><i class="fa-solid fa-trash text-xs" aria-hidden="true"></i></button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      cards.innerHTML = list.map(t => {
+        const checked = selectedPrintIds.includes(t.ID_Transaksi) ? 'checked' : '';
+        return `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <input type="checkbox" ${checked} onchange="toggleSelectPrint('${t.ID_Transaksi}')" class="mt-1 w-4 h-4 rounded-sm accent-light-primary">
+              <div>
+                <h4 class="font-body text-title-md text-light-on-surface">${escapeHtml(t.Nama_Pelanggan)}</h4>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant">${escapeHtml(t.ID_Transaksi)} &bull; ${formatTanggalIndo(t.Tanggal)}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeBayarClass(t.Status_Pembayaran)}">${escapeHtml(t.Status_Pembayaran)}</span>
+          </div>
+          <div class="flex items-center justify-between bg-light-surface-container-low p-3 rounded-md">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">${escapeHtml(t.Jenis_Jasa_Pesanan)}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${t.Qty} &times; ${formatRupiah(t.Harga_Satuan)} &bull; ${escapeHtml(t.Status_Pesanan)}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-headline text-title-md text-light-on-surface tabular-nums">${formatRupiah(t.Total_Harga)}</p>
+              <p class="font-label text-label-sm tabular-nums ${t.Sisa_Tagihan > 0 ? 'text-warning' : 'text-success'}">${t.Sisa_Tagihan > 0 ? 'Sisa ' + formatRupiah(t.Sisa_Tagihan) : 'Lunas'}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button onclick="openPrintModalSingle('${t.ID_Transaksi}')" class="px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface font-label text-label-md"><i class="fa-solid fa-print mr-1" aria-hidden="true"></i> Cetak</button>
+            <button onclick="sendWhatsApp('${t.ID_Transaksi}')" class="px-3 py-1.5 rounded-DEFAULT bg-success-container text-on-success-container font-label text-label-md"><i class="fa-brands fa-whatsapp mr-1" aria-hidden="true"></i> WA</button>
+            <button onclick="editTransaction('${t.ID_Transaksi}')" aria-label="Edit" class="px-3 py-1.5 rounded-DEFAULT bg-info-container text-on-info-container font-label text-label-md"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+            <button onclick="deleteTrx('${t.ID_Transaksi}')" aria-label="Hapus" class="px-3 py-1.5 rounded-DEFAULT bg-light-error-container text-light-on-error-container font-label text-label-md"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    // ==================== MODAL DETAIL TRANSAKSI ====================
+    let activeDetailId = null;
+
+    function openTransactionDetail(id) {
+      const t = allTransactions.find(x => x.ID_Transaksi === id);
+      if (!t) return;
+      activeDetailId = t.ID_Transaksi;
+      document.getElementById('detail-id').innerText = t.ID_Transaksi;
+      document.getElementById('detail-tanggal').innerText = formatTanggalIndo(t.Tanggal);
+      document.getElementById('detail-status-pesanan').innerText = t.Status_Pesanan || '-';
+      const bayarEl = document.getElementById('detail-status-bayar');
+      bayarEl.innerText = t.Status_Pembayaran || '-';
+      bayarEl.className = `px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeBayarClass(t.Status_Pembayaran)}`;
+
+      document.getElementById('detail-nama').innerText = t.Nama_Pelanggan || '-';
+      document.getElementById('detail-hp').innerText = t.No_HP_Pelanggan || 'Tidak ada nomor HP';
+      document.getElementById('detail-jasa').innerText = t.Jenis_Jasa_Pesanan || '-';
+      document.getElementById('detail-deskripsi').innerText = t.Deskripsi_Detail || 'Tidak ada deskripsi tambahan.';
+      document.getElementById('detail-qty-harga').innerText = `${t.Qty} × ${formatRupiah(t.Harga_Satuan)}`;
+      document.getElementById('detail-total').innerText = formatRupiah(t.Total_Harga);
+      document.getElementById('detail-dp').innerText = formatRupiah(t.DP_Bayar);
+      document.getElementById('detail-sisa').innerText = formatRupiah(t.Sisa_Tagihan);
+
+      const modal = document.getElementById('trx-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTransactionDetailModal() {
+      const modal = document.getElementById('trx-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeDetailId = null;
+    }
+
+    function detailPrint() {
+      const id = activeDetailId;
+      closeTransactionDetailModal();
+      if (id) openPrintModalSingle(id);
+    }
+
+    function detailWA() {
+      if (activeDetailId) sendWhatsApp(activeDetailId);
+    }
+
+    function detailEdit() {
+      const id = activeDetailId;
+      closeTransactionDetailModal();
+      if (id) editTransaction(id);
+    }
+
+    // ==================== CRUD TRANSAKSI ====================
+    function openTransactionModal() {
+      document.getElementById('trx-modal-title').innerText = 'Catat Pesanan Baru';
+      document.getElementById('trx-is-edit').value = 'false';
+      document.getElementById('trx-id').value = '';
+      document.getElementById('trx-tanggal').value = getTodayDate();
+      document.getElementById('trx-nama').value = '';
+      document.getElementById('trx-hp').value = '';
+      document.getElementById('trx-jasa').value = '';
+      document.getElementById('trx-deskripsi').value = '';
+      document.getElementById('trx-qty').value = 1;
+      document.getElementById('trx-harga').value = 0;
+      document.getElementById('trx-dp').value = 0;
+      document.getElementById('trx-status-pesanan').value = 'Antrian';
+      calculateTrx();
+      const modal = document.getElementById('trx-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function editTransaction(id) {
+      const t = allTransactions.find(x => x.ID_Transaksi === id);
+      if (!t) return;
+      document.getElementById('trx-modal-title').innerText = 'Edit Pesanan ' + t.ID_Transaksi;
+      document.getElementById('trx-is-edit').value = 'true';
+      document.getElementById('trx-id').value = t.ID_Transaksi;
+      document.getElementById('trx-tanggal').value = t.Tanggal;
+      document.getElementById('trx-nama').value = t.Nama_Pelanggan;
+      document.getElementById('trx-hp').value = t.No_HP_Pelanggan;
+      document.getElementById('trx-jasa').value = t.Jenis_Jasa_Pesanan;
+      document.getElementById('trx-deskripsi').value = t.Deskripsi_Detail;
+      document.getElementById('trx-qty').value = t.Qty;
+      document.getElementById('trx-harga').value = t.Harga_Satuan;
+      document.getElementById('trx-dp').value = t.DP_Bayar;
+      document.getElementById('trx-status-pesanan').value = t.Status_Pesanan;
+      calculateTrx();
+      const modal = document.getElementById('trx-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTransactionModal() {
+      const modal = document.getElementById('trx-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function calculateTrx() {
+      const qty = Number(document.getElementById('trx-qty').value) || 0;
+      const harga = Number(document.getElementById('trx-harga').value) || 0;
+      const dp = Number(document.getElementById('trx-dp').value) || 0;
+      const total = qty * harga;
+      const sisa = Math.max(0, total - dp);
+      document.getElementById('trx-total-display').innerText = formatRupiah(total);
+      document.getElementById('trx-sisa-display').innerText = formatRupiah(sisa);
+      const badge = document.getElementById('trx-status-bayar-badge');
+      if (total > 0 && sisa === 0) {
+        badge.innerText = 'Lunas';
+        badge.className = 'px-3.5 py-2 bg-success-container text-on-success-container rounded-md font-label text-label-md text-center';
+      } else if (dp > 0 && sisa > 0) {
+        badge.innerText = 'DP';
+        badge.className = 'px-3.5 py-2 bg-warning-container text-on-warning-container rounded-md font-label text-label-md text-center';
+      } else {
+        badge.innerText = 'Belum Bayar';
+        badge.className = 'px-3.5 py-2 bg-light-error-container text-light-on-error-container rounded-md font-label text-label-md text-center';
+      }
+    }
+
+    function handleSaveTransaction(e) {
+      e.preventDefault();
+      const isEdit = document.getElementById('trx-is-edit').value === 'true';
+      const payload = {
+        ID_Transaksi: document.getElementById('trx-id').value,
+        Tanggal: document.getElementById('trx-tanggal').value,
+        Nama_Pelanggan: document.getElementById('trx-nama').value.trim(),
+        No_HP_Pelanggan: document.getElementById('trx-hp').value.trim(),
+        Jenis_Jasa_Pesanan: document.getElementById('trx-jasa').value.trim(),
+        Deskripsi_Detail: document.getElementById('trx-deskripsi').value.trim(),
+        Qty: Number(document.getElementById('trx-qty').value) || 1,
+        Harga_Satuan: Number(document.getElementById('trx-harga').value) || 0,
+        DP_Bayar: Number(document.getElementById('trx-dp').value) || 0,
+        Status_Pesanan: document.getElementById('trx-status-pesanan').value
+      };
+      if (!isGAS) {
+        const total = payload.Qty * payload.Harga_Satuan;
+        const sisa = Math.max(0, total - payload.DP_Bayar);
+        payload.Total_Harga = total;
+        payload.Sisa_Tagihan = sisa;
+        payload.Status_Pembayaran = (total > 0 && sisa === 0) ? 'Lunas' : (payload.DP_Bayar > 0 ? 'DP' : 'Belum Bayar');
+        if (isEdit) {
+          allTransactions = allTransactions.map(x => x.ID_Transaksi === payload.ID_Transaksi ? payload : x);
+        } else {
+          payload.ID_Transaksi = 'INV-' + payload.Tanggal.replace(/-/g, '') + '-' + String(allTransactions.length + 1).padStart(3, '0');
+          allTransactions.unshift(payload);
+        }
+        safeSetStorage('someone_demo_trx', JSON.stringify(allTransactions));
+        closeTransactionModal();
+        renderAll();
+        showToast('Disimpan (Mode Demo Lokal)');
+        return;
+      }
+      setLoading(true, isEdit ? 'Memperbarui transaksi...' : 'Menyimpan pesanan baru...');
+      google.script.run
+        .withSuccessHandler(res => {
+          setLoading(false);
+          if (res.status === 'success') {
+            allTransactions = res.transactions;
+            closeTransactionModal();
+            renderAll();
+            showToast(res.message);
+          } else showToast(res.message, 'error');
+        })
+        .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+        .saveTransaction(payload, isEdit);
+    }
+
+    function deleteTrx(id) {
+      if (!confirm('Hapus transaksi ' + id + ' secara permanen?')) return;
+      if (!isGAS) {
+        allTransactions = allTransactions.filter(x => x.ID_Transaksi !== id);
+        selectedPrintIds = selectedPrintIds.filter(x => x !== id);
+        safeSetStorage('someone_demo_trx', JSON.stringify(allTransactions));
+        renderAll();
+        showToast('Transaksi dihapus (Demo)');
+        return;
+      }
+      setLoading(true, 'Menghapus transaksi...');
+      google.script.run
+        .withSuccessHandler(res => {
+          setLoading(false);
+          if (res.status === 'success') {
+            allTransactions = res.transactions;
+            selectedPrintIds = selectedPrintIds.filter(x => x !== id);
+            renderAll();
+            showToast(res.message);
+          } else showToast(res.message, 'error');
+        })
+        .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+        .deleteTransaction(id);
+    }
+
+    // ==================== KIRIM WHATSAPP ====================
+    function sendWhatsApp(id) {
+      const t = allTransactions.find(x => x.ID_Transaksi === id);
+      if (!t) return;
+      let hp = String(t.No_HP_Pelanggan || '').replace(/[^0-9]/g, '');
+      if (hp.startsWith('0')) hp = '62' + hp.slice(1);
+      if (!hp) {
+        showToast('Nomor WhatsApp pelanggan belum diisi.', 'error');
+        return;
+      }
+      const pesan =
+`*NOTA / INFO PESANAN - ${appSettings.Nama_Instansi}*
+--------------------------------
+No. Invoice : ${t.ID_Transaksi}
+Tanggal : ${formatTanggalIndo(t.Tanggal)}
+Pelanggan : ${t.Nama_Pelanggan}
+Pesanan : ${t.Jenis_Jasa_Pesanan} (${t.Qty} x ${formatRupiah(t.Harga_Satuan)})
+Total : ${formatRupiah(t.Total_Harga)}
+DP/Bayar : ${formatRupiah(t.DP_Bayar)}
+Sisa Tagihan: ${formatRupiah(t.Sisa_Tagihan)}
+Status : *${t.Status_Pembayaran}* | ${t.Status_Pesanan}
+--------------------------------
+${appSettings.Catatan_Kaki}
+_${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
+      window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesan)}`, '_blank');
+    }
+
+    // ==================== CETAK NOTA / KWITANSI (3 MODE F4) ====================
+    function openPrintModalSingle(id) {
+      const t = allTransactions.find(x => x.ID_Transaksi === id);
+      if (!t) return;
+      activeSinglePrintTrx = t;
+      currentPrintMode = 1;
+      showPrintModal();
+    }
+    function openPrintModalMode3() {
+      if (selectedPrintIds.length === 0) {
+        showToast('Pilih minimal 1 transaksi terlebih dahulu.', 'error');
+        return;
+      }
+      currentPrintMode = 3;
+      showPrintModal();
+    }
+    function showPrintModal() {
+      const modal = document.getElementById('print-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setPrintMode(currentPrintMode);
+    }
+    function closePrintModal() {
+      const modal = document.getElementById('print-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function setPrintMode(mode) {
+      currentPrintMode = mode;
+      [1, 2, 3].forEach(m => {
+        const btn = document.getElementById('pmode-' + m);
+        btn.className = m === mode
+          ? 'px-3 py-1.5 rounded-DEFAULT transition-colors bg-light-primary text-light-on-primary'
+          : 'px-3 py-1.5 rounded-DEFAULT transition-colors text-light-outline-variant hover:text-light-inverse-on-surface';
+      });
+      renderPrintArea();
+    }
+
+    function buildKwitansiHTML(t, labelArsip = '', compact = false) {
+      if (!t) {
+        return `<div class="receipt-cell items-center justify-center text-slate-300 text-xs italic">Kotak Kosong</div>`;
+      }
+      const nominalTerbayar = t.Status_Pembayaran === 'Lunas' ? t.Total_Harga : (t.DP_Bayar > 0 ? t.DP_Bayar : t.Total_Harga);
+      const initial = (appSettings.Nama_Instansi || 'S')[0].toUpperCase();
+      const logoMarkup = appSettings.Logo_URL
+        ? `<img src="${escapeHtml(appSettings.Logo_URL)}" style="width:${compact ? '28px' : '40px'};height:${compact ? '28px' : '40px'};object-fit:cover;border-radius:6px;">`
+        : `<div style="width:${compact ? '28px' : '40px'};height:${compact ? '28px' : '40px'};background:#005C55;color:#A3FAEF;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:${compact ? '14px' : '20px'};">${initial}</div>`;
+      return `
+      <div style="font-family:'Instrument Sans',sans-serif;height:100%;display:flex;flex-direction:column;justify-content:space-between;color:#181C1C;font-size:${compact ? '9.5px' : '12px'};line-height:1.35;">
+        <div>
+          <!-- HEADER INSTANSI -->
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #005C55;padding-bottom:${compact ? '6px' : '10px'};margin-bottom:${compact ? '6px' : '10px'};">
+            <div style="display:flex;gap:8px;align-items:center;">
+              ${logoMarkup}
+              <div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:${compact ? '12px' : '16px'};letter-spacing:0.5px;">${escapeHtml(appSettings.Nama_Instansi)}</div>
+                <div style="font-size:${compact ? '7.5px' : '10px'};color:#3E4947;max-width:${compact ? '160px' : '320px'};">${escapeHtml(appSettings.Alamat)}</div>
+                <div style="font-size:${compact ? '7.5px' : '10px'};color:#3E4947;font-weight:600;">HP/WA: ${escapeHtml(appSettings.No_HP)}</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700;font-size:${compact ? '10px' : '13px'};background:#005C55;color:#fff;padding:2px 6px;border-radius:4px;display:inline-block;">KWITANSI</div>
+              <div style="font-family:'Space Mono',monospace;font-size:${compact ? '8.5px' : '11px'};font-weight:700;margin-top:3px;">${escapeHtml(t.ID_Transaksi)}</div>
+              <div style="font-size:${compact ? '8px' : '10px'};color:#3E4947;">${formatTanggalIndo(t.Tanggal)}</div>
+            </div>
+          </div>
+          ${labelArsip ? `<div style="font-size:8px;font-weight:700;color:#6E7977;text-transform:uppercase;margin-bottom:4px;">&bull; ${escapeHtml(labelArsip)}</div>` : ''}
+          <!-- ISI KWITANSI -->
+          <table style="width:100%;border-collapse:collapse;font-size:${compact ? '9.5px' : '12px'};">
+            <tr>
+              <td style="width:${compact ? '82px' : '130px'};padding:3px 0;color:#3E4947;vertical-align:top;">Telah Terima Dari</td>
+              <td style="width:10px;padding:3px 0;vertical-align:top;">:</td>
+              <td style="padding:3px 0;font-weight:700;">${escapeHtml(t.Nama_Pelanggan)}</td>
+            </tr>
+            <tr>
+              <td style="padding:3px 0;color:#3E4947;vertical-align:top;">Uang Sejumlah</td>
+              <td style="padding:3px 0;vertical-align:top;">:</td>
+              <td style="padding:3px 0;font-style:italic;font-weight:600;background:#F1F4F3;border:1px solid #BDC9C6;padding-left:6px;border-radius:4px;">
+                # ${terbilangRupiah(nominalTerbayar)} #
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:4px 0;color:#3E4947;vertical-align:top;">Untuk Pembayaran</td>
+              <td style="padding:4px 0;vertical-align:top;">:</td>
+              <td style="padding:4px 0;">
+                <strong>${escapeHtml(t.Jenis_Jasa_Pesanan)}</strong> (${t.Qty} &times; ${formatRupiah(t.Harga_Satuan)})
+                ${t.Deskripsi_Detail ? `<br><span style="color:#3E4947;font-size:${compact ? '8.5px' : '10.5px'};">${escapeHtml(t.Deskripsi_Detail)}</span>` : ''}
+              </td>
+            </tr>
+          </table>
+          <!-- RINGKASAN HARGA -->
+          <div style="margin-top:${compact ? '8px' : '12px'};display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #BDC9C6;border-bottom:1px dashed #BDC9C6;padding:${compact ? '5px 0' : '8px 0'};">
+            <div>
+              <div style="font-size:${compact ? '8px' : '10px'};color:#3E4947;">TOTAL TAGIHAN: <strong>${formatRupiah(t.Total_Harga)}</strong></div>
+              <div style="font-size:${compact ? '8px' : '10px'};color:#3E4947;">SISA TAGIHAN: <strong style="color:${t.Sisa_Tagihan > 0 ? '#B45309' : '#047857'};">${formatRupiah(t.Sisa_Tagihan)}</strong></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="background:#F1F4F3;border:1.5px solid #005C55;padding:${compact ? '3px 8px' : '5px 12px'};font-weight:800;font-size:${compact ? '11px' : '15px'};border-radius:4px;">
+                ${formatRupiah(nominalTerbayar)}
+              </div>
+              <div style="font-size:${compact ? '8px' : '10px'};font-weight:800;margin-top:2px;color:${t.Status_Pembayaran === 'Lunas' ? '#047857' : '#B45309'};">
+                STATUS: ${escapeHtml(t.Status_Pembayaran.toUpperCase())}
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- FOOTER & TANDA TANGAN -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:${compact ? '8px' : '16px'};">
+          <div style="font-size:${compact ? '7.5px' : '10px'};color:#6E7977;max-width:60%;font-style:italic;">
+            "${escapeHtml(appSettings.Catatan_Kaki)}"
+          </div>
+          <div style="text-align:center;min-width:${compact ? '90px' : '140px'};">
+            <div style="font-size:${compact ? '8px' : '10px'};color:#3E4947;margin-bottom:${compact ? '24px' : '38px'};">Hormat Kami,</div>
+            <div style="font-weight:700;font-size:${compact ? '9.5px' : '12px'};border-top:1px solid #181C1C;padding-top:2px;">
+              ${escapeHtml(appSettings.Atas_Nama)}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderPrintArea() {
+      const area = document.getElementById('print-area');
+      if (currentPrintMode === 1) {
+        const trx = activeSinglePrintTrx || allTransactions[0];
+        area.className = 'a4-page single-mode';
+        area.innerHTML = `<div class="a5-single">${buildKwitansiHTML(trx, 'Nota Standar (A5)', false)}</div>`;
+      } else if (currentPrintMode === 2) {
+        const trx = activeSinglePrintTrx || allTransactions[0];
+        const labels = ['Arsip Pelanggan', 'Arsip Admin', 'Arsip Kasir', 'Arsip Produksi'];
+        area.className = 'a4-page a4-grid-2x2';
+        area.innerHTML = labels.map(lbl => `<div class="receipt-cell">${buildKwitansiHTML(trx, lbl, true)}</div>`).join('');
+      } else if (currentPrintMode === 3) {
+        const items = selectedPrintIds.map(id => allTransactions.find(x => x.ID_Transaksi === id)).filter(Boolean);
+        while (items.length < 4) items.push(null);
+        area.className = 'a4-page a4-grid-2x2';
+        area.innerHTML = items.map((t, i) => `<div class="receipt-cell">${t ? buildKwitansiHTML(t, `Kwitansi ${i + 1}`, true) : '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:11px;font-style:italic;">Slot Kosong</div>'}</div>`).join('');
+      }
+    }
+
+    function executePrint() {
+      window.print();
+    }
+
+    function downloadPDF() {
+      const element = document.getElementById('print-area');
+      const opt = {
+        margin: 0,
+        filename: `Kwitansi_${appSettings.Nama_Instansi}_${getTodayDate()}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: [215, 330], orientation: 'portrait' }
+      };
+      showToast('Menyiapkan file PDF F4...', 'info');
+      html2pdf().set(opt).from(element).save();
+    }
+
+    async function sharePDFToWA() {
+      const element = document.getElementById('print-area');
+      const trx = activeSinglePrintTrx || (selectedPrintIds.length > 0 ? allTransactions.find(x => x.ID_Transaksi === selectedPrintIds[0]) : allTransactions[0]);
+      const fileName = `Kwitansi_${appSettings.Nama_Instansi}_${trx ? trx.ID_Transaksi : getTodayDate()}.pdf`;
+      setLoading(true, 'Menyiapkan PDF pas ukuran kwitansi...');
+      let tempContainer = null;
+      try {
+        const sourceEl = (currentPrintMode === 1 && element.querySelector('.a5-single'))
+          ? element.querySelector('.a5-single')
+          : element;
+        tempContainer = document.createElement('div');
+        tempContainer.style.position = 'fixed';
+        tempContainer.style.left = '-9999px';
+        tempContainer.style.top = '0';
+        tempContainer.style.zIndex = '-9999';
+        tempContainer.style.background = '#ffffff';
+        tempContainer.style.margin = '0';
+        tempContainer.style.padding = '0';
+        const clone = sourceEl.cloneNode(true);
+        clone.style.margin = '0';
+        clone.style.boxShadow = 'none';
+        clone.style.border = 'none';
+        clone.style.borderBottom = 'none';
+        if (currentPrintMode === 1) {
+          clone.style.width = '215mm';
+          clone.style.minHeight = 'auto';
+          clone.style.height = 'auto';
+        }
+        tempContainer.appendChild(clone);
+        document.body.appendChild(tempContainer);
+        await new Promise(r => setTimeout(r, 120));
+        const rect = clone.getBoundingClientRect();
+        const pxToMm = 25.4 / 96;
+        const pdfWidth = Math.ceil(rect.width * pxToMm);
+        const pdfHeight = Math.ceil(rect.height * pxToMm) + 1;
+        const opt = {
+          margin: 0,
+          filename: fileName,
+          image: { type: 'jpeg', quality: 0.98 },
+          pagebreak: { mode: 'avoid-all' },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            x: 0,
+            y: 0,
+            scrollX: 0,
+            scrollY: 0,
+            width: Math.ceil(rect.width),
+            height: Math.ceil(rect.height),
+            windowWidth: Math.ceil(rect.width),
+            windowHeight: Math.ceil(rect.height)
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: [pdfWidth, pdfHeight],
+            orientation: pdfWidth >= pdfHeight ? 'landscape' : 'portrait'
+          }
+        };
+        const pdfBlob = await html2pdf().set(opt).from(clone).output('blob');
+        document.body.removeChild(tempContainer);
+        tempContainer = null;
+        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+        setLoading(false);
+        const caption = trx
+          ? `Halo ${trx.Nama_Pelanggan}, berikut kwitansi pesanan Anda (${trx.ID_Transaksi}) dari ${appSettings.Nama_Instansi}. ${appSettings.Catatan_Kaki}`
+          : `Berikut kwitansi dari ${appSettings.Nama_Instansi}. ${appSettings.Catatan_Kaki}`;
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            title: fileName,
+            text: caption,
+            files: [pdfFile]
+          });
+          showToast('Berhasil membuka menu share!');
+        } else {
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          a.click();
+          URL.revokeObjectURL(url);
+          let hp = trx ? String(trx.No_HP_Pelanggan || '').replace(/[^0-9]/g, '') : '';
+          if (hp.startsWith('0')) hp = '62' + hp.slice(1);
+          const waUrl = hp
+            ? `https://wa.me/${hp}?text=${encodeURIComponent(caption)}`
+            : `https://wa.me/?text=${encodeURIComponent(caption)}`;
+          window.open(waUrl, '_blank');
+          showToast('PDF diunduh! Silakan lampirkan ke chat WhatsApp.', 'info');
+        }
+      } catch (err) {
+        if (tempContainer && tempContainer.parentNode) tempContainer.parentNode.removeChild(tempContainer);
+        setLoading(false);
+        if (err && err.name !== 'AbortError') {
+          showToast('Gagal membagikan PDF: ' + err.message, 'error');
+        }
+      }
+    }
+  </script>
+
+
+</body></html>
