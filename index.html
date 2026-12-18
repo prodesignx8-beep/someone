@@ -270,6 +270,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       body.standby-blur .tabular-nums {
         filter: none !important;
       }
+      body.printing-laporan #app-shell aside,
+      body.printing-laporan #app-shell header,
+      body.printing-laporan #app-shell nav,
+      body.printing-laporan #laporan-controls,
+      body.printing-laporan #laporan-kpi-grid,
+      body.printing-laporan #laporan-header-bar {
+        display: none !important;
+      }
+      body.printing-laporan #app-shell main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+      }
+      body.printing-laporan #laporan-a4-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #fff !important;
+      }
+      body.printing-laporan #laporan-a4-sheet {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+      }
     }
     /* Standby Privacy Blur (Hanya Angka / Nominal) */
     .tabular-nums, #trx-qty, #trx-harga, #trx-dp {
@@ -365,6 +391,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
           <i class="fa-solid fa-file-invoice-dollar w-5 text-center" aria-hidden="true"></i>
           <span>Daftar Pesanan</span>
+        </button>
+        <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+          <i class="fa-solid fa-chart-column w-5 text-center" aria-hidden="true"></i>
+          <span>Laporan</span>
         </button>
         <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
           <i class="fa-solid fa-sliders w-5 text-center" aria-hidden="true"></i>
@@ -711,23 +741,106 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
+        <!-- TAB: LAPORAN -->
+        <section id="tab-laporan" class="hidden flex flex-col gap-gutter-lg">
+          <div id="laporan-header-bar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tracking-tight">Laporan Keuangan &amp; Pesanan</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Rekap omzet, pemasukan, dan piutang ukuran A4.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="printLaporanA4()" class="px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 hover:bg-light-surface-container-low text-light-on-surface font-label text-label-md flex items-center gap-1.5 shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-print text-xs" aria-hidden="true"></i> Cetak A4
+              </button>
+              <button type="button" onclick="exportLaporanPDFA4()" class="px-4 py-2.5 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-md flex items-center gap-1.5 shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-file-pdf text-xs" aria-hidden="true"></i> Export PDF A4
+              </button>
+              <button type="button" onclick="shareLaporanToWA()" class="px-4 py-2.5 rounded-md bg-success hover:opacity-90 text-on-success font-label text-label-md flex items-center gap-1.5 shadow-sm transition-colors duration-state-change">
+                <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Bagikan ke WA
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Periode Laporan -->
+          <div id="laporan-controls" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant mr-1">Periode:</span>
+              <button type="button" onclick="setLaporanPreset(&#39;harian&#39;)" data-lap-preset="harian" class="lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-primary text-light-on-primary">Harian</button>
+              <button type="button" onclick="setLaporanPreset(&#39;mingguan&#39;)" data-lap-preset="mingguan" class="lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container">Mingguan</button>
+              <button type="button" onclick="setLaporanPreset(&#39;bulanan&#39;)" data-lap-preset="bulanan" class="lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container">Bulanan</button>
+              <button type="button" onclick="setLaporanPreset(&#39;semua&#39;)" data-lap-preset="semua" class="lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container">Keseluruhan</button>
+              <button type="button" onclick="setLaporanPreset(&#39;custom&#39;)" data-lap-preset="custom" class="lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container">Custom</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div>
+                <label for="laporan-start-date" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Dari Tanggal</label>
+                <input id="laporan-start-date" type="date" onchange="onLaporanCustomDateChange()" class="w-full px-3 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary">
+              </div>
+              <div>
+                <label for="laporan-end-date" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Sampai Tanggal</label>
+                <input id="laporan-end-date" type="date" onchange="onLaporanCustomDateChange()" class="w-full px-3 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary">
+              </div>
+              <div>
+                <label for="laporan-status-filter" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Status Pembayaran</label>
+                <select id="laporan-status-filter" onchange="renderLaporan()" class="w-full px-3 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary">
+                  <option value>Semua Status</option>
+                  <option value="Lunas">Lunas</option>
+                  <option value="DP">DP</option>
+                  <option value="Belum Bayar">Belum Bayar</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan KPI Laporan -->
+          <div id="laporan-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-primary/30 atelier-card">
+              <p class="font-label text-label-sm uppercase tracking-wider text-light-primary">Total Omzet</p>
+              <p id="lap-omzet" class="font-headline text-headline-md text-light-primary tabular-nums mt-1">Rp 0</p>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card">
+              <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Total Pemasukan</p>
+              <p id="lap-pemasukan" class="font-headline text-headline-md text-success tabular-nums mt-1">Rp 0</p>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card">
+              <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Total Piutang</p>
+              <p id="lap-piutang" class="font-headline text-headline-md text-warning tabular-nums mt-1">Rp 0</p>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card">
+              <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Jumlah Pesanan</p>
+              <p id="lap-count" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">0</p>
+            </div>
+          </div>
+
+          <!-- Preview Dokumen A4 -->
+          <div id="laporan-a4-wrapper" class="bg-light-surface-container-low rounded-lg p-4 sm:p-6 border border-light-outline-variant/60 overflow-x-auto">
+            <div id="laporan-a4-sheet" class="bg-white text-light-on-surface mx-auto shadow-md border border-light-outline-variant/50 rounded-sm" style="width:210mm;min-height:297mm;padding:12mm;font-family:&#39;Instrument Sans&#39;,sans-serif;">
+              <!-- Dirender secara dinamis oleh JavaScript -->
+            </div>
+          </div>
+        </section>
+
       </div>
     </main>
 
     <!-- BOTTOM NAVIGATION (Mobile) -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 bg-light-surface-container-lowest border-t border-light-outline-variant/60 z-30 flex items-center justify-around px-2 py-2 shadow-lg" aria-label="Navigasi seluler">
-      <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn-mob flex flex-col items-center gap-1 px-3 py-1 rounded-md text-light-primary">
+      <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn-mob flex flex-col items-center gap-1 px-2 py-1 rounded-md text-light-primary">
         <i class="fa-solid fa-chart-pie text-base" aria-hidden="true"></i>
         <span class="font-label text-label-sm">Dashboard</span>
       </button>
-      <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn-mob flex flex-col items-center gap-1 px-3 py-1 rounded-md text-light-on-surface-variant">
+      <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn-mob flex flex-col items-center gap-1 px-2 py-1 rounded-md text-light-on-surface-variant">
         <i class="fa-solid fa-file-invoice-dollar text-base" aria-hidden="true"></i>
         <span class="font-label text-label-sm">Pesanan</span>
       </button>
       <button onclick="openTransactionModal()" aria-label="Catat Pesanan Baru" class="flex flex-col items-center justify-center -mt-6 w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg border-4 border-light-surface">
         <i class="fa-solid fa-plus text-lg" aria-hidden="true"></i>
       </button>
-      <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn-mob flex flex-col items-center gap-1 px-3 py-1 rounded-md text-light-on-surface-variant">
+      <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn-mob flex flex-col items-center gap-1 px-2 py-1 rounded-md text-light-on-surface-variant">
+        <i class="fa-solid fa-chart-column text-base" aria-hidden="true"></i>
+        <span class="font-label text-label-sm">Laporan</span>
+      </button>
+      <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn-mob flex flex-col items-center gap-1 px-2 py-1 rounded-md text-light-on-surface-variant">
         <i class="fa-solid fa-gear text-base" aria-hidden="true"></i>
         <span class="font-label text-label-sm">Pengaturan</span>
       </button>
@@ -1109,6 +1222,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     // Deteksi apakah berjalan di dalam Google Apps Script
     const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
     const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MOTION_EASE_OUT = [0.22, 1, 0.36, 1];
+    let lastTapOrigin = null;
+
+    function initTapOriginTracker() {
+      if (document.body.dataset.tapOriginInit === 'true') return;
+      document.body.dataset.tapOriginInit = 'true';
+      document.addEventListener('pointerdown', (e) => {
+        const trigger = e.target && e.target.closest ? e.target.closest('button, [role="button"], a, .kpi-card') : null;
+        if (trigger) {
+          const rect = trigger.getBoundingClientRect();
+          lastTapOrigin = {
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+            time: Date.now()
+          };
+        } else {
+          lastTapOrigin = { x: e.clientX, y: e.clientY, time: Date.now() };
+        }
+      }, { passive: true, capture: true });
+    }
+
+    function initPressMotion() {
+      if (document.body.dataset.pressMotionInit === 'true') return;
+      document.body.dataset.pressMotionInit = 'true';
+      if (typeof Motion === 'undefined' || !Motion.animate || prefersReducedMotion()) return;
+
+      const selector = 'button:not(:disabled), [role="button"], .kpi-card';
+      let activePressed = null;
+
+      const releasePress = (el) => {
+        if (!el) return;
+        try {
+          const springEasing = typeof Motion.spring === 'function'
+            ? Motion.spring({ stiffness: 440, damping: 24, mass: 0.8 })
+            : [0.34, 1.56, 0.64, 1];
+          Motion.animate(el, { scale: 1 }, { duration: 0.26, easing: springEasing });
+        } catch (e) {}
+      };
+
+      document.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const target = e.target && e.target.closest ? e.target.closest(selector) : null;
+        if (!target || target.disabled) return;
+        activePressed = target;
+        try {
+          Motion.animate(target, { scale: 0.96 }, { duration: 0.1, easing: MOTION_EASE_OUT });
+        } catch (err) {}
+      }, { passive: true });
+
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(evt => {
+        document.addEventListener(evt, (e) => {
+          if (!activePressed) return;
+          if (evt === 'pointerleave' && e.target !== activePressed) return;
+          const el = activePressed;
+          activePressed = null;
+          releasePress(el);
+        }, { passive: true, capture: true });
+      });
+    }
 
     function initWordRevealScrollTrigger(scopeEl) {
       if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || prefersReducedMotion()) return;
@@ -1124,12 +1296,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         h.innerHTML = words.map(w => `<span class="word-reveal inline-block mr-[0.26em]">${escapeHtml(w)}</span>`).join('');
         const spans = h.querySelectorAll('.word-reveal');
         gsap.fromTo(spans,
-          { opacity: 0, y: 12 },
+          { opacity: 0, y: 10 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.42,
-            stagger: 0.06,
+            duration: 0.26,
+            stagger: 0.05,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -1148,10 +1320,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (card.dataset.motionHover === 'true') return;
         card.dataset.motionHover = 'true';
         card.addEventListener('pointerenter', () => {
-          try { Motion.animate(card, { y: -3, scale: 1.01 }, { duration: 0.2, easing: [0.22, 1, 0.36, 1] }); } catch (e) {}
+          try { Motion.animate(card, { y: -3, scale: 1.01 }, { duration: 0.22, easing: MOTION_EASE_OUT }); } catch (e) {}
         });
         card.addEventListener('pointerleave', () => {
-          try { Motion.animate(card, { y: 0, scale: 1 }, { duration: 0.2, easing: [0.22, 1, 0.36, 1] }); } catch (e) {}
+          try { Motion.animate(card, { y: 0, scale: 1 }, { duration: 0.22, easing: MOTION_EASE_OUT }); } catch (e) {}
         });
       });
     }
@@ -1224,10 +1396,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         try {
           const loginLogo = document.getElementById('login-logo-box');
           if (loginLogo) {
-            Motion.animate(loginLogo, { scale: [0.92, 1], opacity: [0, 1] }, { duration: 0.45, easing: [0.22, 1, 0.36, 1] });
+            Motion.animate(loginLogo, { scale: [0.92, 1], opacity: [0, 1] }, { duration: 0.28, easing: MOTION_EASE_OUT });
           }
         } catch (e) {}
       }
+      initTapOriginTracker();
+      initPressMotion();
       initVantaNet();
       initCardHoverMotion();
       initWordRevealScrollTrigger();
@@ -1243,12 +1417,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function animateModalOpen(modalEl) {
       pauseLenis();
-      if (typeof gsap === 'undefined' || prefersReducedMotion() || !modalEl) return;
+      if (prefersReducedMotion() || !modalEl) return;
       const card = modalEl.firstElementChild;
-      if (card) {
+      if (!card) return;
+
+      let origin = 'center center';
+      if (lastTapOrigin && (Date.now() - lastTapOrigin.time) < 1200) {
+        const rect = card.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const ox = Math.max(0, Math.min(rect.width, lastTapOrigin.x - rect.left));
+          const oy = Math.max(0, Math.min(rect.height, lastTapOrigin.y - rect.top));
+          origin = `${Math.round(ox)}px ${Math.round(oy)}px`;
+        }
+      }
+      card.style.transformOrigin = origin;
+
+      if (typeof Motion !== 'undefined' && Motion.animate) {
+        try {
+          Motion.animate(card,
+            { opacity: [0, 1], scale: [0.88, 1] },
+            { duration: 0.24, easing: MOTION_EASE_OUT }
+          );
+          return;
+        } catch (e) {}
+      }
+      if (typeof gsap !== 'undefined') {
         gsap.fromTo(card,
-          { opacity: 0, scale: 0.96, y: 12 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity' }
+          { opacity: 0, scale: 0.88, transformOrigin: origin },
+          { opacity: 1, scale: 1, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+
+    function animateListStagger(elements, fromX = 0, fromY = 10) {
+      if (prefersReducedMotion() || !elements || !elements.length) return;
+      const items = Array.from(elements).slice(0, 15);
+      if (typeof Motion !== 'undefined' && Motion.animate) {
+        items.forEach((el, idx) => {
+          try {
+            Motion.animate(el,
+              { opacity: [0, 1], x: [fromX, 0], y: [fromY, 0] },
+              { duration: 0.24, delay: idx * 0.05, easing: MOTION_EASE_OUT }
+            );
+          } catch (e) {}
+        });
+        return;
+      }
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo(items,
+          { opacity: 0, x: fromX, y: fromY },
+          { opacity: 1, x: 0, y: 0, duration: 0.24, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
         );
       }
     }
@@ -1256,25 +1474,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function animateDashboardKPIs() {
       if (prefersReducedMotion()) return;
       const cards = document.querySelectorAll('#tab-dashboard .kpi-card');
-      if (cards.length && typeof Motion !== 'undefined' && Motion.animate) {
-        cards.forEach((card, idx) => {
-          try {
-            Motion.animate(card,
-              { opacity: [0, 1], y: [14, 0] },
-              { duration: 0.36, delay: idx * 0.05, easing: [0.22, 1, 0.36, 1] }
-            );
-          } catch (e) {}
-        });
-      }
-      if (typeof gsap !== 'undefined') {
-        const rows = document.querySelectorAll('#dashboard-recent-list > div[role="button"]');
-        if (rows.length) {
-          gsap.fromTo(rows,
-            { opacity: 0, x: -8 },
-            { opacity: 1, x: 0, duration: 0.3, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
-          );
-        }
-      }
+      animateListStagger(cards, 0, 12);
+      const rows = document.querySelectorAll('#dashboard-recent-list > div[role="button"]');
+      animateListStagger(rows, -8, 0);
     }
 
     function animateStatValue(el, target, isCurrency) {
@@ -1287,7 +1489,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const counter = { val: 0 };
       gsap.to(counter, {
         val: target,
-        duration: 0.55,
+        duration: 0.28,
         ease: 'power2.out',
         onUpdate: () => {
           const rounded = Math.round(counter.val);
@@ -1395,9 +1597,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}" aria-hidden="true"></i><span>${escapeHtml(msg)}</span>`;
       c.appendChild(el);
       if (typeof Motion !== 'undefined' && Motion.animate && !prefersReducedMotion()) {
-        try { Motion.animate(el, { opacity: [0, 1], y: [-10, 0], scale: [0.96, 1] }, { duration: 0.25 }); } catch (e) {}
+        try { Motion.animate(el, { opacity: [0, 1], y: [-10, 0], scale: [0.96, 1] }, { duration: 0.24, easing: MOTION_EASE_OUT }); } catch (e) {}
       }
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3200);
     }
     function setLoading(show, text = 'Memproses...') {
       const overlay = document.getElementById('loading-overlay');
@@ -1408,7 +1610,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     // ==================== NAVIGASI TAB ====================
     function switchTab(tab) {
-      ['dashboard', 'transaksi', 'pengaturan'].forEach(t => {
+      ['dashboard', 'transaksi', 'laporan', 'pengaturan'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1427,17 +1629,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+      if (tab === 'laporan') {
+        if (!laporanInitialized) {
+          setLaporanPreset('harian');
+        } else {
+          renderLaporan();
+        }
+      }
       if (typeof gsap !== 'undefined' && !prefersReducedMotion()) {
         const activeSection = document.getElementById('tab-' + tab);
         if (activeSection) {
           gsap.fromTo(activeSection,
             { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity' }
+            { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' }
           );
           initWordRevealScrollTrigger(activeSection);
         }
         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
         if (tab === 'dashboard') animateDashboardKPIs();
+        if (tab === 'transaksi') {
+          animateListStagger(document.querySelectorAll('#trx-table-body > tr'), 0, 8);
+          animateListStagger(document.querySelectorAll('#trx-card-list > article'), 0, 10);
+        }
+        if (tab === 'laporan') {
+          animateListStagger(document.querySelectorAll('#laporan-kpi-grid > div'), 0, 10);
+        }
       }
     }
 
@@ -2060,6 +2276,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </article>`;
       }).join('');
+
+      animateListStagger(tbody.querySelectorAll('tr'), 0, 8);
+      animateListStagger(cards.querySelectorAll('article'), 0, 10);
     }
 
     // ==================== MODAL DETAIL TRANSAKSI ====================
@@ -2349,11 +2568,13 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
       modal.classList.add('flex');
       syncPrintControlsUI();
       renderPrintArea();
+      animateModalOpen(modal);
     }
     function closePrintModal() {
       const modal = document.getElementById('print-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      resumeLenis();
     }
     function syncPrintControlsUI() {
       [1, 2, 3, 4].forEach(n => {
@@ -2721,6 +2942,313 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
         setLoading(false);
         if (err && err.name !== 'AbortError') {
           showToast('Gagal membagikan PNG: ' + err.message, 'error');
+        }
+      }
+    }
+
+    // ==================== LAPORAN KEUANGAN & PESANAN (A4) ====================
+    let laporanPreset = 'harian';
+    let laporanInitialized = false;
+
+    function formatDateISO(d) {
+      const yr = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      const dy = String(d.getDate()).padStart(2, '0');
+      return `${yr}-${mo}-${dy}`;
+    }
+
+    function setLaporanPreset(preset) {
+      laporanPreset = preset;
+      laporanInitialized = true;
+      const now = new Date();
+      const today = formatDateISO(now);
+      const startEl = document.getElementById('laporan-start-date');
+      const endEl = document.getElementById('laporan-end-date');
+
+      if (preset === 'harian') {
+        startEl.value = today;
+        endEl.value = today;
+      } else if (preset === 'mingguan') {
+        const d = new Date(now);
+        d.setDate(d.getDate() - 6);
+        startEl.value = formatDateISO(d);
+        endEl.value = today;
+      } else if (preset === 'bulanan') {
+        startEl.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+        endEl.value = today;
+      } else if (preset === 'semua') {
+        startEl.value = '';
+        endEl.value = '';
+      } else if (preset === 'custom') {
+        if (!startEl.value) startEl.value = today;
+        if (!endEl.value) endEl.value = today;
+      }
+
+      document.querySelectorAll('.lap-preset-btn').forEach(btn => {
+        const active = btn.dataset.lapPreset === preset;
+        btn.className = active
+          ? 'lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-primary text-light-on-primary'
+          : 'lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container';
+      });
+
+      renderLaporan();
+    }
+
+    function onLaporanCustomDateChange() {
+      laporanPreset = 'custom';
+      document.querySelectorAll('.lap-preset-btn').forEach(btn => {
+        const active = btn.dataset.lapPreset === 'custom';
+        btn.className = active
+          ? 'lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-primary text-light-on-primary'
+          : 'lap-preset-btn px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container';
+      });
+      renderLaporan();
+    }
+
+    function getLaporanPeriodLabel() {
+      const start = document.getElementById('laporan-start-date').value;
+      const end = document.getElementById('laporan-end-date').value;
+      if (laporanPreset === 'semua' || (!start && !end)) return 'Keseluruhan Periode';
+      if (start && end && start === end) return `Harian (${formatTanggalIndo(start)})`;
+      if (start && end) return `${formatTanggalIndo(start)} s/d ${formatTanggalIndo(end)}`;
+      if (start) return `Mulai ${formatTanggalIndo(start)}`;
+      return `Sampai ${formatTanggalIndo(end)}`;
+    }
+
+    function getLaporanFilteredData() {
+      const start = document.getElementById('laporan-start-date').value;
+      const end = document.getElementById('laporan-end-date').value;
+      const status = document.getElementById('laporan-status-filter').value;
+      return allTransactions.filter(t => {
+        const tDate = t.Tanggal || '';
+        const matchStart = !start || tDate >= start;
+        const matchEnd = !end || tDate <= end;
+        const matchStatus = !status || t.Status_Pembayaran === status;
+        return matchStart && matchEnd && matchStatus;
+      });
+    }
+
+    function renderLaporan() {
+      const list = getLaporanFilteredData();
+      const pemasukan = list.reduce((s, t) => s + (Number(t.DP_Bayar) || 0), 0);
+      const piutang = list.reduce((s, t) => s + (Number(t.Sisa_Tagihan) || 0), 0);
+      const omzet = pemasukan + piutang;
+
+      document.getElementById('lap-omzet').innerText = formatRupiah(omzet);
+      document.getElementById('lap-pemasukan').innerText = formatRupiah(pemasukan);
+      document.getElementById('lap-piutang').innerText = formatRupiah(piutang);
+      document.getElementById('lap-count').innerText = String(list.length);
+
+      const periodLabel = getLaporanPeriodLabel();
+      const statusFilter = document.getElementById('laporan-status-filter').value;
+      const statusText = statusFilter ? ` • Status: ${statusFilter}` : '';
+
+      const logoHtml = appSettings.Logo_URL
+        ? `<img src="${escapeHtml(appSettings.Logo_URL)}" alt="Logo" style="width:44px;height:44px;object-fit:contain;border-radius:6px;flex-shrink:0;">`
+        : `<div style="width:44px;height:44px;border-radius:6px;background:#005C55;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${escapeHtml((appSettings.Nama_Instansi || 'S')[0].toUpperCase())}</div>`;
+
+      const rowsHtml = list.length === 0
+        ? `<tr><td colspan="7" style="padding:24px;text-align:center;color:#6E7977;font-size:12px;">Tidak ada transaksi pada periode ini.</td></tr>`
+        : list.map((t, idx) => `
+          <tr style="border-bottom:1px solid #EBEFED;">
+            <td style="padding:7px 8px;font-size:11px;color:#3E4947;text-align:center;">${idx + 1}</td>
+            <td style="padding:7px 8px;font-size:11px;color:#181C1C;white-space:nowrap;">${formatTanggalIndo(t.Tanggal)}</td>
+            <td style="padding:7px 8px;font-size:11px;">
+              <div style="font-weight:700;color:#181C1C;">${escapeHtml(t.Nama_Pelanggan)}</div>
+              <div style="font-family:'Space Mono',monospace;font-size:9.5px;color:#6E7977;">${escapeHtml(t.ID_Transaksi)}</div>
+            </td>
+            <td style="padding:7px 8px;font-size:11px;color:#181C1C;">
+              <div>${escapeHtml(t.Jenis_Jasa_Pesanan)}</div>
+              <div style="font-size:9.5px;color:#6E7977;">${t.Qty} &times; ${formatRupiah(t.Harga_Satuan)}</div>
+            </td>
+            <td style="padding:7px 8px;font-size:11px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;">${formatRupiah(t.Total_Harga)}</td>
+            <td style="padding:7px 8px;font-size:11px;color:#047857;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;">${formatRupiah(t.DP_Bayar)}</td>
+            <td style="padding:7px 8px;font-size:11px;color:${t.Sisa_Tagihan > 0 ? '#B45309' : '#047857'};font-weight:600;text-align:right;font-variant-numeric:tabular-nums;">${t.Sisa_Tagihan > 0 ? formatRupiah(t.Sisa_Tagihan) : 'Lunas'}</td>
+          </tr>`).join('');
+
+      document.getElementById('laporan-a4-sheet').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #005C55;padding-bottom:10px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            ${logoHtml}
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#005C55;line-height:1.2;">${escapeHtml(appSettings.Nama_Instansi)}</div>
+              <div style="font-size:10.5px;color:#3E4947;margin-top:2px;">${escapeHtml(appSettings.Alamat)}</div>
+              <div style="font-size:10.5px;color:#3E4947;">Telp/WA: ${escapeHtml(appSettings.No_Telp)} | ${escapeHtml(appSettings.Email)}</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#181C1C;letter-spacing:0.4px;">LAPORAN TRANSAKSI</div>
+            <div style="font-size:11px;font-weight:600;color:#005C55;margin-top:2px;">${escapeHtml(periodLabel + statusText)}</div>
+            <div style="font-size:10px;color:#6E7977;margin-top:2px;">Dicetak: ${formatTanggalIndo(getTodayDate())}</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">
+          <div style="background:#F7FAF8;border:1px solid #BDC9C6;border-radius:6px;padding:8px 10px;">
+            <div style="font-size:9.5px;text-transform:uppercase;color:#3E4947;font-weight:600;">Total Omzet</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#005C55;margin-top:2px;font-variant-numeric:tabular-nums;">${formatRupiah(omzet)}</div>
+          </div>
+          <div style="background:#F7FAF8;border:1px solid #BDC9C6;border-radius:6px;padding:8px 10px;">
+            <div style="font-size:9.5px;text-transform:uppercase;color:#3E4947;font-weight:600;">Total Pemasukan</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#047857;margin-top:2px;font-variant-numeric:tabular-nums;">${formatRupiah(pemasukan)}</div>
+          </div>
+          <div style="background:#F7FAF8;border:1px solid #BDC9C6;border-radius:6px;padding:8px 10px;">
+            <div style="font-size:9.5px;text-transform:uppercase;color:#3E4947;font-weight:600;">Total Piutang</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#B45309;margin-top:2px;font-variant-numeric:tabular-nums;">${formatRupiah(piutang)}</div>
+          </div>
+          <div style="background:#F7FAF8;border:1px solid #BDC9C6;border-radius:6px;padding:8px 10px;">
+            <div style="font-size:9.5px;text-transform:uppercase;color:#3E4947;font-weight:600;">Jumlah Pesanan</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#181C1C;margin-top:2px;font-variant-numeric:tabular-nums;">${list.length} Pesanan</div>
+          </div>
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;border:1px solid #BDC9C6;">
+          <thead>
+            <tr style="background:#005C55;color:#FFFFFF;font-size:10.5px;text-transform:uppercase;">
+              <th style="padding:8px;text-align:center;width:32px;">No</th>
+              <th style="padding:8px;text-align:left;">Tanggal</th>
+              <th style="padding:8px;text-align:left;">Pelanggan &amp; ID</th>
+              <th style="padding:8px;text-align:left;">Jenis Jasa / Pesanan</th>
+              <th style="padding:8px;text-align:right;">Total</th>
+              <th style="padding:8px;text-align:right;">Terbayar</th>
+              <th style="padding:8px;text-align:right;">Sisa</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+          <tfoot>
+            <tr style="background:#F1F4F3;border-top:2px solid #005C55;font-weight:700;font-size:11.5px;">
+              <td colspan="4" style="padding:8px;text-align:right;color:#181C1C;">GRAND TOTAL (${list.length} Transaksi)</td>
+              <td style="padding:8px;text-align:right;color:#005C55;font-variant-numeric:tabular-nums;">${formatRupiah(omzet)}</td>
+              <td style="padding:8px;text-align:right;color:#047857;font-variant-numeric:tabular-nums;">${formatRupiah(pemasukan)}</td>
+              <td style="padding:8px;text-align:right;color:#B45309;font-variant-numeric:tabular-nums;">${formatRupiah(piutang)}</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:10px;">
+          <div style="font-size:10px;color:#6E7977;max-width:60%;font-style:italic;">
+            "${escapeHtml(appSettings.Catatan_Kaki)}"
+          </div>
+          <div style="text-align:center;min-width:160px;">
+            <div style="font-size:10.5px;color:#3E4947;margin-bottom:32px;">Mengetahui,</div>
+            <div style="font-weight:700;font-size:12px;border-top:1px solid #181C1C;padding-top:3px;">
+              ${escapeHtml(appSettings.Atas_Nama)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function printLaporanA4() {
+      renderLaporan();
+      document.body.classList.add('printing-laporan');
+      const cleanup = () => {
+        document.body.classList.remove('printing-laporan');
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
+    }
+
+    async function buildLaporanPDFA4Blob() {
+      const sheet = document.getElementById('laporan-a4-sheet');
+      const tempContainer = document.createElement('div');
+      tempContainer.style.position = 'fixed';
+      tempContainer.style.left = '-9999px';
+      tempContainer.style.top = '0';
+      tempContainer.style.zIndex = '-9999';
+      tempContainer.style.background = '#ffffff';
+      const clone = sheet.cloneNode(true);
+      clone.style.boxShadow = 'none';
+      clone.style.border = 'none';
+      clone.style.margin = '0';
+      clone.style.width = '210mm';
+      clone.style.minHeight = 'auto';
+      tempContainer.appendChild(clone);
+      document.body.appendChild(tempContainer);
+      await new Promise(r => setTimeout(r, 120));
+
+      const fileName = `Laporan_${appSettings.Nama_Instansi}_${laporanPreset}_${getTodayDate()}.pdf`;
+      const opt = {
+        margin: [8, 8, 8, 8],
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      try {
+        const pdfBlob = await html2pdf().set(opt).from(clone).output('blob');
+        return { pdfBlob, fileName };
+      } finally {
+        if (tempContainer.parentNode) tempContainer.parentNode.removeChild(tempContainer);
+      }
+    }
+
+    async function exportLaporanPDFA4() {
+      renderLaporan();
+      setLoading(true, 'Menyiapkan Laporan PDF A4...');
+      try {
+        const { pdfBlob, fileName } = await buildLaporanPDFA4Blob();
+        setLoading(false);
+        const url = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Laporan PDF A4 berhasil diunduh!');
+      } catch (err) {
+        setLoading(false);
+        showToast('Gagal membuat PDF A4: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+      }
+    }
+
+    async function shareLaporanToWA() {
+      renderLaporan();
+      const list = getLaporanFilteredData();
+      const pemasukan = list.reduce((s, t) => s + (Number(t.DP_Bayar) || 0), 0);
+      const piutang = list.reduce((s, t) => s + (Number(t.Sisa_Tagihan) || 0), 0);
+      const omzet = pemasukan + piutang;
+      const periodLabel = getLaporanPeriodLabel();
+
+      const caption = [
+        `*LAPORAN ${appSettings.Nama_Instansi.toUpperCase()}*`,
+        `Periode: ${periodLabel}`,
+        `Jumlah Pesanan: ${list.length}`,
+        `Total Omzet: ${formatRupiah(omzet)}`,
+        `Total Pemasukan: ${formatRupiah(pemasukan)}`,
+        `Total Piutang: ${formatRupiah(piutang)}`
+      ].join('\n');
+
+      setLoading(true, 'Menyiapkan Laporan PDF A4 untuk WhatsApp...');
+      try {
+        const { pdfBlob, fileName } = await buildLaporanPDFA4Blob();
+        setLoading(false);
+        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            title: fileName,
+            text: caption,
+            files: [pdfFile]
+          });
+          showToast('Berhasil membuka menu share WhatsApp!');
+        } else {
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          a.click();
+          URL.revokeObjectURL(url);
+          window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, '_blank');
+          showToast('PDF A4 diunduh! Silakan lampirkan ke chat WhatsApp.', 'info');
+        }
+      } catch (err) {
+        setLoading(false);
+        if (err && err.name !== 'AbortError') {
+          showToast('Gagal membagikan laporan: ' + err.message, 'error');
         }
       }
     }
