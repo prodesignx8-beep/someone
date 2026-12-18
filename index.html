@@ -259,6 +259,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         margin: 0 !important;
         width: 215mm !important;
       }
+      body.standby-blur #print-modal {
+        filter: none !important;
+      }
+    }
+    /* Standby Privacy Blur */
+    #app-shell, #trx-modal, #trx-detail-modal, #print-modal {
+      transition: filter 0.35s ease;
+    }
+    body.standby-blur #app-shell,
+    body.standby-blur #trx-modal,
+    body.standby-blur #trx-detail-modal,
+    body.standby-blur #print-modal {
+      filter: blur(8px);
+      user-select: none;
     }
   </style>
 </head>
@@ -935,6 +949,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         loginEl.classList.remove('flex');
         shellEl.classList.remove('hidden');
         shellEl.classList.add('flex');
+        if (typeof resetStandbyTimer === 'function') resetStandbyTimer();
       } else {
         shellEl.classList.add('hidden');
         shellEl.classList.remove('flex');
@@ -984,10 +999,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function logoutApp() {
       safeSetSession('someone_auth', '');
+      exitStandby(true);
       document.getElementById('form-login').reset();
       document.getElementById('login-error').classList.add('hidden');
       showLoginGate(false);
       showToast('Aplikasi dikunci.', 'info');
+    }
+
+    // ==================== STANDBY BLUR OTOMATIS ====================
+    const STANDBY_TIMEOUT_MS = 10000;
+    let standbyTimer = null;
+    let isStandbyActive = false;
+
+    function isAppUnlocked() {
+      const shellEl = document.getElementById('app-shell');
+      return shellEl && !shellEl.classList.contains('hidden');
+    }
+
+    function enterStandby() {
+      if (!isAppUnlocked() || isStandbyActive) return;
+      isStandbyActive = true;
+      document.body.classList.add('standby-blur');
+    }
+
+    function exitStandby(skipReset) {
+      if (isStandbyActive) {
+        isStandbyActive = false;
+        document.body.classList.remove('standby-blur');
+      }
+      if (!skipReset) resetStandbyTimer();
+    }
+
+    function resetStandbyTimer() {
+      if (standbyTimer) clearTimeout(standbyTimer);
+      if (!isAppUnlocked()) return;
+      standbyTimer = setTimeout(() => {
+        enterStandby();
+      }, STANDBY_TIMEOUT_MS);
+    }
+
+    function initStandbyBlur() {
+      const activityEvents = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'pointerdown', 'scroll', 'wheel', 'input'];
+      activityEvents.forEach(evt => {
+        window.addEventListener(evt, () => {
+          if (isStandbyActive) {
+            exitStandby();
+          } else {
+            resetStandbyTimer();
+          }
+        }, { passive: true });
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          enterStandby();
+        } else {
+          resetStandbyTimer();
+        }
+      });
+      resetStandbyTimer();
     }
 
     // State Global
@@ -1012,6 +1081,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       initPWA();
       applySettingsToUI();
       checkAuthOnLoad();
+      initStandbyBlur();
       document.getElementById('trx-tanggal').value = getTodayDate();
       refreshAllData();
     });
