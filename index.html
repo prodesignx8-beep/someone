@@ -137,6 +137,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <!-- html2pdf.js untuk ekspor PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- GSAP, ScrollTrigger, Motion, & Lenis untuk animasi dan smooth scrolling -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- Three.js & Vanta.js NET untuk background hero -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
   <style>
     [hidden] { display: none !important; }
     body {
@@ -291,8 +299,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- ==================== HALAMAN KEAMANAN / LOGIN ==================== -->
-  <div id="login-screen" class="min-h-[1024px] flex flex-col items-center justify-center p-6 bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <div class="w-full max-w-sm flex flex-col items-center gap-gutter-lg">
+  <div id="login-screen" class="relative overflow-hidden min-h-[1024px] flex flex-col items-center justify-center p-6 bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="relative z-10 w-full max-w-sm flex flex-col items-center gap-gutter-lg">
       <!-- Logo Berukuran Besar -->
       <div id="login-logo-box" class="w-32 h-32 rounded-xl bg-light-primary text-light-on-primary font-headline font-bold text-display-lg flex items-center justify-center shadow-xl overflow-hidden shrink-0">
         S
@@ -413,72 +421,91 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <section id="tab-dashboard" class="flex flex-col gap-gutter-xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-            <div>
-              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Ringkasan Bisnis</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Pantau pemasukan, piutang, dan pesanan aktif hari ini.</p>
-            </div>
-            <div class="flex items-center gap-gutter-sm">
-              <button onclick="openTransactionModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm bg-light-primary hover:bg-light-primary-container text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
-                <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
-                <span data-design-text-token="label-lg">Pesanan Baru</span>
-              </button>
+          <div id="dashboard-hero-vanta" class="relative overflow-hidden rounded-lg border border-light-outline-variant/60 bg-light-surface p-6 atelier-card">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Ringkasan Bisnis</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Pantau pemasukan, piutang, dan pesanan aktif hari ini.</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button onclick="openTransactionModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm bg-light-primary hover:bg-light-primary-container text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+                  <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg">Pesanan Baru</span>
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- KPI CARDS -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Total Pemasukan</span>
-                <div class="w-9 h-9 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-wallet text-sm" aria-hidden="true"></i>
+          <div class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-primary/30 atelier-card flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-primary">Total Omzet</span>
+                  <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-chart-line text-sm" aria-hidden="true"></i>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <p id="stat-pemasukan" class="font-headline text-headline-md text-light-on-surface tabular-nums">Rp 0</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Akumulasi DP &amp; Lunas</p>
-              </div>
-            </article>
+                <div>
+                  <p id="stat-omzet" class="font-headline text-headline-md text-light-primary tabular-nums">Rp 0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Pemasukan + Piutang</p>
+                </div>
+              </article>
 
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Total Piutang</span>
-                <div class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-hand-holding-dollar text-sm" aria-hidden="true"></i>
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Total Pemasukan</span>
+                  <div class="w-9 h-9 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-wallet text-sm" aria-hidden="true"></i>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <p id="stat-piutang" class="font-headline text-headline-md text-warning tabular-nums">Rp 0</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Sisa tagihan pelanggan</p>
-              </div>
-            </article>
+                <div>
+                  <p id="stat-pemasukan" class="font-headline text-headline-md text-light-on-surface tabular-nums">Rp 0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Akumulasi DP &amp; Lunas</p>
+                </div>
+              </article>
 
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Pesanan Aktif</span>
-                <div class="w-9 h-9 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-spinner text-sm" aria-hidden="true"></i>
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Total Piutang</span>
+                  <div class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-hand-holding-dollar text-sm" aria-hidden="true"></i>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <p id="stat-aktif" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Antrian &amp; Dalam Proses</p>
-              </div>
-            </article>
+                <div>
+                  <p id="stat-piutang" class="font-headline text-headline-md text-warning tabular-nums">Rp 0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Sisa tagihan pelanggan</p>
+                </div>
+              </article>
+            </div>
 
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Transaksi Hari Ini</span>
-                <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-calendar-day text-sm" aria-hidden="true"></i>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Pesanan Aktif</span>
+                  <div class="w-9 h-9 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-spinner text-sm" aria-hidden="true"></i>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <p id="stat-hari-ini" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Pesanan masuk hari ini</p>
-              </div>
-            </article>
+                <div>
+                  <p id="stat-aktif" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Antrian &amp; Dalam Proses</p>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="kpi-card h-full bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 atelier-card flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Transaksi Hari Ini</span>
+                  <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-calendar-day text-sm" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div>
+                  <p id="stat-hari-ini" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Pesanan masuk hari ini</p>
+                </div>
+              </article>
+            </div>
           </div>
 
           <!-- TRANSAKSI TERBARU -->
@@ -496,7 +523,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
             <div>
               <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Daftar Pesanan</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Kelola transaksi, kirim tagihan WA, cetak kwitansi.</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Kelola transaksi, kirim tagihan WA, atau centang hingga 4 nota untuk cetak F4.</p>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-sm">
               <button id="btn-print-selected" onclick="openPrintModalMode3()" class="hidden inline-flex items-center gap-gutter-sm bg-light-inverse-surface hover:bg-light-on-surface text-light-inverse-on-surface px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
@@ -958,6 +985,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         loginEl.classList.remove('hidden');
         loginEl.classList.add('flex');
       }
+      if (typeof resizeVantaInstances === 'function') resizeVantaInstances();
     }
 
     function checkAuthOnLoad() {
@@ -1075,8 +1103,198 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let activeSinglePrintTrx = null;
     let currentPrintMode = 1;
     let deferredPrompt = null;
+    let lenisInstance = null;
     // Deteksi apakah berjalan di dalam Google Apps Script
     const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+    const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function initWordRevealScrollTrigger(scopeEl) {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || prefersReducedMotion()) return;
+      const root = scopeEl || document.getElementById('app-shell');
+      if (!root) return;
+      const headings = root.querySelectorAll('main h2, main h3');
+      headings.forEach(h => {
+        if (h.dataset.wordSplit === 'true') return;
+        const text = (h.textContent || '').trim();
+        if (!text) return;
+        h.dataset.wordSplit = 'true';
+        const words = text.split(/\s+/);
+        h.innerHTML = words.map(w => `<span class="word-reveal inline-block mr-[0.26em]">${escapeHtml(w)}</span>`).join('');
+        const spans = h.querySelectorAll('.word-reveal');
+        gsap.fromTo(spans,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.42,
+            stagger: 0.06,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: h,
+              start: 'top 92%',
+              once: true
+            }
+          }
+        );
+      });
+    }
+
+    function initCardHoverMotion() {
+      if (typeof Motion === 'undefined' || !Motion.animate || prefersReducedMotion()) return;
+      document.querySelectorAll('.kpi-card').forEach(card => {
+        if (card.dataset.motionHover === 'true') return;
+        card.dataset.motionHover = 'true';
+        card.addEventListener('pointerenter', () => {
+          try { Motion.animate(card, { y: -3, scale: 1.01 }, { duration: 0.2, easing: [0.22, 1, 0.36, 1] }); } catch (e) {}
+        });
+        card.addEventListener('pointerleave', () => {
+          try { Motion.animate(card, { y: 0, scale: 1 }, { duration: 0.2, easing: [0.22, 1, 0.36, 1] }); } catch (e) {}
+        });
+      });
+    }
+
+    let vantaLoginInstance = null;
+    let vantaDashboardInstance = null;
+
+    function initVantaNet() {
+      if (typeof VANTA === 'undefined' || !VANTA.NET || prefersReducedMotion()) return;
+      const vantaOpts = {
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 160.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0x005C55,
+        backgroundColor: 0xF7FAF8,
+        points: 9.00,
+        maxDistance: 21.00,
+        spacing: 18.00,
+        showDots: true
+      };
+      try {
+        const loginEl = document.getElementById('login-screen');
+        if (loginEl && !vantaLoginInstance) {
+          vantaLoginInstance = VANTA.NET(Object.assign({ el: loginEl }, vantaOpts));
+        }
+      } catch (e) {}
+      try {
+        const dashHeroEl = document.getElementById('dashboard-hero-vanta');
+        if (dashHeroEl && !vantaDashboardInstance) {
+          vantaDashboardInstance = VANTA.NET(Object.assign({ el: dashHeroEl }, vantaOpts, { points: 8.00, maxDistance: 19.00, spacing: 19.00 }));
+        }
+      } catch (e) {}
+    }
+
+    function resizeVantaInstances() {
+      requestAnimationFrame(() => {
+        try { if (vantaLoginInstance && typeof vantaLoginInstance.resize === 'function') vantaLoginInstance.resize(); } catch (e) {}
+        try { if (vantaDashboardInstance && typeof vantaDashboardInstance.resize === 'function') vantaDashboardInstance.resize(); } catch (e) {}
+      });
+    }
+
+    function initLenisAndMotion() {
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+      if (typeof Lenis !== 'undefined' && !prefersReducedMotion()) {
+        try {
+          lenisInstance = new Lenis({
+            duration: 1.05,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            touchMultiplier: 1.5
+          });
+          if (typeof ScrollTrigger !== 'undefined') {
+            lenisInstance.on('scroll', ScrollTrigger.update);
+          }
+          function raf(time) {
+            if (lenisInstance) lenisInstance.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        } catch (e) {}
+      }
+      if (typeof Motion !== 'undefined' && Motion.animate && !prefersReducedMotion()) {
+        try {
+          const loginLogo = document.getElementById('login-logo-box');
+          if (loginLogo) {
+            Motion.animate(loginLogo, { scale: [0.92, 1], opacity: [0, 1] }, { duration: 0.45, easing: [0.22, 1, 0.36, 1] });
+          }
+        } catch (e) {}
+      }
+      initVantaNet();
+      initCardHoverMotion();
+      initWordRevealScrollTrigger();
+    }
+
+    function pauseLenis() {
+      if (lenisInstance && typeof lenisInstance.stop === 'function') lenisInstance.stop();
+    }
+
+    function resumeLenis() {
+      if (lenisInstance && typeof lenisInstance.start === 'function') lenisInstance.start();
+    }
+
+    function animateModalOpen(modalEl) {
+      pauseLenis();
+      if (typeof gsap === 'undefined' || prefersReducedMotion() || !modalEl) return;
+      const card = modalEl.firstElementChild;
+      if (card) {
+        gsap.fromTo(card,
+          { opacity: 0, scale: 0.96, y: 12 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+
+    function animateDashboardKPIs() {
+      if (prefersReducedMotion()) return;
+      const cards = document.querySelectorAll('#tab-dashboard .kpi-card');
+      if (cards.length && typeof Motion !== 'undefined' && Motion.animate) {
+        cards.forEach((card, idx) => {
+          try {
+            Motion.animate(card,
+              { opacity: [0, 1], y: [14, 0] },
+              { duration: 0.36, delay: idx * 0.05, easing: [0.22, 1, 0.36, 1] }
+            );
+          } catch (e) {}
+        });
+      }
+      if (typeof gsap !== 'undefined') {
+        const rows = document.querySelectorAll('#dashboard-recent-list > div[role="button"]');
+        if (rows.length) {
+          gsap.fromTo(rows,
+            { opacity: 0, x: -8 },
+            { opacity: 1, x: 0, duration: 0.3, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+        }
+      }
+    }
+
+    function animateStatValue(el, target, isCurrency) {
+      if (!el) return;
+      const finalText = isCurrency ? formatRupiah(target) : String(target);
+      if (typeof gsap === 'undefined' || prefersReducedMotion() || target === 0) {
+        el.innerText = finalText;
+        return;
+      }
+      const counter = { val: 0 };
+      gsap.to(counter, {
+        val: target,
+        duration: 0.55,
+        ease: 'power2.out',
+        onUpdate: () => {
+          const rounded = Math.round(counter.val);
+          el.innerText = isCurrency ? formatRupiah(rounded) : String(rounded);
+        },
+        onComplete: () => {
+          el.innerText = finalText;
+        }
+      });
+    }
 
     // Inisialisasi saat halaman dimuat
     document.addEventListener('DOMContentLoaded', () => {
@@ -1084,6 +1302,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       applySettingsToUI();
       checkAuthOnLoad();
       initStandbyBlur();
+      initLenisAndMotion();
       document.getElementById('trx-tanggal').value = getTodayDate();
       refreshAllData();
     });
@@ -1172,6 +1391,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       el.className = `${bg} px-4 py-3 rounded-md shadow-lg font-label text-label-md flex items-center gap-gutter-sm pointer-events-auto transition-opacity`;
       el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}" aria-hidden="true"></i><span>${escapeHtml(msg)}</span>`;
       c.appendChild(el);
+      if (typeof Motion !== 'undefined' && Motion.animate && !prefersReducedMotion()) {
+        try { Motion.animate(el, { opacity: [0, 1], y: [-10, 0], scale: [0.96, 1] }, { duration: 0.25 }); } catch (e) {}
+      }
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
     }
     function setLoading(show, text = 'Memproses...') {
@@ -1197,7 +1419,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         btn.classList.toggle('text-light-primary', active);
         btn.classList.toggle('text-light-on-surface-variant', !active);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (lenisInstance && typeof lenisInstance.scrollTo === 'function') {
+        lenisInstance.scrollTo(0, { immediate: false });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (typeof gsap !== 'undefined' && !prefersReducedMotion()) {
+        const activeSection = document.getElementById('tab-' + tab);
+        if (activeSection) {
+          gsap.fromTo(activeSection,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+          initWordRevealScrollTrigger(activeSection);
+        }
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+        if (tab === 'dashboard') animateDashboardKPIs();
+      }
     }
 
     // ==================== SINKRONISASI DATA ====================
@@ -1664,10 +1902,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (t.Status_Pesanan === 'Antrian' || t.Status_Pesanan === 'Proses') aktif++;
         if (t.Tanggal === today) hariIni++;
       });
-      document.getElementById('stat-pemasukan').innerText = formatRupiah(pemasukan);
-      document.getElementById('stat-piutang').innerText = formatRupiah(piutang);
-      document.getElementById('stat-aktif').innerText = aktif;
-      document.getElementById('stat-hari-ini').innerText = hariIni;
+      const omzet = pemasukan + piutang;
+      animateStatValue(document.getElementById('stat-omzet'), omzet, true);
+      animateStatValue(document.getElementById('stat-pemasukan'), pemasukan, true);
+      animateStatValue(document.getElementById('stat-piutang'), piutang, true);
+      animateStatValue(document.getElementById('stat-aktif'), aktif, false);
+      animateStatValue(document.getElementById('stat-hari-ini'), hariIni, false);
 
       const recentEl = document.getElementById('dashboard-recent-list');
       const recent = allTransactions.slice(0, 5);
@@ -1845,6 +2085,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const modal = document.getElementById('trx-detail-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      animateModalOpen(modal);
     }
 
     function closeTransactionDetailModal() {
@@ -1852,6 +2093,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       activeDetailId = null;
+      resumeLenis();
     }
 
     function detailPrint() {
@@ -1888,6 +2130,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const modal = document.getElementById('trx-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      animateModalOpen(modal);
     }
 
     function editTransaction(id) {
@@ -1909,12 +2152,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const modal = document.getElementById('trx-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      animateModalOpen(modal);
     }
 
     function closeTransactionModal() {
       const modal = document.getElementById('trx-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      resumeLenis();
     }
 
     function calculateTrx() {
