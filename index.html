@@ -602,6 +602,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </button>
             </div>
           </form>
+
+          <!-- SINKRONISASI GOOGLE SHEET (APPS SCRIPT WEB APP) -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-6 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-4 border-b border-light-surface-container">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-table text-base" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">Sinkronisasi Google Sheet</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Hubungkan aplikasi ke Web App URL Google Apps Script untuk penyimpanan cloud.</p>
+                </div>
+              </div>
+              <span id="gas-sync-status" class="self-start sm:self-center px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container text-light-on-surface-variant">
+                Mode Demo Lokal
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="set-gas-url" class="font-label text-label-md text-light-on-surface-variant">Web App URL Google Apps Script</label>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+                <input id="set-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-mono text-mono-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" onclick="saveGasUrl()" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary hover:bg-light-primary-container text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-md shadow-sm transition-colors duration-state-change">
+                    <i class="fa-solid fa-link text-xs" aria-hidden="true"></i>
+                    <span>Simpan &amp; Sinkronkan</span>
+                  </button>
+                  <button id="btn-clear-gas" type="button" onclick="clearGasUrl()" title="Putuskan Koneksi" aria-label="Putuskan Koneksi" class="hidden w-10 h-10 rounded-md bg-light-error-container hover:bg-light-error text-light-on-error-container hover:text-light-on-error flex items-center justify-center transition-colors duration-state-change">
+                    <i class="fa-solid fa-link-slash text-xs" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1">
+                Kosongkan untuk menyimpan data secara lokal di browser. Jika diisi URL Web App (<code class="font-mono text-mono-sm">/exec</code>), transaksi dan pengaturan akan otomatis tersinkron ke Google Sheet.
+              </p>
+            </div>
+
+            <!-- Panduan & Kode Apps Script -->
+            <div class="pt-3 border-t border-light-surface-container flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <button type="button" onclick="toggleGasCodeBox()" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                  <i id="gas-code-chevron" class="fa-solid fa-code text-xs" aria-hidden="true"></i>
+                  <span id="gas-code-toggle-label">Lihat Kode Google Apps Script (Code.gs)</span>
+                </button>
+                <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                  <i class="fa-regular fa-copy text-xs" aria-hidden="true"></i>
+                  <span>Salin Kode</span>
+                </button>
+              </div>
+
+              <div id="gas-code-panel" class="hidden flex-col gap-gutter-sm bg-light-surface-container-low rounded-md p-4 border border-light-outline-variant/60">
+                <ol class="list-decimal list-inside font-body text-body-sm text-light-on-surface-variant space-y-1">
+                  <li>Buka Google Sheet baru, lalu klik menu <strong class="font-semibold text-light-on-surface">Ekstensi → Apps Script</strong>.</li>
+                  <li>Hapus kode bawaan di <code class="font-mono text-mono-sm">Code.gs</code>, lalu tempel kode di bawah ini dan simpan.</li>
+                  <li>Klik <strong class="font-semibold text-light-on-surface">Terapkan (Deploy) → Deployment baru → Aplikasi web</strong>.</li>
+                  <li>Pilih <strong class="font-semibold text-light-on-surface">Yang memiliki akses: Siapa saja</strong>, lalu salin URL <code class="font-mono text-mono-sm">/exec</code> ke kolom di atas.</li>
+                </ol>
+                <textarea id="gas-code-textarea" readonly rows="10" class="w-full p-3 bg-light-inverse-surface text-light-inverse-on-surface rounded-DEFAULT font-mono text-mono-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
+              </div>
+            </div>
+          </div>
         </section>
 
       </div>
@@ -1058,77 +1119,324 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // ==================== SINKRONISASI DATA ====================
+    function getGasWebAppUrl() {
+      return (safeGetStorage('someone_gas_url') || '').trim();
+    }
+
+    function updateGasSyncStatusUI() {
+      const url = getGasWebAppUrl();
+      const badge = document.getElementById('gas-sync-status');
+      const clearBtn = document.getElementById('btn-clear-gas');
+      const input = document.getElementById('set-gas-url');
+      if (input && input.value.trim() !== url) input.value = url;
+      if (clearBtn) clearBtn.classList.toggle('hidden', !url);
+      if (!badge) return;
+      if (isGAS) {
+        badge.innerText = 'Apps Script Internal';
+        badge.className = 'self-start sm:self-center px-3 py-1 rounded-full font-label text-label-sm bg-success-container text-on-success-container';
+      } else if (url) {
+        badge.innerText = 'Terhubung Google Sheet';
+        badge.className = 'self-start sm:self-center px-3 py-1 rounded-full font-label text-label-sm bg-success-container text-on-success-container';
+      } else {
+        badge.innerText = 'Mode Demo Lokal';
+        badge.className = 'self-start sm:self-center px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container text-light-on-surface-variant';
+      }
+    }
+
+    function saveGasUrl() {
+      const input = document.getElementById('set-gas-url');
+      const url = (input ? input.value : '').trim();
+      if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(url) && !/^https?:\/\//i.test(url)) {
+        showToast('Masukkan URL Web App Google Apps Script yang valid (https://...).', 'error');
+        return;
+      }
+      safeSetStorage('someone_gas_url', url);
+      updateGasSyncStatusUI();
+      if (!url) {
+        showToast('URL dihapus. Menggunakan penyimpanan lokal.', 'info');
+        refreshAllData();
+        return;
+      }
+      showToast('URL Web App disimpan. Menguji sinkronisasi...', 'info');
+      refreshAllData();
+    }
+
+    function clearGasUrl() {
+      safeSetStorage('someone_gas_url', '');
+      const input = document.getElementById('set-gas-url');
+      if (input) input.value = '';
+      updateGasSyncStatusUI();
+      refreshAllData();
+      showToast('Koneksi Google Sheet diputuskan.', 'info');
+    }
+
+    async function callGasWebApp(action, data = {}) {
+      const url = getGasWebAppUrl();
+      if (!url) throw new Error('URL Apps Script belum diatur.');
+      let res;
+      if (action === 'getInitialData') {
+        const sep = url.includes('?') ? '&' : '?';
+        res = await fetch(url + sep + 'action=getInitialData', { method: 'GET' });
+      } else {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, ...data })
+        });
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    function getAppsScriptTemplate() {
+      return [
+        "const SHEET_TRX = 'Transaksi';",
+        "const SHEET_SET = 'Pengaturan';",
+        "const TRX_HEADERS = ['ID_Transaksi','Tanggal','Nama_Pelanggan','No_HP_Pelanggan','Jenis_Jasa_Pesanan','Deskripsi_Detail','Qty','Harga_Satuan','Total_Harga','DP_Bayar','Sisa_Tagihan','Status_Pembayaran','Status_Pesanan'];",
+        "",
+        "function doGet(e) {",
+        "  const action = (e && e.parameter && e.parameter.action) || 'getInitialData';",
+        "  if (action === 'getInitialData') return jsonResponse_(getInitialData());",
+        "  return jsonResponse_({ status: 'error', message: 'Aksi GET tidak dikenal.' });",
+        "}",
+        "",
+        "function doPost(e) {",
+        "  try {",
+        "    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');",
+        "    if (body.action === 'saveSettings') return jsonResponse_(saveSettings(body.settings));",
+        "    if (body.action === 'saveTransaction') return jsonResponse_(saveTransaction(body.payload, body.isEdit));",
+        "    if (body.action === 'deleteTransaction') return jsonResponse_(deleteTransaction(body.id));",
+        "    return jsonResponse_({ status: 'error', message: 'Aksi POST tidak dikenal.' });",
+        "  } catch (err) {",
+        "    return jsonResponse_({ status: 'error', message: err.toString() });",
+        "  }",
+        "}",
+        "",
+        "function jsonResponse_(obj) {",
+        "  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);",
+        "}",
+        "",
+        "function getOrCreateSheets_() {",
+        "  const ss = SpreadsheetApp.getActiveSpreadsheet();",
+        "  let trxSheet = ss.getSheetByName(SHEET_TRX);",
+        "  if (!trxSheet) {",
+        "    trxSheet = ss.insertSheet(SHEET_TRX);",
+        "    trxSheet.appendRow(TRX_HEADERS);",
+        "  }",
+        "  let setSheet = ss.getSheetByName(SHEET_SET);",
+        "  if (!setSheet) {",
+        "    setSheet = ss.insertSheet(SHEET_SET);",
+        "    setSheet.appendRow(['Key', 'Value']);",
+        "  }",
+        "  return { trxSheet, setSheet };",
+        "}",
+        "",
+        "function getInitialData() {",
+        "  const { trxSheet, setSheet } = getOrCreateSheets_();",
+        "  const setRows = setSheet.getDataRange().getValues();",
+        "  const settings = { Nama_Instansi: 'SOMEONE', Atas_Nama: 'MUFLICHUN', No_HP: '', Alamat: '', Logo_URL: '', Catatan_Kaki: 'Terima kasih atas kepercayaan Anda.' };",
+        "  for (let i = 1; i < setRows.length; i++) {",
+        "    if (setRows[i][0]) settings[setRows[i][0]] = setRows[i][1];",
+        "  }",
+        "  return { status: 'success', settings: settings, transactions: readTransactions_(trxSheet) };",
+        "}",
+        "",
+        "function readTransactions_(trxSheet) {",
+        "  const rows = trxSheet.getDataRange().getValues();",
+        "  const list = [];",
+        "  for (let i = rows.length - 1; i >= 1; i--) {",
+        "    const r = rows[i];",
+        "    if (!r[0]) continue;",
+        "    const tgl = r[1] instanceof Date ? Utilities.formatDate(r[1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[1] || '');",
+        "    list.push({",
+        "      ID_Transaksi: String(r[0]), Tanggal: tgl, Nama_Pelanggan: String(r[2] || ''),",
+        "      No_HP_Pelanggan: String(r[3] || ''), Jenis_Jasa_Pesanan: String(r[4] || ''),",
+        "      Deskripsi_Detail: String(r[5] || ''), Qty: Number(r[6]) || 1,",
+        "      Harga_Satuan: Number(r[7]) || 0, Total_Harga: Number(r[8]) || 0,",
+        "      DP_Bayar: Number(r[9]) || 0, Sisa_Tagihan: Number(r[10]) || 0,",
+        "      Status_Pembayaran: String(r[11] || 'Belum Bayar'), Status_Pesanan: String(r[12] || 'Antrian')",
+        "    });",
+        "  }",
+        "  return list;",
+        "}",
+        "",
+        "function saveSettings(newSet) {",
+        "  const { setSheet } = getOrCreateSheets_();",
+        "  setSheet.clearContents();",
+        "  setSheet.appendRow(['Key', 'Value']);",
+        "  Object.keys(newSet || {}).forEach(k => setSheet.appendRow([k, newSet[k]]));",
+        "  return { status: 'success', settings: newSet, message: 'Pengaturan tersimpan di Google Sheet!' };",
+        "}",
+        "",
+        "function saveTransaction(payload, isEdit) {",
+        "  const { trxSheet } = getOrCreateSheets_();",
+        "  const qty = Number(payload.Qty) || 1;",
+        "  const harga = Number(payload.Harga_Satuan) || 0;",
+        "  const dp = Number(payload.DP_Bayar) || 0;",
+        "  const total = qty * harga;",
+        "  const sisa = Math.max(0, total - dp);",
+        "  const statusBayar = (total > 0 && sisa === 0) ? 'Lunas' : (dp > 0 ? 'DP' : 'Belum Bayar');",
+        "  const id = (isEdit && payload.ID_Transaksi) ? payload.ID_Transaksi : ('INV-' + String(payload.Tanggal || '').replace(/-/g, '') + '-' + String(trxSheet.getLastRow()).padStart(3, '0'));",
+        "  const rowData = [id, payload.Tanggal, payload.Nama_Pelanggan, payload.No_HP_Pelanggan, payload.Jenis_Jasa_Pesanan, payload.Deskripsi_Detail, qty, harga, total, dp, sisa, statusBayar, payload.Status_Pesanan];",
+        "  if (isEdit) {",
+        "    const rows = trxSheet.getDataRange().getValues();",
+        "    for (let i = 1; i < rows.length; i++) {",
+        "      if (String(rows[i][0]) === String(id)) { trxSheet.getRange(i + 1, 1, 1, rowData.length).setValues([rowData]); break; }",
+        "    }",
+        "  } else {",
+        "    trxSheet.appendRow(rowData);",
+        "  }",
+        "  return { status: 'success', transactions: readTransactions_(trxSheet), message: isEdit ? 'Transaksi diperbarui!' : 'Pesanan baru disimpan!' };",
+        "}",
+        "",
+        "function deleteTransaction(id) {",
+        "  const { trxSheet } = getOrCreateSheets_();",
+        "  const rows = trxSheet.getDataRange().getValues();",
+        "  for (let i = rows.length - 1; i >= 1; i--) {",
+        "    if (String(rows[i][0]) === String(id)) { trxSheet.deleteRow(i + 1); break; }",
+        "  }",
+        "  return { status: 'success', transactions: readTransactions_(trxSheet), message: 'Transaksi dihapus!' };",
+        "}"
+      ].join('\n');
+    }
+
+    function toggleGasCodeBox() {
+      const panel = document.getElementById('gas-code-panel');
+      const label = document.getElementById('gas-code-toggle-label');
+      const textarea = document.getElementById('gas-code-textarea');
+      if (!textarea.value) textarea.value = getAppsScriptTemplate();
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      panel.classList.toggle('flex', isHidden);
+      label.innerText = isHidden ? 'Sembunyikan Kode Google Apps Script' : 'Lihat Kode Google Apps Script (Code.gs)';
+    }
+
+    function copyAppsScriptCode() {
+      const code = getAppsScriptTemplate();
+      const textarea = document.getElementById('gas-code-textarea');
+      if (textarea) textarea.value = code;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code)
+          .then(() => showToast('Kode Apps Script berhasil disalin!'))
+          .catch(() => fallbackCopyCode(textarea));
+      } else {
+        fallbackCopyCode(textarea);
+      }
+    }
+
+    function fallbackCopyCode(textarea) {
+      if (!textarea) return;
+      const panel = document.getElementById('gas-code-panel');
+      if (panel && panel.classList.contains('hidden')) toggleGasCodeBox();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Kode Apps Script berhasil disalin!');
+      } catch (e) {
+        showToast('Pilih semua kode lalu tekan Ctrl+C / Salin.', 'info');
+      }
+    }
+
+    function loadLocalDemoTransactions() {
+      allTransactions = JSON.parse(safeGetStorage('someone_demo_trx')) || [
+        {
+          ID_Transaksi: 'INV-20261218-001',
+          Tanggal: getTodayDate(),
+          Nama_Pelanggan: 'Ahmad Fauzi',
+          No_HP_Pelanggan: '081234567890',
+          Jenis_Jasa_Pesanan: 'Cetak Banner 3x1m',
+          Deskripsi_Detail: 'Finishing mata ayam 4 sudut',
+          Qty: 2,
+          Harga_Satuan: 75000,
+          Total_Harga: 150000,
+          DP_Bayar: 150000,
+          Sisa_Tagihan: 0,
+          Status_Pembayaran: 'Lunas',
+          Status_Pesanan: 'Selesai'
+        },
+        {
+          ID_Transaksi: 'INV-20261218-002',
+          Tanggal: getTodayDate(),
+          Nama_Pelanggan: 'Siti Aminah',
+          No_HP_Pelanggan: '085678901234',
+          Jenis_Jasa_Pesanan: 'Undangan Pernikahan Softcover',
+          Deskripsi_Detail: 'Kertas Jasmine 210gsm + Plastik OPP',
+          Qty: 200,
+          Harga_Satuan: 2500,
+          Total_Harga: 500000,
+          DP_Bayar: 250000,
+          Sisa_Tagihan: 250000,
+          Status_Pembayaran: 'DP',
+          Status_Pesanan: 'Proses'
+        },
+        {
+          ID_Transaksi: 'INV-20261217-003',
+          Tanggal: getTodayDate(),
+          Nama_Pelanggan: 'Bengkel Maju Jaya',
+          No_HP_Pelanggan: '082134567899',
+          Jenis_Jasa_Pesanan: 'Nota Rangkap 2 NCR',
+          Deskripsi_Detail: '10 Buku ukuran 1/4 folio, tinta biru',
+          Qty: 10,
+          Harga_Satuan: 35000,
+          Total_Harga: 350000,
+          DP_Bayar: 0,
+          Sisa_Tagihan: 350000,
+          Status_Pembayaran: 'Belum Bayar',
+          Status_Pesanan: 'Antrian'
+        }
+      ];
+      renderAll();
+    }
+
     function refreshAllData() {
-      if (!isGAS) {
-        allTransactions = JSON.parse(safeGetStorage('someone_demo_trx')) || [
-          {
-            ID_Transaksi: 'INV-20261218-001',
-            Tanggal: getTodayDate(),
-            Nama_Pelanggan: 'Ahmad Fauzi',
-            No_HP_Pelanggan: '081234567890',
-            Jenis_Jasa_Pesanan: 'Cetak Banner 3x1m',
-            Deskripsi_Detail: 'Finishing mata ayam 4 sudut',
-            Qty: 2,
-            Harga_Satuan: 75000,
-            Total_Harga: 150000,
-            DP_Bayar: 150000,
-            Sisa_Tagihan: 0,
-            Status_Pembayaran: 'Lunas',
-            Status_Pesanan: 'Selesai'
-          },
-          {
-            ID_Transaksi: 'INV-20261218-002',
-            Tanggal: getTodayDate(),
-            Nama_Pelanggan: 'Siti Aminah',
-            No_HP_Pelanggan: '085678901234',
-            Jenis_Jasa_Pesanan: 'Undangan Pernikahan Softcover',
-            Deskripsi_Detail: 'Kertas Jasmine 210gsm + Plastik OPP',
-            Qty: 200,
-            Harga_Satuan: 2500,
-            Total_Harga: 500000,
-            DP_Bayar: 250000,
-            Sisa_Tagihan: 250000,
-            Status_Pembayaran: 'DP',
-            Status_Pesanan: 'Proses'
-          },
-          {
-            ID_Transaksi: 'INV-20261217-003',
-            Tanggal: getTodayDate(),
-            Nama_Pelanggan: 'Bengkel Maju Jaya',
-            No_HP_Pelanggan: '082134567899',
-            Jenis_Jasa_Pesanan: 'Nota Rangkap 2 NCR',
-            Deskripsi_Detail: '10 Buku ukuran 1/4 folio, tinta biru',
-            Qty: 10,
-            Harga_Satuan: 35000,
-            Total_Harga: 350000,
-            DP_Bayar: 0,
-            Sisa_Tagihan: 350000,
-            Status_Pembayaran: 'Belum Bayar',
-            Status_Pesanan: 'Antrian'
-          }
-        ];
-        renderAll();
+      const gasUrl = getGasWebAppUrl();
+      if (!isGAS && !gasUrl) {
+        loadLocalDemoTransactions();
         return;
       }
       setLoading(true, 'Menyinkronkan Google Sheets...');
-      google.script.run
-        .withSuccessHandler(res => {
-          setLoading(false);
-          if (res.status === 'success') {
-            appSettings = res.settings;
-            safeSetStorage('someone_settings', JSON.stringify(appSettings));
-            allTransactions = res.transactions || [];
-            applySettingsToUI();
-            renderAll();
-          } else {
-            showToast(res.message, 'error');
-          }
-        })
-        .withFailureHandler(err => {
-          setLoading(false);
-          showToast('Gagal memuat data: ' + err, 'error');
-        })
-        .getInitialData();
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            setLoading(false);
+            if (res.status === 'success') {
+              appSettings = res.settings;
+              safeSetStorage('someone_settings', JSON.stringify(appSettings));
+              allTransactions = res.transactions || [];
+              applySettingsToUI();
+              renderAll();
+            } else {
+              showToast(res.message, 'error');
+            }
+          })
+          .withFailureHandler(err => {
+            setLoading(false);
+            showToast('Gagal memuat data: ' + err, 'error');
+          })
+          .getInitialData();
+      } else {
+        callGasWebApp('getInitialData')
+          .then(res => {
+            setLoading(false);
+            if (res && res.status === 'success') {
+              if (res.settings) {
+                appSettings = res.settings;
+                safeSetStorage('someone_settings', JSON.stringify(appSettings));
+              }
+              allTransactions = res.transactions || [];
+              applySettingsToUI();
+              renderAll();
+              showToast('Data tersinkron dengan Google Sheet!');
+            } else {
+              showToast((res && res.message) || 'Respon tidak valid dari Apps Script.', 'error');
+            }
+          })
+          .catch(err => {
+            setLoading(false);
+            showToast('Gagal sinkron Google Sheet: ' + err.message, 'error');
+            loadLocalDemoTransactions();
+          });
+      }
     }
 
     function renderLogoBoxes(logoUrl) {
@@ -1207,6 +1515,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('set-logo').value = appSettings.Logo_URL || '';
       document.getElementById('set-alamat').value = appSettings.Alamat || '';
       document.getElementById('set-catatan').value = appSettings.Catatan_Kaki || '';
+      updateGasSyncStatusUI();
     }
 
     function handleSaveSettings(e) {
@@ -1219,7 +1528,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         Alamat: document.getElementById('set-alamat').value.trim(),
         Catatan_Kaki: document.getElementById('set-catatan').value.trim()
       };
-      if (!isGAS) {
+      const gasUrl = getGasWebAppUrl();
+      if (!isGAS && !gasUrl) {
         appSettings = newSet;
         safeSetStorage('someone_settings', JSON.stringify(appSettings));
         applySettingsToUI();
@@ -1227,18 +1537,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
       setLoading(true, 'Menyimpan pengaturan...');
-      google.script.run
-        .withSuccessHandler(res => {
-          setLoading(false);
-          if (res.status === 'success') {
-            appSettings = res.settings;
-            safeSetStorage('someone_settings', JSON.stringify(appSettings));
-            applySettingsToUI();
-            showToast(res.message);
-          } else showToast(res.message, 'error');
-        })
-        .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
-        .saveSettings(newSet);
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            setLoading(false);
+            if (res.status === 'success') {
+              appSettings = res.settings;
+              safeSetStorage('someone_settings', JSON.stringify(appSettings));
+              applySettingsToUI();
+              showToast(res.message);
+            } else showToast(res.message, 'error');
+          })
+          .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+          .saveSettings(newSet);
+      } else {
+        callGasWebApp('saveSettings', { settings: newSet })
+          .then(res => {
+            setLoading(false);
+            if (res && res.status === 'success') {
+              appSettings = res.settings || newSet;
+              safeSetStorage('someone_settings', JSON.stringify(appSettings));
+              applySettingsToUI();
+              showToast(res.message || 'Pengaturan disimpan ke Google Sheet!');
+            } else {
+              showToast((res && res.message) || 'Gagal menyimpan ke Google Sheet.', 'error');
+            }
+          })
+          .catch(err => { setLoading(false); showToast('Gagal menyimpan: ' + err.message, 'error'); });
+      }
     }
 
     // ==================== RENDER DASHBOARD & DAFTAR TRANSAKSI ====================
@@ -1545,7 +1871,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         DP_Bayar: Number(document.getElementById('trx-dp').value) || 0,
         Status_Pesanan: document.getElementById('trx-status-pesanan').value
       };
-      if (!isGAS) {
+      const gasUrl = getGasWebAppUrl();
+      if (!isGAS && !gasUrl) {
         const total = payload.Qty * payload.Harga_Satuan;
         const sisa = Math.max(0, total - payload.DP_Bayar);
         payload.Total_Harga = total;
@@ -1564,23 +1891,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
       setLoading(true, isEdit ? 'Memperbarui transaksi...' : 'Menyimpan pesanan baru...');
-      google.script.run
-        .withSuccessHandler(res => {
-          setLoading(false);
-          if (res.status === 'success') {
-            allTransactions = res.transactions;
-            closeTransactionModal();
-            renderAll();
-            showToast(res.message);
-          } else showToast(res.message, 'error');
-        })
-        .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
-        .saveTransaction(payload, isEdit);
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            setLoading(false);
+            if (res.status === 'success') {
+              allTransactions = res.transactions;
+              closeTransactionModal();
+              renderAll();
+              showToast(res.message);
+            } else showToast(res.message, 'error');
+          })
+          .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+          .saveTransaction(payload, isEdit);
+      } else {
+        callGasWebApp('saveTransaction', { payload, isEdit })
+          .then(res => {
+            setLoading(false);
+            if (res && res.status === 'success') {
+              allTransactions = res.transactions || allTransactions;
+              closeTransactionModal();
+              renderAll();
+              showToast(res.message || 'Tersimpan ke Google Sheet!');
+            } else {
+              showToast((res && res.message) || 'Gagal menyimpan ke Google Sheet.', 'error');
+            }
+          })
+          .catch(err => { setLoading(false); showToast('Gagal menyimpan: ' + err.message, 'error'); });
+      }
     }
 
     function deleteTrx(id) {
       if (!confirm('Hapus transaksi ' + id + ' secara permanen?')) return;
-      if (!isGAS) {
+      const gasUrl = getGasWebAppUrl();
+      if (!isGAS && !gasUrl) {
         allTransactions = allTransactions.filter(x => x.ID_Transaksi !== id);
         selectedPrintIds = selectedPrintIds.filter(x => x !== id);
         safeSetStorage('someone_demo_trx', JSON.stringify(allTransactions));
@@ -1589,18 +1933,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
       setLoading(true, 'Menghapus transaksi...');
-      google.script.run
-        .withSuccessHandler(res => {
-          setLoading(false);
-          if (res.status === 'success') {
-            allTransactions = res.transactions;
-            selectedPrintIds = selectedPrintIds.filter(x => x !== id);
-            renderAll();
-            showToast(res.message);
-          } else showToast(res.message, 'error');
-        })
-        .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
-        .deleteTransaction(id);
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            setLoading(false);
+            if (res.status === 'success') {
+              allTransactions = res.transactions;
+              selectedPrintIds = selectedPrintIds.filter(x => x !== id);
+              renderAll();
+              showToast(res.message);
+            } else showToast(res.message, 'error');
+          })
+          .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+          .deleteTransaction(id);
+      } else {
+        callGasWebApp('deleteTransaction', { id })
+          .then(res => {
+            setLoading(false);
+            if (res && res.status === 'success') {
+              allTransactions = res.transactions || allTransactions.filter(x => x.ID_Transaksi !== id);
+              selectedPrintIds = selectedPrintIds.filter(x => x !== id);
+              renderAll();
+              showToast(res.message || 'Transaksi dihapus dari Google Sheet!');
+            } else {
+              showToast((res && res.message) || 'Gagal menghapus di Google Sheet.', 'error');
+            }
+          })
+          .catch(err => { setLoading(false); showToast('Gagal menghapus: ' + err.message, 'error'); });
+      }
     }
 
     // ==================== KIRIM WHATSAPP ====================
