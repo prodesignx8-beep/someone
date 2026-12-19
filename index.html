@@ -310,6 +310,132 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       filter: blur(6px);
       user-select: none;
     }
+
+    /* ==================== PILIHAN GAYA TAMPILAN (UI STYLES) ==================== */
+    /* 1. Glassmorphism */
+    body[data-ui-style="glass"] {
+      background: radial-gradient(circle at 12% 18%, rgba(163, 250, 239, 0.42) 0%, transparent 42%),
+                  radial-gradient(circle at 88% 15%, rgba(15, 118, 110, 0.18) 0%, transparent 40%),
+                  radial-gradient(circle at 75% 82%, rgba(3, 105, 161, 0.14) 0%, transparent 45%),
+                  #E8F3F1 !important;
+      background-attachment: fixed !important;
+    }
+    body[data-ui-style="glass"] .atelier-card,
+    body[data-ui-style="glass"] #app-shell aside,
+    body[data-ui-style="glass"] #app-shell header,
+    body[data-ui-style="glass"] #app-shell nav[aria-label="Navigasi seluler"],
+    body[data-ui-style="glass"] #trx-modal > div,
+    body[data-ui-style="glass"] #trx-detail-modal > div,
+    body[data-ui-style="glass"] #login-screen > div.relative {
+      background: rgba(255, 255, 255, 0.62) !important;
+      backdrop-filter: blur(18px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
+      box-shadow: 0 10px 30px -6px rgba(0, 92, 85, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    body[data-ui-style="glass"] input:not([type="checkbox"]),
+    body[data-ui-style="glass"] select,
+    body[data-ui-style="glass"] textarea {
+      background: rgba(255, 255, 255, 0.55) !important;
+      border-color: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(8px) !important;
+    }
+
+    /* 2. Neumorphism */
+    body[data-ui-style="neumorphism"] {
+      background: #E6ECEA !important;
+    }
+    body[data-ui-style="neumorphism"] #app-shell aside,
+    body[data-ui-style="neumorphism"] #app-shell header,
+    body[data-ui-style="neumorphism"] #app-shell nav[aria-label="Navigasi seluler"] {
+      background: #E6ECEA !important;
+      border-color: transparent !important;
+      box-shadow: 6px 0 18px rgba(174, 187, 182, 0.45) !important;
+    }
+    body[data-ui-style="neumorphism"] .atelier-card,
+    body[data-ui-style="neumorphism"] #trx-modal > div,
+    body[data-ui-style="neumorphism"] #trx-detail-modal > div,
+    body[data-ui-style="neumorphism"] #login-screen > div.relative {
+      background: #E6ECEA !important;
+      border: 1px solid rgba(255, 255, 255, 0.45) !important;
+      border-radius: 20px !important;
+      box-shadow: 8px 8px 18px #C3CDCA, -8px -8px 18px #FFFFFF !important;
+    }
+    body[data-ui-style="neumorphism"] input:not([type="checkbox"]),
+    body[data-ui-style="neumorphism"] select,
+    body[data-ui-style="neumorphism"] textarea {
+      background: #E6ECEA !important;
+      border: none !important;
+      box-shadow: inset 4px 4px 8px #C3CDCA, inset -4px -4px 8px #FFFFFF !important;
+    }
+    body[data-ui-style="neumorphism"] button:not(.nav-btn):not(.nav-btn-mob) {
+      box-shadow: 4px 4px 10px #C3CDCA, -4px -4px 10px #FFFFFF;
+    }
+
+    /* 3. Claymorphism */
+    body[data-ui-style="claymorphism"] {
+      background: #EDF5F3 !important;
+    }
+    body[data-ui-style="claymorphism"] .atelier-card,
+    body[data-ui-style="claymorphism"] #app-shell aside,
+    body[data-ui-style="claymorphism"] #trx-modal > div,
+    body[data-ui-style="claymorphism"] #trx-detail-modal > div,
+    body[data-ui-style="claymorphism"] #login-screen > div.relative {
+      background: #FFFFFF !important;
+      border-radius: 24px !important;
+      border: 2px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 14px 28px -6px rgba(0, 92, 85, 0.16),
+                  inset 0 -6px 12px rgba(15, 118, 110, 0.09),
+                  inset 0 4px 8px rgba(255, 255, 255, 0.95) !important;
+    }
+    body[data-ui-style="claymorphism"] #app-shell aside {
+      border-radius: 0 24px 24px 0 !important;
+    }
+    body[data-ui-style="claymorphism"] input:not([type="checkbox"]),
+    body[data-ui-style="claymorphism"] select,
+    body[data-ui-style="claymorphism"] textarea {
+      border-radius: 16px !important;
+      background: #F4FAF8 !important;
+      border: 1.5px solid #DCEAE6 !important;
+      box-shadow: inset 0 3px 6px rgba(0, 92, 85, 0.08), 0 2px 4px rgba(255, 255, 255, 0.9) !important;
+    }
+    body[data-ui-style="claymorphism"] button.bg-light-primary,
+    body[data-ui-style="claymorphism"] button.bg-success {
+      border-radius: 16px !important;
+      box-shadow: 0 8px 16px -4px rgba(0, 92, 85, 0.34),
+                  inset 0 -4px 6px rgba(0, 0, 0, 0.18),
+                  inset 0 3px 5px rgba(255, 255, 255, 0.35) !important;
+    }
+
+    /* 4. Skeuomorphism */
+    body[data-ui-style="skeuomorphism"] {
+      background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.012) 0px, rgba(0, 0, 0, 0.012) 2px, transparent 2px, transparent 6px), #E2E7E5 !important;
+    }
+    body[data-ui-style="skeuomorphism"] .atelier-card,
+    body[data-ui-style="skeuomorphism"] #app-shell aside,
+    body[data-ui-style="skeuomorphism"] #app-shell header,
+    body[data-ui-style="skeuomorphism"] #trx-modal > div,
+    body[data-ui-style="skeuomorphism"] #trx-detail-modal > div,
+    body[data-ui-style="skeuomorphism"] #login-screen > div.relative {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F4F3 100%) !important;
+      border: 1px solid #AEBCB8 !important;
+      box-shadow: 0 6px 14px rgba(24, 28, 28, 0.14),
+                  0 1px 2px rgba(24, 28, 28, 0.10),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+    }
+    body[data-ui-style="skeuomorphism"] input:not([type="checkbox"]),
+    body[data-ui-style="skeuomorphism"] select,
+    body[data-ui-style="skeuomorphism"] textarea {
+      background: linear-gradient(180deg, #E5EAE8 0%, #F8FAF9 100%) !important;
+      border: 1px solid #96A5A1 !important;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12), 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+    }
+    body[data-ui-style="skeuomorphism"] button.bg-light-primary {
+      background-image: linear-gradient(180deg, #0F766E 0%, #005C55 100%) !important;
+      border: 1px solid #00453F !important;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+    }
   </style>
 </head>
 <body class="antialiased bg-light-surface text-light-on-surface font-body">
@@ -412,6 +538,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="p-4 border-t border-light-surface-container flex flex-col gap-gutter-sm">
         <button id="btn-install-pwa-desktop" onclick="triggerInstallPWA()" class="hidden w-full flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
           <i class="fa-solid fa-download" aria-hidden="true"></i> Install Aplikasi
+        </button>
+        <button id="btn-cycle-style-desktop" onclick="cycleUIStyle()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-md bg-light-secondary-container/70 hover:bg-light-secondary-container text-light-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm"><i class="fa-solid fa-palette" aria-hidden="true"></i> Gaya UI</span>
+          <span id="sidebar-style-badge" class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm">Atelier</span>
         </button>
         <button onclick="refreshAllData()" class="w-full flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
           <i class="fa-solid fa-rotate" aria-hidden="true"></i> Sinkronkan Data
@@ -737,6 +867,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </ol>
                 <textarea id="gas-code-textarea" readonly rows="10" class="w-full p-3 bg-light-inverse-surface text-light-inverse-on-surface rounded-DEFAULT font-mono text-mono-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
               </div>
+            </div>
+          </div>
+
+          <!-- PILIHAN GAYA TAMPILAN (UI STYLE) -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-6 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm pb-3 border-b border-light-surface-container">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-palette text-base" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Gaya Tampilan Aplikasi</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Pilih karakter visual antarmuka yang paling nyaman digunakan.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+              <button type="button" onclick="applyUIStyle(&#39;atelier&#39;, true)" data-style-option="atelier" class="ui-style-card text-left p-3.5 rounded-lg border-2 border-light-primary bg-light-secondary-container/40 flex flex-col gap-1.5 transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant shadow-sm inline-block"></span>
+                  <i class="fa-solid fa-circle-check text-light-primary text-sm style-check-icon" aria-hidden="true"></i>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface">Atelier</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Bersih &amp; modern (Default)</span>
+              </button>
+
+              <button type="button" onclick="applyUIStyle(&#39;glass&#39;, true)" data-style-option="glass" class="ui-style-card text-left p-3.5 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low/60 hover:bg-light-surface-container-low flex flex-col gap-1.5 transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-DEFAULT bg-white/60 border border-white shadow-sm backdrop-blur-md inline-block"></span>
+                  <i class="fa-solid fa-circle-check text-light-primary text-sm style-check-icon hidden" aria-hidden="true"></i>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface">Glassmorphism</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Kaca buram transparan</span>
+              </button>
+
+              <button type="button" onclick="applyUIStyle(&#39;neumorphism&#39;, true)" data-style-option="neumorphism" class="ui-style-card text-left p-3.5 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low/60 hover:bg-light-surface-container-low flex flex-col gap-1.5 transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-DEFAULT bg-light-surface-container inline-block" style="box-shadow:3px 3px 6px #C3CDCA,-3px -3px 6px #FFFFFF;"></span>
+                  <i class="fa-solid fa-circle-check text-light-primary text-sm style-check-icon hidden" aria-hidden="true"></i>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface">Neumorphism</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Timbul lembut menyatu</span>
+              </button>
+
+              <button type="button" onclick="applyUIStyle(&#39;claymorphism&#39;, true)" data-style-option="claymorphism" class="ui-style-card text-left p-3.5 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low/60 hover:bg-light-surface-container-low flex flex-col gap-1.5 transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-md bg-white border border-white inline-block" style="box-shadow:0 5px 10px rgba(0,92,85,0.18),inset 0 -3px 5px rgba(15,118,110,0.14);"></span>
+                  <i class="fa-solid fa-circle-check text-light-primary text-sm style-check-icon hidden" aria-hidden="true"></i>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface">Claymorphism</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">3D empuk &amp; membulat</span>
+              </button>
+
+              <button type="button" onclick="applyUIStyle(&#39;skeuomorphism&#39;, true)" data-style-option="skeuomorphism" class="ui-style-card text-left p-3.5 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low/60 hover:bg-light-surface-container-low flex flex-col gap-1.5 transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-DEFAULT border border-light-outline-variant inline-block" style="background:linear-gradient(180deg,#fff 0%,#E2E7E5 100%);box-shadow:0 3px 6px rgba(0,0,0,0.16),inset 0 1px 0 #fff;"></span>
+                  <i class="fa-solid fa-circle-check text-light-primary text-sm style-check-icon hidden" aria-hidden="true"></i>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface">Skeuomorphism</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Tekstur fisik &amp; bevel</span>
+              </button>
             </div>
           </div>
         </section>
@@ -1501,8 +1691,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
+    const UI_STYLE_OPTIONS = [
+      { id: 'atelier', label: 'Atelier' },
+      { id: 'glass', label: 'Glassmorphism' },
+      { id: 'neumorphism', label: 'Neumorphism' },
+      { id: 'claymorphism', label: 'Claymorphism' },
+      { id: 'skeuomorphism', label: 'Skeuomorphism' }
+    ];
+
+    function applyUIStyle(styleName, notify = false) {
+      const valid = UI_STYLE_OPTIONS.some(s => s.id === styleName) ? styleName : 'atelier';
+      document.body.setAttribute('data-ui-style', valid);
+      safeSetStorage('someone_ui_style', valid);
+
+      const badge = document.getElementById('sidebar-style-badge');
+      const found = UI_STYLE_OPTIONS.find(s => s.id === valid);
+      if (badge && found) badge.innerText = found.label;
+
+      document.querySelectorAll('.ui-style-card').forEach(card => {
+        const isActive = card.dataset.styleOption === valid;
+        card.className = isActive
+          ? 'ui-style-card text-left p-3.5 rounded-lg border-2 border-light-primary bg-light-secondary-container/40 flex flex-col gap-1.5 transition-all duration-state-change'
+          : 'ui-style-card text-left p-3.5 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low/60 hover:bg-light-surface-container-low flex flex-col gap-1.5 transition-all duration-state-change';
+        const icon = card.querySelector('.style-check-icon');
+        if (icon) icon.classList.toggle('hidden', !isActive);
+      });
+
+      if (notify && found) {
+        showToast(`Gaya tampilan diubah ke ${found.label}`, 'info');
+      }
+    }
+
+    function cycleUIStyle() {
+      const current = document.body.getAttribute('data-ui-style') || 'atelier';
+      const idx = UI_STYLE_OPTIONS.findIndex(s => s.id === current);
+      const next = UI_STYLE_OPTIONS[(idx + 1) % UI_STYLE_OPTIONS.length];
+      applyUIStyle(next.id, true);
+    }
+
+    function initUIStyle() {
+      const saved = safeGetStorage('someone_ui_style') || 'atelier';
+      applyUIStyle(saved, false);
+    }
+
     // Inisialisasi saat halaman dimuat
     document.addEventListener('DOMContentLoaded', () => {
+      initUIStyle();
       initPWA();
       applySettingsToUI();
       checkAuthOnLoad();
