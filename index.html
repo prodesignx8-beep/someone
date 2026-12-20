@@ -326,6 +326,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body[data-ui-style="glass"] #app-shell nav[aria-label="Navigasi seluler"],
     body[data-ui-style="glass"] #trx-modal > div,
     body[data-ui-style="glass"] #trx-detail-modal > div,
+    body[data-ui-style="glass"] #cust-modal > div,
+    body[data-ui-style="glass"] #cust-history-modal > div,
     body[data-ui-style="glass"] #login-screen > div.relative {
       background: rgba(255, 255, 255, 0.62) !important;
       backdrop-filter: blur(18px) saturate(160%) !important;
@@ -355,6 +357,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body[data-ui-style="neumorphism"] .atelier-card,
     body[data-ui-style="neumorphism"] #trx-modal > div,
     body[data-ui-style="neumorphism"] #trx-detail-modal > div,
+    body[data-ui-style="neumorphism"] #cust-modal > div,
+    body[data-ui-style="neumorphism"] #cust-history-modal > div,
     body[data-ui-style="neumorphism"] #login-screen > div.relative {
       background: #E6ECEA !important;
       border: 1px solid rgba(255, 255, 255, 0.45) !important;
@@ -380,6 +384,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body[data-ui-style="claymorphism"] #app-shell aside,
     body[data-ui-style="claymorphism"] #trx-modal > div,
     body[data-ui-style="claymorphism"] #trx-detail-modal > div,
+    body[data-ui-style="claymorphism"] #cust-modal > div,
+    body[data-ui-style="claymorphism"] #cust-history-modal > div,
     body[data-ui-style="claymorphism"] #login-screen > div.relative {
       background: #FFFFFF !important;
       border-radius: 24px !important;
@@ -416,6 +422,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body[data-ui-style="skeuomorphism"] #app-shell header,
     body[data-ui-style="skeuomorphism"] #trx-modal > div,
     body[data-ui-style="skeuomorphism"] #trx-detail-modal > div,
+    body[data-ui-style="skeuomorphism"] #cust-modal > div,
+    body[data-ui-style="skeuomorphism"] #cust-history-modal > div,
     body[data-ui-style="skeuomorphism"] #login-screen > div.relative {
       background: linear-gradient(180deg, #FFFFFF 0%, #F1F4F3 100%) !important;
       border: 1px solid #AEBCB8 !important;
@@ -509,20 +517,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <nav class="flex-1 p-4 flex flex-col gap-gutter-xs" aria-label="Navigasi utama">
-        <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change bg-light-primary text-light-on-primary shadow-sm">
+      <nav id="sidebar-nav" class="relative flex-1 p-4 flex flex-col gap-gutter-xs" aria-label="Navigasi utama">
+        <div id="sidebar-nav-pill" class="absolute left-4 right-4 rounded-md bg-light-primary shadow-sm pointer-events-none z-0" style="top:16px;height:48px;"></div>
+        <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-primary">
           <i class="fa-solid fa-chart-pie w-5 text-center" aria-hidden="true"></i>
           <span>Dashboard</span>
         </button>
-        <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+        <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
           <i class="fa-solid fa-file-invoice-dollar w-5 text-center" aria-hidden="true"></i>
           <span>Daftar Pesanan</span>
         </button>
-        <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+        <button onclick="switchTab(&#39;pelanggan&#39;)" data-nav="pelanggan" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
+          <i class="fa-solid fa-users w-5 text-center" aria-hidden="true"></i>
+          <span>Data Pelanggan</span>
+        </button>
+        <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
           <i class="fa-solid fa-chart-column w-5 text-center" aria-hidden="true"></i>
           <span>Laporan</span>
         </button>
-        <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+        <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
           <i class="fa-solid fa-sliders w-5 text-center" aria-hidden="true"></i>
           <span>Pengaturan Instansi</span>
         </button>
@@ -742,6 +755,92 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="trx-card-list" class="lg:hidden flex flex-col gap-gutter-sm"></div>
         </section>
 
+        <!-- ==================== TAB 2B: DATA PELANGGAN ==================== -->
+        <section id="tab-pelanggan" class="hidden flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Data Pelanggan</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Rekap nama, nomor HP, dan jumlah transaksi setiap pelanggan secara otomatis.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="openCustomerModal()" class="inline-flex items-center gap-gutter-sm bg-light-primary hover:bg-light-primary-container text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-user-plus text-xs" aria-hidden="true"></i> Tambah Pelanggan
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI RINGKAS PELANGGAN -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <article class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-primary/30 atelier-card flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-sm uppercase tracking-wider text-light-primary">Total Pelanggan</p>
+                <p id="cust-stat-total" class="font-headline text-headline-md text-light-primary tabular-nums mt-1">0</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-users text-base" aria-hidden="true"></i>
+              </div>
+            </article>
+            <article class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Pelanggan Repeat</p>
+                <p id="cust-stat-repeat" class="font-headline text-headline-md text-success tabular-nums mt-1">0</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-rotate text-base" aria-hidden="true"></i>
+              </div>
+            </article>
+            <article class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Total Transaksi</p>
+                <p id="cust-stat-trx" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">0</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-receipt text-base" aria-hidden="true"></i>
+              </div>
+            </article>
+          </div>
+
+          <!-- FILTER & SEARCH BAR PELANGGAN -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <div class="relative md:col-span-2 flex items-center">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-light-on-surface-variant text-xs pointer-events-none" aria-hidden="true"></i>
+              <input id="cust-filter-search" type="text" oninput="renderCustomers()" placeholder="Cari nama pelanggan atau nomor HP..." class="w-full pl-10 pr-4 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            </div>
+            <select id="cust-sort" onchange="renderCustomers()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+              <option value="trx_desc">Transaksi Terbanyak</option>
+              <option value="omzet_desc">Total Belanja Tertinggi</option>
+              <option value="nama_asc">Nama Pelanggan (A-Z)</option>
+              <option value="recent_desc">Transaksi Terbaru</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant px-1">
+            <span id="cust-summary-count">Menampilkan 0 pelanggan</span>
+          </div>
+
+          <!-- TABEL DESKTOP PELANGGAN -->
+          <div class="hidden lg:block bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 atelier-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant/70 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th scope="col" class="p-4">Nama Pelanggan</th>
+                    <th scope="col" class="p-4">No. HP / WhatsApp</th>
+                    <th scope="col" class="p-4 text-center">Jumlah Transaksi</th>
+                    <th scope="col" class="p-4 text-right">Total Belanja</th>
+                    <th scope="col" class="p-4">Terakhir Order</th>
+                    <th scope="col" class="p-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="cust-table-body" class="divide-y divide-light-surface-container font-body text-body-md"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- KARTU MOBILE PELANGGAN -->
+          <div id="cust-card-list" class="lg:hidden flex flex-col gap-gutter-sm"></div>
+        </section>
+
         <!-- ==================== TAB 3: PENGATURAN INSTANSI ==================== -->
         <section id="tab-pengaturan" class="hidden max-w-3xl flex flex-col gap-gutter-lg">
           <div>
@@ -841,7 +940,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
               <p class="font-body text-body-sm text-light-on-surface-variant mt-1">
-                Kosongkan untuk menyimpan data secara lokal di browser. Jika diisi URL Web App (<code class="font-mono text-mono-sm">/exec</code>), transaksi dan pengaturan akan otomatis tersinkron ke Google Sheet.
+                Kosongkan untuk menyimpan data secara lokal di browser. Jika diisi URL Web App (<code class="font-mono text-mono-sm">/exec</code>), data transaksi, pelanggan (termasuk jumlah transaksi), dan pengaturan akan otomatis tersinkron ke Google Sheet.
               </p>
             </div>
 
@@ -1014,25 +1113,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- BOTTOM NAVIGATION (Mobile) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-light-surface-container-lowest border-t border-light-outline-variant/60 z-30 flex items-center justify-around px-2 py-2 shadow-lg" aria-label="Navigasi seluler">
-      <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn-mob flex flex-col items-center gap-1 px-2 py-1 rounded-md text-light-primary">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-light-surface-container-lowest border-t border-light-outline-variant/60 z-30 flex items-center justify-around px-1 py-2 shadow-lg" aria-label="Navigasi seluler">
+      <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn-mob flex flex-col items-center gap-1 px-1.5 py-1 rounded-md text-light-primary">
         <i class="fa-solid fa-chart-pie text-base" aria-hidden="true"></i>
-        <span class="font-label text-label-sm">Dashboard</span>
+        <span class="font-label text-label-sm">Home</span>
       </button>
-      <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn-mob flex flex-col items-center gap-1 px-2 py-1 rounded-md text-light-on-surface-variant">
+      <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn-mob flex flex-col items-center gap-1 px-1.5 py-1 rounded-md text-light-on-surface-variant">
         <i class="fa-solid fa-file-invoice-dollar text-base" aria-hidden="true"></i>
         <span class="font-label text-label-sm">Pesanan</span>
       </button>
-      <button onclick="openTransactionModal()" aria-label="Catat Pesanan Baru" class="flex flex-col items-center justify-center -mt-6 w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg border-4 border-light-surface">
-        <i class="fa-solid fa-plus text-lg" aria-hidden="true"></i>
+      <button onclick="openTransactionModal()" aria-label="Catat Pesanan Baru" class="flex flex-col items-center justify-center -mt-6 w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg border-4 border-light-surface shrink-0">
+        <i class="fa-solid fa-plus text-base" aria-hidden="true"></i>
       </button>
-      <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn-mob flex flex-col items-center gap-1 px-2 py-1 rounded-md text-light-on-surface-variant">
+      <button onclick="switchTab(&#39;pelanggan&#39;)" data-nav="pelanggan" class="nav-btn-mob flex flex-col items-center gap-1 px-1.5 py-1 rounded-md text-light-on-surface-variant">
+        <i class="fa-solid fa-users text-base" aria-hidden="true"></i>
+        <span class="font-label text-label-sm">Pelanggan</span>
+      </button>
+      <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn-mob flex flex-col items-center gap-1 px-1.5 py-1 rounded-md text-light-on-surface-variant">
         <i class="fa-solid fa-chart-column text-base" aria-hidden="true"></i>
         <span class="font-label text-label-sm">Laporan</span>
       </button>
-      <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn-mob flex flex-col items-center gap-1 px-2 py-1 rounded-md text-light-on-surface-variant">
+      <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn-mob flex flex-col items-center gap-1 px-1.5 py-1 rounded-md text-light-on-surface-variant">
         <i class="fa-solid fa-gear text-base" aria-hidden="true"></i>
-        <span class="font-label text-label-sm">Pengaturan</span>
+        <span class="font-label text-label-sm">Setelan</span>
       </button>
     </nav>
   </div>
@@ -1061,7 +1164,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <label for="trx-nama" class="font-label text-label-md text-light-on-surface-variant">Nama Pelanggan *</label>
-            <input id="trx-nama" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <input id="trx-nama" type="text" list="pelanggan-datalist" oninput="autoFillCustomerPhone()" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <datalist id="pelanggan-datalist"></datalist>
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <label for="trx-hp" class="font-label text-label-md text-light-on-surface-variant">No. HP / WhatsApp</label>
@@ -1204,6 +1308,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
+  <!-- ==================== MODAL FORM INPUT / EDIT PELANGGAN ==================== -->
+  <div id="cust-modal" class="fixed inset-0 bg-light-scrim/50 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeCustomerModal()">
+    <div class="bg-light-surface-container-lowest rounded-lg w-full max-w-md shadow-2xl border border-light-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-4 bg-light-primary text-light-on-primary flex items-center justify-between">
+        <h3 id="cust-modal-title" class="font-headline text-title-lg">Tambah Pelanggan</h3>
+        <button type="button" onclick="closeCustomerModal()" aria-label="Tutup modal pelanggan" class="w-8 h-8 rounded-DEFAULT hover:bg-light-primary-container flex items-center justify-center transition-colors duration-state-change">
+          <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
+        </button>
+      </div>
+      <form id="form-cust" onsubmit="handleSaveCustomer(event)" class="p-6 flex flex-col gap-gutter-md">
+        <input type="hidden" id="cust-edit-key" value>
+        <input type="hidden" id="cust-id" value>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="cust-nama" class="font-label text-label-md text-light-on-surface-variant">Nama Pelanggan *</label>
+          <input id="cust-nama" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="cust-hp" class="font-label text-label-md text-light-on-surface-variant">No. HP / WhatsApp *</label>
+          <input id="cust-hp" type="text" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="cust-catatan" class="font-label text-label-md text-light-on-surface-variant">Catatan (Opsional)</label>
+          <input id="cust-catatan" type="text" placeholder="Contoh: Pelanggan tetap cetak banner" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+        <div class="pt-3 flex items-center justify-end gap-gutter-sm border-t border-light-surface-container">
+          <button type="button" onclick="closeCustomerModal()" class="px-4 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">Batal</button>
+          <button type="submit" class="px-6 py-2 rounded-md font-label text-label-lg bg-light-primary hover:bg-light-primary-container text-light-on-primary shadow-sm transition-colors duration-state-change">Simpan Pelanggan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL RIWAYAT TRANSAKSI PELANGGAN ==================== -->
+  <div id="cust-history-modal" class="fixed inset-0 bg-light-scrim/50 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeCustomerHistoryModal()">
+    <div class="bg-light-surface-container-lowest rounded-lg w-full max-w-lg shadow-2xl border border-light-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-4 border-b border-light-surface-container flex items-center justify-between gap-gutter-sm">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Riwayat Pelanggan</span>
+          <h3 id="cust-hist-nama" class="font-headline text-title-lg text-light-on-surface">-</h3>
+          <p id="cust-hist-hp" class="font-body text-body-sm text-light-on-surface-variant">-</p>
+        </div>
+        <button type="button" onclick="closeCustomerHistoryModal()" aria-label="Tutup riwayat pelanggan" class="w-8 h-8 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-6 flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-sm bg-light-surface-container-low p-3.5 rounded-md border border-light-outline-variant/50">
+          <div>
+            <span class="block font-label text-label-sm text-light-on-surface-variant">Jumlah Transaksi</span>
+            <span id="cust-hist-count" class="font-headline text-title-md text-light-primary tabular-nums">0x</span>
+          </div>
+          <div>
+            <span class="block font-label text-label-sm text-light-on-surface-variant">Total Belanja</span>
+            <span id="cust-hist-total" class="font-headline text-title-md text-light-on-surface tabular-nums">Rp 0</span>
+          </div>
+        </div>
+        <div id="cust-hist-list" class="divide-y divide-light-surface-container border border-light-outline-variant/50 rounded-md overflow-hidden"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL CETAK & EKSPOR PDF ==================== -->
   <div id="print-modal" class="fixed inset-0 bg-light-scrim/70 z-50 hidden items-start justify-center p-2 md:p-6 overflow-y-auto">
     <div id="print-modal-inner" class="bg-light-surface-container-lowest rounded-lg w-full max-w-5xl shadow-2xl overflow-hidden my-auto">
@@ -1284,6 +1449,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         shellEl.classList.remove('hidden');
         shellEl.classList.add('flex');
         if (typeof resetStandbyTimer === 'function') resetStandbyTimer();
+        requestAnimationFrame(() => {
+          if (typeof updateSidebarNavPill === 'function') updateSidebarNavPill('dashboard', true);
+          if (typeof animateDashboardKPIs === 'function') animateDashboardKPIs();
+        });
       } else {
         shellEl.classList.add('hidden');
         shellEl.classList.remove('flex');
@@ -1404,6 +1573,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       Catatan_Kaki: 'Terima kasih atas kepercayaan Anda.'
     };
     let allTransactions = [];
+    let allCustomers = [];
     let selectedPrintIds = []; // Maksimal 4 ID untuk Mode 3
     let activeSinglePrintTrx = null;
     let currentPrintMode = 1;
@@ -1639,15 +1809,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    function animateListStagger(elements, fromX = 0, fromY = 10) {
+    function animateListStagger(elements, fromX = 0, fromY = 12, fromScale = 0.97) {
       if (prefersReducedMotion() || !elements || !elements.length) return;
       const items = Array.from(elements).slice(0, 15);
       if (typeof Motion !== 'undefined' && Motion.animate) {
         items.forEach((el, idx) => {
           try {
             Motion.animate(el,
-              { opacity: [0, 1], x: [fromX, 0], y: [fromY, 0] },
-              { duration: 0.24, delay: idx * 0.05, easing: MOTION_EASE_OUT }
+              { opacity: [0, 1], x: [fromX, 0], y: [fromY, 0], scale: [fromScale, 1] },
+              { duration: 0.25, delay: idx * 0.045, easing: MOTION_EASE_OUT }
             );
           } catch (e) {}
         });
@@ -1655,18 +1825,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       if (typeof gsap !== 'undefined') {
         gsap.fromTo(items,
-          { opacity: 0, x: fromX, y: fromY },
-          { opacity: 1, x: 0, y: 0, duration: 0.24, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
+          { opacity: 0, x: fromX, y: fromY, scale: fromScale },
+          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.25, stagger: 0.045, ease: 'power2.out', clearProps: 'transform,opacity' }
         );
+      }
+    }
+
+    function updateSidebarNavPill(tab, immediate = false) {
+      const pill = document.getElementById('sidebar-nav-pill');
+      const activeBtn = document.querySelector(`.nav-btn[data-nav="${tab}"]`);
+      if (!pill || !activeBtn) return;
+      const top = activeBtn.offsetTop;
+      const height = activeBtn.offsetHeight;
+      if (!height) return;
+      if (immediate || prefersReducedMotion()) {
+        pill.style.top = top + 'px';
+        pill.style.height = height + 'px';
+        return;
+      }
+      if (typeof Motion !== 'undefined' && Motion.animate) {
+        try {
+          Motion.animate(pill, { top: `${top}px`, height: `${height}px` }, { duration: 0.26, easing: MOTION_EASE_OUT });
+          return;
+        } catch (e) {}
+      }
+      if (typeof gsap !== 'undefined') {
+        gsap.to(pill, { top, height, duration: 0.26, ease: 'power2.out' });
+      } else {
+        pill.style.top = top + 'px';
+        pill.style.height = height + 'px';
       }
     }
 
     function animateDashboardKPIs() {
       if (prefersReducedMotion()) return;
+      const hero = document.getElementById('dashboard-hero-vanta');
+      if (hero && typeof Motion !== 'undefined' && Motion.animate) {
+        try { Motion.animate(hero, { opacity: [0, 1], y: [10, 0] }, { duration: 0.22, easing: MOTION_EASE_OUT }); } catch (e) {}
+      }
       const cards = document.querySelectorAll('#tab-dashboard .kpi-card');
-      animateListStagger(cards, 0, 12);
+      animateListStagger(cards, 0, 14, 0.97);
       const rows = document.querySelectorAll('#dashboard-recent-list > div[role="button"]');
-      animateListStagger(rows, -8, 0);
+      animateListStagger(rows, -10, 0, 0.99);
     }
 
     function animateStatValue(el, target, isCurrency) {
@@ -1844,15 +2044,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     // ==================== NAVIGASI TAB ====================
     function switchTab(tab) {
-      ['dashboard', 'transaksi', 'laporan', 'pengaturan'].forEach(t => {
+      ['dashboard', 'transaksi', 'pelanggan', 'laporan', 'pengaturan'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.nav === tab;
         btn.className = active
-          ? 'nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change bg-light-primary text-light-on-primary shadow-sm'
-          : 'nav-btn w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface';
+          ? 'nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-primary'
+          : 'nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface';
       });
+      updateSidebarNavPill(tab);
       document.querySelectorAll('.nav-btn-mob').forEach(btn => {
         const active = btn.dataset.nav === tab;
         btn.classList.toggle('text-light-primary', active);
@@ -1862,6 +2063,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         lenisInstance.scrollTo(0, { immediate: false });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (tab === 'pelanggan') {
+        renderCustomers();
       }
       if (tab === 'laporan') {
         if (!laporanInitialized) {
@@ -1874,19 +2078,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const activeSection = document.getElementById('tab-' + tab);
         if (activeSection) {
           gsap.fromTo(activeSection,
-            { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' }
+            { opacity: 0, y: 14, scale: 0.985 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' }
           );
           initWordRevealScrollTrigger(activeSection);
         }
         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
         if (tab === 'dashboard') animateDashboardKPIs();
         if (tab === 'transaksi') {
-          animateListStagger(document.querySelectorAll('#trx-table-body > tr'), 0, 8);
-          animateListStagger(document.querySelectorAll('#trx-card-list > article'), 0, 10);
+          animateListStagger(document.querySelectorAll('#trx-table-body > tr'), -8, 0, 0.99);
+          animateListStagger(document.querySelectorAll('#trx-card-list > article'), 0, 12, 0.97);
+        }
+        if (tab === 'pelanggan') {
+          animateListStagger(document.querySelectorAll('#cust-table-body > tr'), -8, 0, 0.99);
+          animateListStagger(document.querySelectorAll('#cust-card-list > article'), 0, 12, 0.97);
         }
         if (tab === 'laporan') {
-          animateListStagger(document.querySelectorAll('#laporan-kpi-grid > div'), 0, 10);
+          animateListStagger(document.querySelectorAll('#laporan-kpi-grid > div'), 0, 12, 0.97);
         }
       }
     }
@@ -1964,8 +2172,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function getAppsScriptTemplate() {
       return [
         "const SHEET_TRX = 'Transaksi';",
+        "const SHEET_CUST = 'Pelanggan';",
         "const SHEET_SET = 'Pengaturan';",
         "const TRX_HEADERS = ['ID_Transaksi','Tanggal','Nama_Pelanggan','No_HP_Pelanggan','Jenis_Jasa_Pesanan','Deskripsi_Detail','Qty','Harga_Satuan','Total_Harga','DP_Bayar','Sisa_Tagihan','Status_Pembayaran','Status_Pesanan'];",
+        "const CUST_HEADERS = ['ID_Pelanggan','Nama_Pelanggan','No_HP_Pelanggan','Jumlah_Transaksi','Total_Belanja','Transaksi_Terakhir','Catatan'];",
         "",
         "function doGet(e) {",
         "  const action = (e && e.parameter && e.parameter.action) || 'getInitialData';",
@@ -1979,6 +2189,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         "    if (body.action === 'saveSettings') return jsonResponse_(saveSettings(body.settings));",
         "    if (body.action === 'saveTransaction') return jsonResponse_(saveTransaction(body.payload, body.isEdit));",
         "    if (body.action === 'deleteTransaction') return jsonResponse_(deleteTransaction(body.id));",
+        "    if (body.action === 'saveCustomer') return jsonResponse_(saveCustomer(body.payload));",
+        "    if (body.action === 'deleteCustomer') return jsonResponse_(deleteCustomer(body.id));",
+        "    if (body.action === 'syncCustomers') return jsonResponse_(syncCustomersAction());",
         "    return jsonResponse_({ status: 'error', message: 'Aksi POST tidak dikenal.' });",
         "  } catch (err) {",
         "    return jsonResponse_({ status: 'error', message: err.toString() });",
@@ -1996,22 +2209,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         "    trxSheet = ss.insertSheet(SHEET_TRX);",
         "    trxSheet.appendRow(TRX_HEADERS);",
         "  }",
+        "  let custSheet = ss.getSheetByName(SHEET_CUST);",
+        "  if (!custSheet) {",
+        "    custSheet = ss.insertSheet(SHEET_CUST);",
+        "    custSheet.appendRow(CUST_HEADERS);",
+        "  }",
         "  let setSheet = ss.getSheetByName(SHEET_SET);",
         "  if (!setSheet) {",
         "    setSheet = ss.insertSheet(SHEET_SET);",
         "    setSheet.appendRow(['Key', 'Value']);",
         "  }",
-        "  return { trxSheet, setSheet };",
+        "  return { trxSheet, custSheet, setSheet };",
         "}",
         "",
         "function getInitialData() {",
-        "  const { trxSheet, setSheet } = getOrCreateSheets_();",
+        "  const { trxSheet, custSheet, setSheet } = getOrCreateSheets_();",
         "  const setRows = setSheet.getDataRange().getValues();",
         "  const settings = { Nama_Instansi: 'SOMEONE', Atas_Nama: 'MUFLICHUN', No_HP: '', Alamat: '', Logo_URL: '', Catatan_Kaki: 'Terima kasih atas kepercayaan Anda.' };",
         "  for (let i = 1; i < setRows.length; i++) {",
         "    if (setRows[i][0]) settings[setRows[i][0]] = setRows[i][1];",
         "  }",
-        "  return { status: 'success', settings: settings, transactions: readTransactions_(trxSheet) };",
+        "  const transactions = readTransactions_(trxSheet);",
+        "  syncCustomersToSheet_(transactions, custSheet);",
+        "  return { status: 'success', settings: settings, transactions: transactions, customers: readCustomers_(custSheet) };",
         "}",
         "",
         "function readTransactions_(trxSheet) {",
@@ -2033,6 +2253,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         "  return list;",
         "}",
         "",
+        "function normPhone_(hp) {",
+        "  return String(hp || '').replace(/[^0-9]/g, '').replace(/^62/, '0');",
+        "}",
+        "",
+        "function custKey_(nama, hp) {",
+        "  const p = normPhone_(hp);",
+        "  return p ? ('hp:' + p) : ('nm:' + String(nama || '').trim().toLowerCase());",
+        "}",
+        "",
+        "function readCustomers_(custSheet) {",
+        "  const rows = custSheet.getDataRange().getValues();",
+        "  const list = [];",
+        "  for (let i = 1; i < rows.length; i++) {",
+        "    const r = rows[i];",
+        "    if (!r[0] && !r[1]) continue;",
+        "    const lastDate = r[5] instanceof Date ? Utilities.formatDate(r[5], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[5] || '');",
+        "    list.push({",
+        "      ID_Pelanggan: String(r[0] || ''),",
+        "      Nama_Pelanggan: String(r[1] || ''),",
+        "      No_HP_Pelanggan: String(r[2] || ''),",
+        "      Jumlah_Transaksi: Number(r[3]) || 0,",
+        "      Total_Belanja: Number(r[4]) || 0,",
+        "      Transaksi_Terakhir: lastDate,",
+        "      Catatan: String(r[6] || '')",
+        "    });",
+        "  }",
+        "  return list;",
+        "}",
+        "",
+        "function syncCustomersToSheet_(transactions, custSheet) {",
+        "  const existing = readCustomers_(custSheet);",
+        "  const map = {};",
+        "  existing.forEach(c => {",
+        "    const k = custKey_(c.Nama_Pelanggan, c.No_HP_Pelanggan);",
+        "    map[k] = { ID_Pelanggan: c.ID_Pelanggan, Nama_Pelanggan: c.Nama_Pelanggan, No_HP_Pelanggan: c.No_HP_Pelanggan, Jumlah_Transaksi: 0, Total_Belanja: 0, Transaksi_Terakhir: '', Catatan: c.Catatan || '' };",
+        "  });",
+        "  (transactions || []).forEach(t => {",
+        "    const k = custKey_(t.Nama_Pelanggan, t.No_HP_Pelanggan);",
+        "    if (!map[k]) {",
+        "      map[k] = { ID_Pelanggan: '', Nama_Pelanggan: t.Nama_Pelanggan, No_HP_Pelanggan: t.No_HP_Pelanggan || '', Jumlah_Transaksi: 0, Total_Belanja: 0, Transaksi_Terakhir: '', Catatan: '' };",
+        "    }",
+        "    if (!map[k].No_HP_Pelanggan && t.No_HP_Pelanggan) map[k].No_HP_Pelanggan = t.No_HP_Pelanggan;",
+        "    map[k].Jumlah_Transaksi += 1;",
+        "    map[k].Total_Belanja += Number(t.Total_Harga) || 0;",
+        "    if (!map[k].Transaksi_Terakhir || String(t.Tanggal) > map[k].Transaksi_Terakhir) {",
+        "      map[k].Transaksi_Terakhir = String(t.Tanggal || '');",
+        "    }",
+        "  });",
+        "  const values = Object.values(map).sort((a, b) => b.Jumlah_Transaksi - a.Jumlah_Transaksi);",
+        "  custSheet.clearContents();",
+        "  custSheet.appendRow(CUST_HEADERS);",
+        "  values.forEach((c, idx) => {",
+        "    const id = c.ID_Pelanggan || ('CUST-' + String(idx + 1).padStart(3, '0'));",
+        "    custSheet.appendRow([id, c.Nama_Pelanggan, c.No_HP_Pelanggan, c.Jumlah_Transaksi, c.Total_Belanja, c.Transaksi_Terakhir, c.Catatan]);",
+        "  });",
+        "}",
+        "",
+        "function syncCustomersAction() {",
+        "  const { trxSheet, custSheet } = getOrCreateSheets_();",
+        "  const transactions = readTransactions_(trxSheet);",
+        "  syncCustomersToSheet_(transactions, custSheet);",
+        "  return { status: 'success', customers: readCustomers_(custSheet), message: 'Data pelanggan disinkronkan!' };",
+        "}",
+        "",
+        "function saveCustomer(payload) {",
+        "  const { trxSheet, custSheet } = getOrCreateSheets_();",
+        "  const existing = readCustomers_(custSheet);",
+        "  const id = payload.ID_Pelanggan || ('CUST-' + String(existing.length + 1).padStart(3, '0'));",
+        "  const idx = existing.findIndex(c => c.ID_Pelanggan === id);",
+        "  if (idx >= 0) {",
+        "    custSheet.getRange(idx + 2, 1, 1, 7).setValues([[id, payload.Nama_Pelanggan, payload.No_HP_Pelanggan, existing[idx].Jumlah_Transaksi, existing[idx].Total_Belanja, existing[idx].Transaksi_Terakhir, payload.Catatan || '']]);",
+        "  } else {",
+        "    custSheet.appendRow([id, payload.Nama_Pelanggan, payload.No_HP_Pelanggan, 0, 0, '', payload.Catatan || '']);",
+        "  }",
+        "  syncCustomersToSheet_(readTransactions_(trxSheet), custSheet);",
+        "  return { status: 'success', customers: readCustomers_(custSheet), message: 'Data pelanggan disimpan!' };",
+        "}",
+        "",
+        "function deleteCustomer(id) {",
+        "  const { custSheet } = getOrCreateSheets_();",
+        "  const rows = custSheet.getDataRange().getValues();",
+        "  for (let i = rows.length - 1; i >= 1; i--) {",
+        "    if (String(rows[i][0]) === String(id)) { custSheet.deleteRow(i + 1); break; }",
+        "  }",
+        "  return { status: 'success', customers: readCustomers_(custSheet), message: 'Pelanggan dihapus!' };",
+        "}",
+        "",
         "function saveSettings(newSet) {",
         "  const { setSheet } = getOrCreateSheets_();",
         "  setSheet.clearContents();",
@@ -2042,7 +2349,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         "}",
         "",
         "function saveTransaction(payload, isEdit) {",
-        "  const { trxSheet } = getOrCreateSheets_();",
+        "  const { trxSheet, custSheet } = getOrCreateSheets_();",
         "  const qty = Number(payload.Qty) || 1;",
         "  const harga = Number(payload.Harga_Satuan) || 0;",
         "  const dp = Number(payload.DP_Bayar) || 0;",
@@ -2059,16 +2366,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         "  } else {",
         "    trxSheet.appendRow(rowData);",
         "  }",
-        "  return { status: 'success', transactions: readTransactions_(trxSheet), message: isEdit ? 'Transaksi diperbarui!' : 'Pesanan baru disimpan!' };",
+        "  const transactions = readTransactions_(trxSheet);",
+        "  syncCustomersToSheet_(transactions, custSheet);",
+        "  return { status: 'success', transactions: transactions, customers: readCustomers_(custSheet), message: isEdit ? 'Transaksi diperbarui!' : 'Pesanan baru disimpan!' };",
         "}",
         "",
         "function deleteTransaction(id) {",
-        "  const { trxSheet } = getOrCreateSheets_();",
+        "  const { trxSheet, custSheet } = getOrCreateSheets_();",
         "  const rows = trxSheet.getDataRange().getValues();",
         "  for (let i = rows.length - 1; i >= 1; i--) {",
         "    if (String(rows[i][0]) === String(id)) { trxSheet.deleteRow(i + 1); break; }",
         "  }",
-        "  return { status: 'success', transactions: readTransactions_(trxSheet), message: 'Transaksi dihapus!' };",
+        "  const transactions = readTransactions_(trxSheet);",
+        "  syncCustomersToSheet_(transactions, custSheet);",
+        "  return { status: 'success', transactions: transactions, customers: readCustomers_(custSheet), message: 'Transaksi dihapus!' };",
         "}"
       ].join('\n');
     }
@@ -2077,7 +2388,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const panel = document.getElementById('gas-code-panel');
       const label = document.getElementById('gas-code-toggle-label');
       const textarea = document.getElementById('gas-code-textarea');
-      if (!textarea.value) textarea.value = getAppsScriptTemplate();
+      textarea.value = getAppsScriptTemplate();
       const isHidden = panel.classList.contains('hidden');
       panel.classList.toggle('hidden', !isHidden);
       panel.classList.toggle('flex', isHidden);
@@ -2158,6 +2469,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Status_Pesanan: 'Antrian'
         }
       ];
+      allCustomers = JSON.parse(safeGetStorage('someone_customers')) || [];
       renderAll();
     }
 
@@ -2176,6 +2488,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               appSettings = res.settings;
               safeSetStorage('someone_settings', JSON.stringify(appSettings));
               allTransactions = res.transactions || [];
+              allCustomers = res.customers || [];
+              safeSetStorage('someone_customers', JSON.stringify(allCustomers));
               applySettingsToUI();
               renderAll();
             } else {
@@ -2197,6 +2511,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 safeSetStorage('someone_settings', JSON.stringify(appSettings));
               }
               allTransactions = res.transactions || [];
+              allCustomers = res.customers || [];
+              safeSetStorage('someone_customers', JSON.stringify(allCustomers));
               applySettingsToUI();
               renderAll();
               showToast('Data tersinkron dengan Google Sheet!');
@@ -2340,10 +2656,379 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    // ==================== RENDER DASHBOARD & DAFTAR TRANSAKSI ====================
+    // ==================== RENDER DASHBOARD, TRANSAKSI & PELANGGAN ====================
     function renderAll() {
       renderDashboard();
       renderTransactions();
+      renderCustomers();
+      populateCustomerDatalist();
+    }
+
+    function normalizePhoneKey(hp) {
+      return String(hp || '').replace(/[^0-9]/g, '').replace(/^62/, '0');
+    }
+
+    function getCustomerKey(nama, hp) {
+      const p = normalizePhoneKey(hp);
+      return p ? ('hp:' + p) : ('nm:' + String(nama || '').trim().toLowerCase());
+    }
+
+    function getCustomerDirectory() {
+      const map = {};
+      (allCustomers || []).forEach(c => {
+        const key = getCustomerKey(c.Nama_Pelanggan, c.No_HP_Pelanggan);
+        map[key] = {
+          key,
+          ID_Pelanggan: c.ID_Pelanggan || '',
+          Nama_Pelanggan: c.Nama_Pelanggan || '',
+          No_HP_Pelanggan: c.No_HP_Pelanggan || '',
+          Catatan: c.Catatan || '',
+          Jumlah_Transaksi: 0,
+          Total_Belanja: 0,
+          Total_Piutang: 0,
+          Transaksi_Terakhir: '',
+          transactions: []
+        };
+      });
+
+      (allTransactions || []).forEach(t => {
+        const key = getCustomerKey(t.Nama_Pelanggan, t.No_HP_Pelanggan);
+        if (!map[key]) {
+          map[key] = {
+            key,
+            ID_Pelanggan: '',
+            Nama_Pelanggan: t.Nama_Pelanggan || 'Tanpa Nama',
+            No_HP_Pelanggan: t.No_HP_Pelanggan || '',
+            Catatan: '',
+            Jumlah_Transaksi: 0,
+            Total_Belanja: 0,
+            Total_Piutang: 0,
+            Transaksi_Terakhir: '',
+            transactions: []
+          };
+        }
+        const entry = map[key];
+        if (!entry.No_HP_Pelanggan && t.No_HP_Pelanggan) entry.No_HP_Pelanggan = t.No_HP_Pelanggan;
+        entry.Jumlah_Transaksi += 1;
+        entry.Total_Belanja += Number(t.Total_Harga) || 0;
+        entry.Total_Piutang += Number(t.Sisa_Tagihan) || 0;
+        if (!entry.Transaksi_Terakhir || String(t.Tanggal || '') > entry.Transaksi_Terakhir) {
+          entry.Transaksi_Terakhir = String(t.Tanggal || '');
+        }
+        entry.transactions.push(t);
+      });
+
+      return Object.values(map);
+    }
+
+    function populateCustomerDatalist() {
+      const dl = document.getElementById('pelanggan-datalist');
+      if (!dl) return;
+      const list = getCustomerDirectory();
+      dl.innerHTML = list.map(c => `<option value="${escapeHtml(c.Nama_Pelanggan)}">${escapeHtml(c.No_HP_Pelanggan || 'Tanpa HP')} (${c.Jumlah_Transaksi}x)</option>`).join('');
+    }
+
+    function autoFillCustomerPhone() {
+      const namaInput = document.getElementById('trx-nama');
+      const hpInput = document.getElementById('trx-hp');
+      if (!namaInput || !hpInput) return;
+      const val = namaInput.value.trim().toLowerCase();
+      if (!val) return;
+      const match = getCustomerDirectory().find(c => c.Nama_Pelanggan.toLowerCase() === val);
+      if (match && match.No_HP_Pelanggan && !hpInput.value.trim()) {
+        hpInput.value = match.No_HP_Pelanggan;
+      }
+    }
+
+    function renderCustomers() {
+      const allList = getCustomerDirectory();
+      const totalCust = allList.length;
+      const repeatCust = allList.filter(c => c.Jumlah_Transaksi >= 2).length;
+      const totalTrx = allList.reduce((s, c) => s + c.Jumlah_Transaksi, 0);
+
+      const statTotalEl = document.getElementById('cust-stat-total');
+      const statRepeatEl = document.getElementById('cust-stat-repeat');
+      const statTrxEl = document.getElementById('cust-stat-trx');
+      if (statTotalEl) statTotalEl.innerText = String(totalCust);
+      if (statRepeatEl) statRepeatEl.innerText = String(repeatCust);
+      if (statTrxEl) statTrxEl.innerText = String(totalTrx);
+
+      const searchEl = document.getElementById('cust-filter-search');
+      const sortEl = document.getElementById('cust-sort');
+      const q = searchEl ? searchEl.value.toLowerCase().trim() : '';
+      const sortBy = sortEl ? sortEl.value : 'trx_desc';
+
+      let filtered = allList.filter(c => {
+        if (!q) return true;
+        return c.Nama_Pelanggan.toLowerCase().includes(q) || (c.No_HP_Pelanggan || '').toLowerCase().includes(q);
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'omzet_desc') return b.Total_Belanja - a.Total_Belanja;
+        if (sortBy === 'nama_asc') return a.Nama_Pelanggan.localeCompare(b.Nama_Pelanggan, 'id');
+        if (sortBy === 'recent_desc') return (b.Transaksi_Terakhir || '').localeCompare(a.Transaksi_Terakhir || '');
+        return (b.Jumlah_Transaksi - a.Jumlah_Transaksi) || (b.Total_Belanja - a.Total_Belanja);
+      });
+
+      const countEl = document.getElementById('cust-summary-count');
+      if (countEl) countEl.innerText = `Menampilkan ${filtered.length} pelanggan`;
+
+      const tbody = document.getElementById('cust-table-body');
+      const cards = document.getElementById('cust-card-list');
+      if (!tbody || !cards) return;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-10 text-center font-body text-body-md text-light-on-surface-variant">Belum ada data pelanggan yang sesuai.</td></tr>`;
+        cards.innerHTML = `<div class="bg-light-surface-container-lowest rounded-lg p-8 text-center font-body text-body-md text-light-on-surface-variant border border-light-outline-variant/60">Tidak ada data pelanggan.</div>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => {
+        const initial = escapeHtml((c.Nama_Pelanggan || 'P')[0].toUpperCase());
+        const keyAttr = escapeHtml(c.key);
+        const trxBadgeClass = c.Jumlah_Transaksi >= 2
+          ? 'bg-success-container text-on-success-container'
+          : (c.Jumlah_Transaksi === 1 ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-container text-light-on-surface-variant');
+        return `
+        <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+          <td class="p-4">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-title-md flex items-center justify-center shrink-0">${initial}</div>
+              <div>
+                <div class="font-body text-title-md text-light-on-surface">${escapeHtml(c.Nama_Pelanggan)}</div>
+                ${c.Catatan ? `<div class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(c.Catatan)}</div>` : ''}
+              </div>
+            </div>
+          </td>
+          <td class="p-4">
+            <div class="font-mono text-mono-sm text-light-on-surface">${escapeHtml(c.No_HP_Pelanggan || '-')}</div>
+          </td>
+          <td class="p-4 text-center">
+            <span class="inline-block px-3 py-1 rounded-full font-label text-label-sm tabular-nums ${trxBadgeClass}">
+              ${c.Jumlah_Transaksi}x Transaksi
+            </span>
+          </td>
+          <td class="p-4 text-right">
+            <div class="font-headline text-title-md text-light-on-surface tabular-nums">${formatRupiah(c.Total_Belanja)}</div>
+            <div class="font-label text-label-sm tabular-nums ${c.Total_Piutang > 0 ? 'text-warning' : 'text-success'}">
+              ${c.Total_Piutang > 0 ? 'Piutang: ' + formatRupiah(c.Total_Piutang) : 'Lunas'}
+            </div>
+          </td>
+          <td class="p-4">
+            <div class="font-body text-body-sm text-light-on-surface-variant">${c.Transaksi_Terakhir ? formatTanggalIndo(c.Transaksi_Terakhir) : 'Belum ada'}</div>
+          </td>
+          <td class="p-4 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" onclick="openCustomerHistory('${keyAttr}')" title="Riwayat Transaksi" aria-label="Riwayat Transaksi" class="w-8 h-8 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface-variant transition-colors duration-state-change"><i class="fa-solid fa-clock-rotate-left text-xs" aria-hidden="true"></i></button>
+              <button type="button" onclick="createOrderForCustomer('${keyAttr}')" title="Buat Pesanan Baru" aria-label="Buat Pesanan Baru" class="w-8 h-8 rounded-DEFAULT bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary transition-colors duration-state-change"><i class="fa-solid fa-plus text-xs" aria-hidden="true"></i></button>
+              <button type="button" onclick="sendCustomerWA('${keyAttr}')" title="Chat WhatsApp" aria-label="Chat WhatsApp" class="w-8 h-8 rounded-DEFAULT bg-success-container hover:bg-success hover:text-on-success text-on-success-container transition-colors duration-state-change"><i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i></button>
+              <button type="button" onclick="editCustomer('${keyAttr}')" title="Edit Pelanggan" aria-label="Edit Pelanggan" class="w-8 h-8 rounded-DEFAULT bg-info-container hover:bg-info hover:text-on-info text-on-info-container transition-colors duration-state-change"><i class="fa-solid fa-pen text-xs" aria-hidden="true"></i></button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      cards.innerHTML = filtered.map(c => {
+        const keyAttr = escapeHtml(c.key);
+        const trxBadgeClass = c.Jumlah_Transaksi >= 2
+          ? 'bg-success-container text-on-success-container'
+          : (c.Jumlah_Transaksi === 1 ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-container text-light-on-surface-variant');
+        return `
+        <article class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h4 class="font-body text-title-md text-light-on-surface">${escapeHtml(c.Nama_Pelanggan)}</h4>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant">${escapeHtml(c.No_HP_Pelanggan || 'Tanpa No. HP')}</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm tabular-nums ${trxBadgeClass}">${c.Jumlah_Transaksi}x Transaksi</span>
+          </div>
+          <div class="flex items-center justify-between bg-light-surface-container-low p-3 rounded-md">
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Terakhir Order</p>
+              <p class="font-body text-body-sm text-light-on-surface">${c.Transaksi_Terakhir ? formatTanggalIndo(c.Transaksi_Terakhir) : 'Belum ada'}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-headline text-title-md text-light-on-surface tabular-nums">${formatRupiah(c.Total_Belanja)}</p>
+              <p class="font-label text-label-sm tabular-nums ${c.Total_Piutang > 0 ? 'text-warning' : 'text-success'}">${c.Total_Piutang > 0 ? 'Piutang ' + formatRupiah(c.Total_Piutang) : 'Lunas'}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button type="button" onclick="openCustomerHistory('${keyAttr}')" class="px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface font-label text-label-md"><i class="fa-solid fa-clock-rotate-left mr-1" aria-hidden="true"></i> Riwayat</button>
+            <button type="button" onclick="createOrderForCustomer('${keyAttr}')" class="px-3 py-1.5 rounded-DEFAULT bg-light-secondary-container text-light-primary font-label text-label-md"><i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> Order</button>
+            <button type="button" onclick="sendCustomerWA('${keyAttr}')" class="px-3 py-1.5 rounded-DEFAULT bg-success-container text-on-success-container font-label text-label-md"><i class="fa-brands fa-whatsapp mr-1" aria-hidden="true"></i> WA</button>
+            <button type="button" onclick="editCustomer('${keyAttr}')" aria-label="Edit Pelanggan" class="px-3 py-1.5 rounded-DEFAULT bg-info-container text-on-info-container font-label text-label-md"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function openCustomerModal() {
+      document.getElementById('cust-modal-title').innerText = 'Tambah Pelanggan';
+      document.getElementById('cust-edit-key').value = '';
+      document.getElementById('cust-id').value = '';
+      document.getElementById('cust-nama').value = '';
+      document.getElementById('cust-hp').value = '';
+      document.getElementById('cust-catatan').value = '';
+      const modal = document.getElementById('cust-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      animateModalOpen(modal);
+    }
+
+    function editCustomer(key) {
+      const c = getCustomerDirectory().find(x => x.key === key);
+      if (!c) return;
+      document.getElementById('cust-modal-title').innerText = 'Edit Data Pelanggan';
+      document.getElementById('cust-edit-key').value = key;
+      document.getElementById('cust-id').value = c.ID_Pelanggan || '';
+      document.getElementById('cust-nama').value = c.Nama_Pelanggan || '';
+      document.getElementById('cust-hp').value = c.No_HP_Pelanggan || '';
+      document.getElementById('cust-catatan').value = c.Catatan || '';
+      const modal = document.getElementById('cust-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      animateModalOpen(modal);
+    }
+
+    function closeCustomerModal() {
+      const modal = document.getElementById('cust-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      resumeLenis();
+    }
+
+    function handleSaveCustomer(e) {
+      e.preventDefault();
+      const editKey = document.getElementById('cust-edit-key').value;
+      const existingId = document.getElementById('cust-id').value;
+      const nama = document.getElementById('cust-nama').value.trim();
+      const hp = document.getElementById('cust-hp').value.trim();
+      const catatan = document.getElementById('cust-catatan').value.trim();
+      if (!nama) return;
+
+      const payload = {
+        ID_Pelanggan: existingId || ('CUST-' + String((allCustomers || []).length + 1).padStart(3, '0')),
+        Nama_Pelanggan: nama,
+        No_HP_Pelanggan: hp,
+        Catatan: catatan
+      };
+
+      const gasUrl = getGasWebAppUrl();
+      if (!isGAS && !gasUrl) {
+        const idx = allCustomers.findIndex(c => (existingId && c.ID_Pelanggan === existingId) || getCustomerKey(c.Nama_Pelanggan, c.No_HP_Pelanggan) === editKey);
+        if (idx >= 0) {
+          allCustomers[idx] = Object.assign({}, allCustomers[idx], payload);
+        } else {
+          allCustomers.push(payload);
+        }
+        if (editKey) {
+          allTransactions = allTransactions.map(t => {
+            if (getCustomerKey(t.Nama_Pelanggan, t.No_HP_Pelanggan) === editKey) {
+              return Object.assign({}, t, { Nama_Pelanggan: nama, No_HP_Pelanggan: hp });
+            }
+            return t;
+          });
+          safeSetStorage('someone_demo_trx', JSON.stringify(allTransactions));
+        }
+        safeSetStorage('someone_customers', JSON.stringify(allCustomers));
+        closeCustomerModal();
+        renderAll();
+        showToast('Data pelanggan disimpan!');
+        return;
+      }
+
+      setLoading(true, 'Menyimpan data pelanggan...');
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            setLoading(false);
+            if (res.status === 'success') {
+              allCustomers = res.customers || [];
+              safeSetStorage('someone_customers', JSON.stringify(allCustomers));
+              closeCustomerModal();
+              renderAll();
+              showToast(res.message || 'Pelanggan disimpan!');
+            } else showToast(res.message, 'error');
+          })
+          .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+          .saveCustomer(payload);
+      } else {
+        callGasWebApp('saveCustomer', { payload })
+          .then(res => {
+            setLoading(false);
+            if (res && res.status === 'success') {
+              allCustomers = res.customers || allCustomers;
+              safeSetStorage('someone_customers', JSON.stringify(allCustomers));
+              closeCustomerModal();
+              renderAll();
+              showToast(res.message || 'Pelanggan disimpan ke Google Sheet!');
+            } else {
+              showToast((res && res.message) || 'Gagal menyimpan pelanggan.', 'error');
+            }
+          })
+          .catch(err => { setLoading(false); showToast('Gagal menyimpan: ' + err.message, 'error'); });
+      }
+    }
+
+    function openCustomerHistory(key) {
+      const c = getCustomerDirectory().find(x => x.key === key);
+      if (!c) return;
+      document.getElementById('cust-hist-nama').innerText = c.Nama_Pelanggan;
+      document.getElementById('cust-hist-hp').innerText = c.No_HP_Pelanggan || 'Tidak ada nomor HP';
+      document.getElementById('cust-hist-count').innerText = `${c.Jumlah_Transaksi}x Transaksi`;
+      document.getElementById('cust-hist-total').innerText = formatRupiah(c.Total_Belanja);
+
+      const listEl = document.getElementById('cust-hist-list');
+      if (!c.transactions || c.transactions.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center font-body text-body-sm text-light-on-surface-variant">Belum ada riwayat transaksi.</div>`;
+      } else {
+        listEl.innerHTML = c.transactions.map(t => `
+          <button type="button" onclick="closeCustomerHistoryModal();openTransactionDetail('${escapeHtml(t.ID_Transaksi)}')" class="w-full text-left px-4 py-3 flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low transition-colors">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">${escapeHtml(t.Jenis_Jasa_Pesanan)}</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant">${escapeHtml(t.ID_Transaksi)} &bull; ${formatTanggalIndo(t.Tanggal)}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-headline text-title-md text-light-on-surface tabular-nums">${formatRupiah(t.Total_Harga)}</p>
+              <span class="inline-block px-2 py-0.5 rounded-full font-label text-label-sm ${badgeBayarClass(t.Status_Pembayaran)}">${escapeHtml(t.Status_Pembayaran)}</span>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      const modal = document.getElementById('cust-history-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      animateModalOpen(modal);
+    }
+
+    function closeCustomerHistoryModal() {
+      const modal = document.getElementById('cust-history-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      resumeLenis();
+    }
+
+    function createOrderForCustomer(key) {
+      const c = getCustomerDirectory().find(x => x.key === key);
+      openTransactionModal();
+      if (c) {
+        document.getElementById('trx-nama').value = c.Nama_Pelanggan || '';
+        document.getElementById('trx-hp').value = c.No_HP_Pelanggan || '';
+      }
+    }
+
+    function sendCustomerWA(key) {
+      const c = getCustomerDirectory().find(x => x.key === key);
+      if (!c) return;
+      let hp = String(c.No_HP_Pelanggan || '').replace(/[^0-9]/g, '');
+      if (hp.startsWith('0')) hp = '62' + hp.slice(1);
+      if (!hp) {
+        showToast('Nomor WhatsApp pelanggan belum diisi.', 'error');
+        return;
+      }
+      const pesan = `Halo ${c.Nama_Pelanggan}, terima kasih telah menjadi pelanggan ${appSettings.Nama_Instansi}. Ada yang bisa kami bantu untuk pesanan berikutnya?`;
+      window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesan)}`, '_blank');
     }
 
     function renderDashboard() {
@@ -2680,6 +3365,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             setLoading(false);
             if (res.status === 'success') {
               allTransactions = res.transactions;
+              if (res.customers) {
+                allCustomers = res.customers;
+                safeSetStorage('someone_customers', JSON.stringify(allCustomers));
+              }
               closeTransactionModal();
               renderAll();
               showToast(res.message);
@@ -2693,6 +3382,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             setLoading(false);
             if (res && res.status === 'success') {
               allTransactions = res.transactions || allTransactions;
+              if (res.customers) {
+                allCustomers = res.customers;
+                safeSetStorage('someone_customers', JSON.stringify(allCustomers));
+              }
               closeTransactionModal();
               renderAll();
               showToast(res.message || 'Tersimpan ke Google Sheet!');
@@ -2722,6 +3415,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             setLoading(false);
             if (res.status === 'success') {
               allTransactions = res.transactions;
+              if (res.customers) {
+                allCustomers = res.customers;
+                safeSetStorage('someone_customers', JSON.stringify(allCustomers));
+              }
               selectedPrintIds = selectedPrintIds.filter(x => x !== id);
               renderAll();
               showToast(res.message);
@@ -2735,6 +3432,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             setLoading(false);
             if (res && res.status === 'success') {
               allTransactions = res.transactions || allTransactions.filter(x => x.ID_Transaksi !== id);
+              if (res.customers) {
+                allCustomers = res.customers;
+                safeSetStorage('someone_customers', JSON.stringify(allCustomers));
+              }
               selectedPrintIds = selectedPrintIds.filter(x => x !== id);
               renderAll();
               showToast(res.message || 'Transaksi dihapus dari Google Sheet!');
