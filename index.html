@@ -292,13 +292,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       body.printing-laporan #laporan-a4-sheet {
         width: 100% !important;
-        max-width: 190mm !important;
+        max-width: 100% !important;
         min-height: auto !important;
         box-shadow: none !important;
         border: none !important;
-        margin: 0 auto !important;
+        margin: 0 !important;
         padding: 0 !important;
         box-sizing: border-box !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
       }
     }
     /* Standby Privacy Blur (Hanya Angka / Nominal) */
@@ -1113,7 +1117,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Preview Dokumen A4 -->
           <div id="laporan-a4-wrapper" class="bg-light-surface-container-low rounded-lg p-4 sm:p-6 border border-light-outline-variant/60 overflow-x-auto">
-            <div id="laporan-a4-sheet" class="bg-white text-light-on-surface mx-auto shadow-md border border-light-outline-variant/50 rounded-sm" style="width:210mm;min-height:297mm;padding:10mm;box-sizing:border-box;font-family:&#39;Instrument Sans&#39;,sans-serif;">
+            <div id="laporan-a4-sheet" class="bg-white text-light-on-surface mx-auto shadow-md border border-light-outline-variant/50 rounded-sm" style="width:100%;max-width:210mm;min-height:297mm;padding:10mm;box-sizing:border-box;font-family:&#39;Instrument Sans&#39;,sans-serif;">
               <!-- Dirender secara dinamis oleh JavaScript -->
             </div>
           </div>
@@ -4135,23 +4139,25 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
 
     async function buildLaporanPDFA4Blob() {
       const sheet = document.getElementById('laporan-a4-sheet');
+      const renderWidthPx = 720;
       const tempContainer = document.createElement('div');
       tempContainer.style.position = 'fixed';
       tempContainer.style.left = '-9999px';
       tempContainer.style.top = '0';
-      tempContainer.style.width = '190mm';
+      tempContainer.style.width = renderWidthPx + 'px';
       tempContainer.style.padding = '0';
       tempContainer.style.margin = '0';
       tempContainer.style.boxSizing = 'border-box';
       tempContainer.style.zIndex = '-9999';
       tempContainer.style.background = '#ffffff';
+
       const clone = sheet.cloneNode(true);
       clone.style.boxShadow = 'none';
       clone.style.border = 'none';
       clone.style.margin = '0';
       clone.style.padding = '0';
-      clone.style.width = '100%';
-      clone.style.maxWidth = '190mm';
+      clone.style.width = renderWidthPx + 'px';
+      clone.style.maxWidth = renderWidthPx + 'px';
       clone.style.minHeight = 'auto';
       clone.style.boxSizing = 'border-box';
       tempContainer.appendChild(clone);
@@ -4160,14 +4166,50 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
 
       const fileName = `Laporan_${appSettings.Nama_Instansi}_${laporanPreset}_${getTodayDate()}.pdf`;
       const opt = {
-        margin: [10, 10, 10, 10],
+        margin: 0,
         filename: fileName,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          width: renderWidthPx,
+          windowWidth: renderWidthPx,
+          scrollX: 0,
+          scrollY: 0
+        },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
       try {
-        const pdfBlob = await html2pdf().set(opt).from(clone).output('blob');
+        const canvas = await html2pdf().set(opt).from(clone).toCanvas().get('canvas');
+        const imgData = canvas.toDataURL('image/jpeg', 0.98);
+        let pdf;
+        if (window.jspdf && window.jspdf.jsPDF) {
+          pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        } else {
+          const dummy = document.createElement('div');
+          dummy.style.width = '1px';
+          dummy.style.height = '1px';
+          pdf = await html2pdf().set({ margin: 0, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(dummy).toPdf().get('pdf');
+        }
+        const pageW = pdf.internal.pageSize.getWidth(); // 210mm
+        const pageH = pdf.internal.pageSize.getHeight(); // 297mm
+        const marginLR = 10; // 1 cm kiri & 1 cm kanan
+        const marginTB = 10; // 1 cm atas & 1 cm bawah
+        const maxW = pageW - marginLR * 2; // 190mm
+        const maxH = pageH - marginTB * 2; // 277mm
+
+        let fitW = maxW;
+        let fitH = (canvas.height * fitW) / canvas.width;
+        if (fitH > maxH) {
+          const ratio = maxH / fitH;
+          fitH = maxH;
+          fitW = fitW * ratio;
+        }
+        const x = (pageW - fitW) / 2;
+        const y = marginTB;
+        pdf.addImage(imgData, 'JPEG', x, y, fitW, fitH);
+        const pdfBlob = pdf.output('blob');
         return { pdfBlob, fileName };
       } finally {
         if (tempContainer.parentNode) tempContainer.parentNode.removeChild(tempContainer);
