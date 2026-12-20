@@ -506,8 +506,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- LAYOUT UTAMA -->
   <div id="app-shell" class="hidden min-h-[1024px] flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- SIDEBAR (PC / Desktop) -->
-    <aside class="hidden md:flex md:flex-col md:w-64 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 fixed inset-y-0 left-0 z-30" data-stitch-vh="min-h-[1024px]===min-h-screen">
-      <div class="p-5 border-b border-light-surface-container flex items-center gap-gutter-md">
+    <aside class="hidden md:flex md:flex-col md:w-64 min-h-[1024px] max-h-[1024px] overflow-hidden bg-light-surface-container-lowest border-r border-light-outline-variant/60 fixed inset-y-0 left-0 z-30" style="max-height: 100dvh;" data-stitch-vh="min-h-[1024px]===min-h-screen|||max-h-[1024px]===max-h-screen">
+      <div class="shrink-0 p-5 border-b border-light-surface-container flex items-center gap-gutter-md">
         <div id="sidebar-logo-box" class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary font-headline font-bold flex items-center justify-center text-title-lg shadow-sm overflow-hidden shrink-0">
           S
         </div>
@@ -517,8 +517,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <nav id="sidebar-nav" class="relative flex-1 p-4 flex flex-col gap-gutter-xs" aria-label="Navigasi utama">
-        <div id="sidebar-nav-pill" class="absolute left-4 right-4 rounded-md bg-light-primary shadow-sm pointer-events-none z-0" style="top:16px;height:48px;"></div>
+      <nav id="sidebar-nav" class="relative flex-1 min-h-0 overflow-y-auto p-4 flex flex-col gap-gutter-xs" aria-label="Navigasi utama">
+        <div id="sidebar-nav-pill" class="absolute left-4 right-4 rounded-md bg-light-primary shadow-sm pointer-events-none z-0 transition-opacity duration-200" style="top:16px;height:48px;"></div>
         <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-primary">
           <i class="fa-solid fa-chart-pie w-5 text-center" aria-hidden="true"></i>
           <span>Dashboard</span>
@@ -535,10 +535,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <i class="fa-solid fa-chart-column w-5 text-center" aria-hidden="true"></i>
           <span>Laporan</span>
         </button>
-        <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
-          <i class="fa-solid fa-sliders w-5 text-center" aria-hidden="true"></i>
-          <span>Pengaturan Instansi</span>
-        </button>
 
         <div class="pt-4 mt-2 border-t border-light-surface-container">
           <button onclick="openTransactionModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full flex items-center justify-center gap-gutter-sm px-4 py-3 rounded-md font-label text-label-lg bg-light-secondary-container text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
@@ -548,20 +544,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </nav>
 
-      <div class="p-4 border-t border-light-surface-container flex flex-col gap-gutter-sm">
-        <button id="btn-install-pwa-desktop" onclick="triggerInstallPWA()" class="hidden w-full flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+      <div id="sidebar-bottom-actions" class="mt-auto shrink-0 sticky bottom-0 z-20 p-3 border-t border-light-surface-container bg-transparent flex flex-col gap-1.5">
+        <button id="btn-install-pwa-desktop" onclick="triggerInstallPWA()" class="hidden w-full flex items-center justify-center gap-gutter-sm px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
           <i class="fa-solid fa-download" aria-hidden="true"></i> Install Aplikasi
         </button>
-        <button id="btn-cycle-style-desktop" onclick="cycleUIStyle()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-md bg-light-secondary-container/70 hover:bg-light-secondary-container text-light-primary font-label text-label-md transition-colors duration-state-change">
+        <button id="btn-cycle-style-desktop" onclick="cycleUIStyle()" class="w-full flex items-center justify-between px-3 py-2 rounded-md bg-light-secondary-container/70 hover:bg-light-secondary-container text-light-primary font-label text-label-md transition-colors duration-state-change">
           <span class="flex items-center gap-gutter-sm"><i class="fa-solid fa-palette" aria-hidden="true"></i> Gaya UI</span>
           <span id="sidebar-style-badge" class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm">Atelier</span>
         </button>
-        <button onclick="refreshAllData()" class="w-full flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
+        <button onclick="refreshAllData()" class="w-full flex items-center justify-center gap-gutter-sm px-3 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
           <i class="fa-solid fa-rotate" aria-hidden="true"></i> Sinkronkan Data
         </button>
-        <button onclick="logoutApp()" class="w-full flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-error-container/50 hover:bg-light-error-container text-light-on-error-container font-label text-label-md transition-colors duration-state-change">
-          <i class="fa-solid fa-lock" aria-hidden="true"></i> Kunci Aplikasi
-        </button>
+        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-light-surface-container/80">
+          <button id="sidebar-btn-pengaturan" onclick="switchTab(&#39;pengaturan&#39;)" data-nav-bottom="pengaturan" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <i class="fa-solid fa-sliders text-xs" aria-hidden="true"></i>
+            <span>Pengaturan</span>
+          </button>
+          <button onclick="logoutApp()" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-md bg-light-error-container/50 hover:bg-light-error-container text-light-on-error-container font-label text-label-md transition-colors duration-state-change">
+            <i class="fa-solid fa-lock text-xs" aria-hidden="true"></i>
+            <span>Logout</span>
+          </button>
+        </div>
       </div>
     </aside>
 
@@ -1834,7 +1837,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function updateSidebarNavPill(tab, immediate = false) {
       const pill = document.getElementById('sidebar-nav-pill');
       const activeBtn = document.querySelector(`.nav-btn[data-nav="${tab}"]`);
-      if (!pill || !activeBtn) return;
+      if (!pill) return;
+      if (!activeBtn) {
+        pill.style.opacity = '0';
+        return;
+      }
+      pill.style.opacity = '1';
       const top = activeBtn.offsetTop;
       const height = activeBtn.offsetHeight;
       if (!height) return;
@@ -2053,6 +2061,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ? 'nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-primary'
           : 'nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface';
       });
+      const bottomSettingsBtn = document.getElementById('sidebar-btn-pengaturan');
+      if (bottomSettingsBtn) {
+        const active = tab === 'pengaturan';
+        bottomSettingsBtn.className = active
+          ? 'w-full flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm font-label text-label-md transition-colors duration-state-change'
+          : 'w-full flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+      }
       updateSidebarNavPill(tab);
       document.querySelectorAll('.nav-btn-mob').forEach(btn => {
         const active = btn.dataset.nav === tab;
