@@ -506,9 +506,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- LAYOUT UTAMA -->
   <div id="app-shell" class="hidden min-h-[1024px] flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- SIDEBAR (PC / Desktop) -->
-    <aside class="hidden md:flex md:flex-col md:w-64 min-h-[1024px] max-h-[1024px] overflow-hidden bg-light-surface-container-lowest border-r border-light-outline-variant/60 fixed inset-y-0 left-0 z-30" style="max-height: 100dvh;" data-stitch-vh="min-h-[1024px]===min-h-screen|||max-h-[1024px]===max-h-screen">
-      <div class="shrink-0 p-5 border-b border-light-surface-container flex items-center gap-gutter-md">
-        <div id="sidebar-logo-box" class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary font-headline font-bold flex items-center justify-center text-title-lg shadow-sm overflow-hidden shrink-0">
+    <aside id="desktop-sidebar" class="hidden md:flex md:flex-col md:w-64 overflow-hidden bg-light-surface-container-lowest border-r border-light-outline-variant/60 fixed inset-y-0 left-0 z-30" style="height: 100dvh; max-height: 100dvh;">
+      <div class="shrink-0 p-4 border-b border-light-surface-container flex items-center gap-gutter-md">
+        <div id="sidebar-logo-box" class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary font-headline font-bold flex items-center justify-center text-title-lg shadow-sm overflow-hidden shrink-0">
           S
         </div>
         <div class="overflow-hidden">
@@ -517,45 +517,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <nav id="sidebar-nav" class="relative flex-1 min-h-0 overflow-y-auto p-4 flex flex-col gap-gutter-xs" aria-label="Navigasi utama">
-        <div id="sidebar-nav-pill" class="absolute left-4 right-4 rounded-md bg-light-primary shadow-sm pointer-events-none z-0 transition-opacity duration-200" style="top:16px;height:48px;"></div>
-        <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-primary">
+      <nav id="sidebar-nav" class="relative flex-1 min-h-0 overflow-y-auto p-3.5 flex flex-col gap-1" aria-label="Navigasi utama">
+        <div id="sidebar-nav-pill" class="absolute left-3.5 right-3.5 rounded-md bg-light-primary shadow-sm pointer-events-none z-0 transition-opacity duration-200" style="top:14px;height:44px;"></div>
+        <button onclick="switchTab(&#39;dashboard&#39;)" data-nav="dashboard" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-primary">
           <i class="fa-solid fa-chart-pie w-5 text-center" aria-hidden="true"></i>
           <span>Dashboard</span>
         </button>
-        <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
+        <button onclick="switchTab(&#39;transaksi&#39;)" data-nav="transaksi" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
           <i class="fa-solid fa-file-invoice-dollar w-5 text-center" aria-hidden="true"></i>
           <span>Daftar Pesanan</span>
         </button>
-        <button onclick="switchTab(&#39;pelanggan&#39;)" data-nav="pelanggan" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
+        <button onclick="switchTab(&#39;pelanggan&#39;)" data-nav="pelanggan" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
           <i class="fa-solid fa-users w-5 text-center" aria-hidden="true"></i>
           <span>Data Pelanggan</span>
         </button>
-        <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
+        <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn relative z-10 w-full flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant hover:text-light-on-surface">
           <i class="fa-solid fa-chart-column w-5 text-center" aria-hidden="true"></i>
           <span>Laporan</span>
         </button>
 
-        <div class="pt-4 mt-2 border-t border-light-surface-container">
-          <button onclick="openTransactionModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full flex items-center justify-center gap-gutter-sm px-4 py-3 rounded-md font-label text-label-lg bg-light-secondary-container text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+        <div class="pt-3 mt-1.5 border-t border-light-surface-container">
+          <button onclick="openTransactionModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full flex items-center justify-center gap-gutter-sm px-3.5 py-2.5 rounded-md font-label text-label-lg bg-light-secondary-container text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
             <i class="fa-solid fa-circle-plus text-sm" aria-hidden="true"></i>
             <span data-design-text-token="label-lg">Catat Pesanan Baru</span>
           </button>
         </div>
       </nav>
 
-      <div id="sidebar-bottom-actions" class="mt-auto shrink-0 sticky bottom-0 z-20 p-3 border-t border-light-surface-container bg-transparent flex flex-col gap-1.5">
-        <button id="btn-install-pwa-desktop" onclick="triggerInstallPWA()" class="hidden w-full flex items-center justify-center gap-gutter-sm px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+      <div id="sidebar-bottom-actions" class="mt-auto shrink-0 z-20 p-2.5 border-t border-light-surface-container bg-transparent flex flex-col gap-1.5">
+        <button id="btn-install-pwa-desktop" onclick="triggerInstallPWA()" class="hidden w-full flex items-center justify-center gap-gutter-sm px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
           <i class="fa-solid fa-download" aria-hidden="true"></i> Install Aplikasi
         </button>
-        <button id="btn-cycle-style-desktop" onclick="cycleUIStyle()" class="w-full flex items-center justify-between px-3 py-2 rounded-md bg-light-secondary-container/70 hover:bg-light-secondary-container text-light-primary font-label text-label-md transition-colors duration-state-change">
-          <span class="flex items-center gap-gutter-sm"><i class="fa-solid fa-palette" aria-hidden="true"></i> Gaya UI</span>
-          <span id="sidebar-style-badge" class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm">Atelier</span>
-        </button>
-        <button onclick="refreshAllData()" class="w-full flex items-center justify-center gap-gutter-sm px-3 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
-          <i class="fa-solid fa-rotate" aria-hidden="true"></i> Sinkronkan Data
-        </button>
-        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-light-surface-container/80">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btn-cycle-style-desktop" onclick="cycleUIStyle()" title="Ganti Gaya UI" class="w-full flex items-center justify-between gap-1 px-2.5 py-2 rounded-md bg-light-secondary-container/70 hover:bg-light-secondary-container text-light-primary font-label text-label-sm transition-colors duration-state-change">
+            <span class="flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-palette text-xs" aria-hidden="true"></i> Gaya</span>
+            <span id="sidebar-style-badge" class="px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-[10px] leading-none truncate">Atelier</span>
+          </button>
+          <button onclick="refreshAllData()" title="Sinkronkan Data" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
+            <i class="fa-solid fa-rotate text-xs" aria-hidden="true"></i>
+            <span>Sinkron</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
           <button id="sidebar-btn-pengaturan" onclick="switchTab(&#39;pengaturan&#39;)" data-nav-bottom="pengaturan" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
             <i class="fa-solid fa-sliders text-xs" aria-hidden="true"></i>
             <span>Pengaturan</span>
@@ -1942,9 +1945,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       applyUIStyle(saved, false);
     }
 
+    function syncDesktopSidebarViewport() {
+      const sidebar = document.getElementById('desktop-sidebar');
+      if (!sidebar) return;
+      const vv = window.visualViewport;
+      const vh = vv ? Math.floor(vv.height) : window.innerHeight;
+      const vt = vv ? Math.max(0, Math.floor(vv.offsetTop)) : 0;
+      if (vh > 0) {
+        sidebar.style.top = vt + 'px';
+        sidebar.style.height = vh + 'px';
+        sidebar.style.maxHeight = vh + 'px';
+      }
+    }
+
+    function initDesktopSidebarViewportSync() {
+      syncDesktopSidebarViewport();
+      window.addEventListener('resize', syncDesktopSidebarViewport, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncDesktopSidebarViewport, { passive: true });
+        window.visualViewport.addEventListener('scroll', syncDesktopSidebarViewport, { passive: true });
+      }
+    }
+
     // Inisialisasi saat halaman dimuat
     document.addEventListener('DOMContentLoaded', () => {
       initUIStyle();
+      initDesktopSidebarViewportSync();
       initPWA();
       applySettingsToUI();
       checkAuthOnLoad();
