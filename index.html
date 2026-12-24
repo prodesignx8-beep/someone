@@ -770,6 +770,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <button type="button" onclick="openKwitansiModal({ mode: &#39;diff4&#39; })" class="inline-flex items-center gap-gutter-sm bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
                 <i class="fa-solid fa-layer-group text-xs" aria-hidden="true"></i> Kwitansi A4 Multi-Baris
               </button>
+              <button type="button" onclick="openCalculatorModal({ context: &#39;pesanan&#39; })" class="inline-flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-calculator text-xs text-light-primary" aria-hidden="true"></i> Kalkulator
+              </button>
               <button type="button" onclick="openKwitansiModal()" class="inline-flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
                 <i class="fa-solid fa-receipt text-xs" aria-hidden="true"></i> Kwitansi Satuan
               </button>
@@ -792,6 +795,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="DP">DP</option>
               <option value="Belum Bayar">Belum Bayar</option>
             </select>
+          </div>
+
+          <!-- AUTO-KALKULATOR PANEL PESANAN -->
+          <div id="trx-auto-calc-bar" class="bg-light-surface-container-lowest rounded-lg p-3.5 border border-light-primary/25 atelier-card flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-calculator text-sm" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p id="trx-calc-scope" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Kalkulator Otomatis • 0 Pesanan</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Menghitung otomatis total omzet, DP masuk, dan sisa piutang dari data aktif atau tercentang.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
+              <div class="bg-light-surface-container-low px-3 py-1.5 rounded-md border border-light-outline-variant/50">
+                <span class="block font-label text-label-sm text-light-on-surface-variant">Total Omzet</span>
+                <span id="trx-calc-omzet" class="font-headline text-title-md text-light-on-surface tabular-nums">Rp 0</span>
+              </div>
+              <div class="bg-success-container/60 px-3 py-1.5 rounded-md border border-success/20">
+                <span class="block font-label text-label-sm text-on-success-container">Masuk / DP</span>
+                <span id="trx-calc-masuk" class="font-headline text-title-md text-success tabular-nums">Rp 0</span>
+              </div>
+              <div class="bg-warning-container/60 px-3 py-1.5 rounded-md border border-warning/20">
+                <span class="block font-label text-label-sm text-on-warning-container">Piutang</span>
+                <span id="trx-calc-piutang" class="font-headline text-title-md text-warning tabular-nums">Rp 0</span>
+              </div>
+              <button type="button" onclick="openCalculatorModal({ context: &#39;pesanan&#39; })" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                <i class="fa-solid fa-calculator text-xs" aria-hidden="true"></i> Hitung
+              </button>
+            </div>
           </div>
 
           <!-- INFO CETAK BATCH -->
@@ -834,6 +867,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-wrap items-center gap-gutter-sm">
               <button type="button" onclick="openKwitansiModal({ mode: &#39;diff4&#39;, tipe: &#39;keluar&#39; })" class="inline-flex items-center gap-gutter-sm bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
                 <i class="fa-solid fa-layer-group text-xs" aria-hidden="true"></i> Kwitansi A4 Multi-Baris
+              </button>
+              <button type="button" onclick="openCalculatorModal({ context: &#39;belanja&#39; })" class="inline-flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
+                <i class="fa-solid fa-calculator text-xs text-light-primary" aria-hidden="true"></i> Kalkulator
               </button>
               <button type="button" onclick="openKwitansiModal({ tipe: &#39;keluar&#39; })" class="inline-flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change">
                 <i class="fa-solid fa-receipt text-xs" aria-hidden="true"></i> Kwitansi Pembayaran
@@ -890,6 +926,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="Lainnya">Lainnya</option>
             </select>
             <input id="exp-filter-date" type="date" onchange="renderExpenses()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+          </div>
+
+          <!-- AUTO-KALKULATOR PANEL BELANJA -->
+          <div id="exp-auto-calc-bar" class="bg-light-surface-container-lowest rounded-lg p-3.5 border border-light-primary/25 atelier-card flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-calculator text-sm" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p id="exp-calc-scope" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Kalkulator Otomatis • 0 Catatan</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Menghitung otomatis total item, rata-rata nota, dan total pengeluaran sesuai filter aktif.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
+              <div class="bg-light-surface-container-low px-3 py-1.5 rounded-md border border-light-outline-variant/50">
+                <span class="block font-label text-label-sm text-light-on-surface-variant">Total Qty</span>
+                <span id="exp-calc-qty" class="font-headline text-title-md text-light-on-surface tabular-nums">0</span>
+              </div>
+              <div class="bg-light-surface-container-low px-3 py-1.5 rounded-md border border-light-outline-variant/50">
+                <span class="block font-label text-label-sm text-light-on-surface-variant">Rata-rata / Nota</span>
+                <span id="exp-calc-avg" class="font-headline text-title-md text-light-on-surface tabular-nums">Rp 0</span>
+              </div>
+              <div class="bg-light-error-container/60 px-3 py-1.5 rounded-md border border-light-error/20">
+                <span class="block font-label text-label-sm text-light-on-error-container">Total Filter</span>
+                <span id="exp-calc-total" class="font-headline text-title-md text-light-error tabular-nums">Rp 0</span>
+              </div>
+              <button type="button" onclick="openCalculatorModal({ context: &#39;belanja&#39; })" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                <i class="fa-solid fa-calculator text-xs" aria-hidden="true"></i> Hitung
+              </button>
+            </div>
           </div>
 
           <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant px-1">
@@ -1365,7 +1431,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="col-span-2 flex flex-col gap-gutter-xs">
             <label for="trx-harga" class="font-label text-label-sm text-light-on-surface-variant">Harga Satuan (Rp)</label>
-            <input id="trx-harga" type="number" min="0" value="0" oninput="calculateTrx()" required class="w-full px-3 py-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT font-label text-label-lg tabular-nums">
+            <div class="flex items-center gap-1.5">
+              <input id="trx-harga" type="number" min="0" value="0" oninput="calculateTrx()" required class="w-full px-3 py-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT font-label text-label-lg tabular-nums">
+              <button type="button" onclick="openCalculatorModal({ targetId: &#39;trx-harga&#39;, label: &#39;Harga Satuan Pesanan&#39;, context: &#39;pesanan&#39; })" title="Hitung dengan Kalkulator" aria-label="Buka Kalkulator Harga Satuan" class="px-2.5 py-2 rounded-DEFAULT bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary transition-colors shrink-0">
+                <i class="fa-solid fa-calculator text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
           <div>
             <span class="block font-label text-label-sm text-light-primary mb-1">Total Harga</span>
@@ -1373,7 +1444,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <label for="trx-dp" class="font-label text-label-sm text-light-on-surface-variant">DP / Bayar (Rp)</label>
-            <input id="trx-dp" type="number" min="0" value="0" oninput="calculateTrx()" class="w-full px-3 py-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT font-label text-label-lg tabular-nums">
+            <div class="flex items-center gap-1.5">
+              <input id="trx-dp" type="number" min="0" value="0" oninput="calculateTrx()" class="w-full px-3 py-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT font-label text-label-lg tabular-nums">
+              <button type="button" onclick="openCalculatorModal({ targetId: &#39;trx-dp&#39;, label: &#39;DP / Bayar Pesanan&#39;, context: &#39;pesanan&#39; })" title="Hitung DP dengan Kalkulator" aria-label="Buka Kalkulator DP" class="px-2.5 py-2 rounded-DEFAULT bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary transition-colors shrink-0">
+                <i class="fa-solid fa-calculator text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
           <div>
             <span class="block font-label text-label-sm text-warning mb-1">Sisa Tagihan</span>
@@ -1646,7 +1722,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <label for="exp-harga" class="font-label text-label-md text-light-on-surface-variant">Harga Satuan (Rp) *</label>
-            <input id="exp-harga" type="number" min="0" value="0" oninput="calcExpenseTotal()" required class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <div class="flex items-center gap-1.5">
+              <input id="exp-harga" type="number" min="0" value="0" oninput="calcExpenseTotal()" required class="w-full px-3.5 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <button type="button" onclick="openCalculatorModal({ targetId: &#39;exp-harga&#39;, label: &#39;Harga Satuan Belanja&#39;, context: &#39;belanja&#39; })" title="Hitung dengan Kalkulator" aria-label="Buka Kalkulator Harga Belanja" class="px-3 py-2.5 rounded-md bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary transition-colors shrink-0">
+                <i class="fa-solid fa-calculator text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <label for="exp-metode" class="font-label text-label-md text-light-on-surface-variant">Metode Bayar</label>
@@ -1798,6 +1879,82 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" onclick="shareKwitansiWA()" class="px-4 py-2 rounded-md bg-success hover:opacity-90 text-on-success font-label text-label-md flex items-center gap-1.5">
             <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Share WA
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KALKULATOR OTOMATIS ==================== -->
+  <div id="calc-modal" class="fixed inset-0 bg-light-scrim/60 z-[60] hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-light-surface-container-lowest rounded-lg w-full max-w-md shadow-2xl border border-light-outline-variant/60 overflow-hidden my-auto flex flex-col">
+      <div class="px-5 py-3.5 bg-light-primary text-light-on-primary flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+            <i class="fa-solid fa-calculator text-sm" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="font-headline text-title-md">Kalkulator Cepat</h3>
+            <p id="calc-context-label" class="font-body text-body-sm text-light-on-primary/80">Hitung otomatis Pesanan &amp; Belanja</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCalculatorModal()" aria-label="Tutup kalkulator" class="w-8 h-8 rounded-DEFAULT hover:bg-light-primary-container flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-4 flex flex-col gap-3">
+        <!-- Quick-Load Data Otomatis dari Panel -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Ambil Nilai Otomatis Panel</span>
+          <div id="calc-quick-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Layar Kalkulator -->
+        <div class="bg-light-surface-container-low rounded-md p-3.5 border border-light-outline-variant/70 text-right flex flex-col gap-1">
+          <div id="calc-expr-display" class="font-mono text-mono-sm text-light-on-surface-variant min-h-[1.25rem] break-all">0</div>
+          <div id="calc-main-display" class="font-headline text-headline-lg text-light-on-surface tabular-nums break-all">0</div>
+          <div id="calc-rupiah-preview" class="font-label text-label-sm text-light-primary tabular-nums">Rp 0</div>
+        </div>
+
+        <!-- Keypad -->
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="calcAction(&#39;clear&#39;)" class="py-3 rounded-md bg-light-error-container hover:bg-light-error text-light-on-error-container hover:text-light-on-error font-label text-label-lg transition-colors">C</button>
+          <button type="button" onclick="calcAction(&#39;back&#39;)" class="py-3 rounded-md bg-light-surface-container hover:bg-light-secondary-container text-light-on-surface font-label text-label-lg transition-colors" aria-label="Hapus satu digit"><i class="fa-solid fa-delete-left" aria-hidden="true"></i></button>
+          <button type="button" onclick="calcAction(&#39;percent&#39;)" class="py-3 rounded-md bg-light-surface-container hover:bg-light-secondary-container text-light-primary font-label text-label-lg transition-colors">%</button>
+          <button type="button" onclick="calcInputOp(&#39;/&#39;)" class="py-3 rounded-md bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary font-headline text-title-md transition-colors">÷</button>
+
+          <button type="button" onclick="calcInputChar(&#39;7&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">7</button>
+          <button type="button" onclick="calcInputChar(&#39;8&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">8</button>
+          <button type="button" onclick="calcInputChar(&#39;9&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">9</button>
+          <button type="button" onclick="calcInputOp(&#39;*&#39;)" class="py-3 rounded-md bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary font-headline text-title-md transition-colors">×</button>
+
+          <button type="button" onclick="calcInputChar(&#39;4&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">4</button>
+          <button type="button" onclick="calcInputChar(&#39;5&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">5</button>
+          <button type="button" onclick="calcInputChar(&#39;6&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">6</button>
+          <button type="button" onclick="calcInputOp(&#39;-&#39;)" class="py-3 rounded-md bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary font-headline text-title-md transition-colors">−</button>
+
+          <button type="button" onclick="calcInputChar(&#39;1&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">1</button>
+          <button type="button" onclick="calcInputChar(&#39;2&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">2</button>
+          <button type="button" onclick="calcInputChar(&#39;3&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">3</button>
+          <button type="button" onclick="calcInputOp(&#39;+&#39;)" class="py-3 rounded-md bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary font-headline text-title-md transition-colors">+</button>
+
+          <button type="button" onclick="calcInputChar(&#39;000&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-lg tabular-nums transition-colors">000</button>
+          <button type="button" onclick="calcInputChar(&#39;0&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md tabular-nums transition-colors">0</button>
+          <button type="button" onclick="calcInputChar(&#39;.&#39;)" class="py-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-headline text-title-md transition-colors">.</button>
+          <button type="button" onclick="calcAction(&#39;equals&#39;)" class="py-3 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-headline text-title-md transition-colors">=</button>
+        </div>
+
+        <!-- Aksi Footer -->
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-surface-container">
+          <button type="button" onclick="copyCalcResult()" class="px-3.5 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-md flex items-center gap-1.5 transition-colors">
+            <i class="fa-regular fa-copy text-xs" aria-hidden="true"></i> Salin Hasil
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeCalculatorModal()" class="px-3.5 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md transition-colors">Tutup</button>
+            <button id="calc-apply-btn" type="button" onclick="applyCalcToTarget()" class="hidden px-4 py-2 rounded-md bg-success hover:opacity-90 text-on-success font-label text-label-md flex items-center gap-1.5 shadow-sm transition-colors">
+              <i class="fa-solid fa-check text-xs" aria-hidden="true"></i> Terapkan
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -3712,6 +3869,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         selectedPrintIds.push(id);
       }
       updateSelectedButton();
+      if (typeof updateTrxAutoCalcBar === 'function') updateTrxAutoCalcBar();
     }
 
     function updateSelectedButton() {
@@ -3728,6 +3886,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const list = getFilteredTransactions();
       document.getElementById('trx-summary-count').innerText = `Menampilkan ${list.length} transaksi`;
       updateSelectedButton();
+      if (typeof updateTrxAutoCalcBar === 'function') updateTrxAutoCalcBar(list);
       const tbody = document.getElementById('trx-table-body');
       const cards = document.getElementById('trx-card-list');
       if (list.length === 0) {
@@ -5055,6 +5214,7 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
 
       const countEl = document.getElementById('exp-summary-count');
       if (countEl) countEl.innerText = `Menampilkan ${list.length} data belanja`;
+      if (typeof updateExpAutoCalcBar === 'function') updateExpAutoCalcBar(list);
 
       const tbody = document.getElementById('exp-table-body');
       const cards = document.getElementById('exp-card-list');
@@ -5889,6 +6049,298 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
         if (err && err.name !== 'AbortError') showToast('Gagal membagikan kwitansi: ' + (err.message || 'Error'), 'error');
       }
     }
+
+    // ==================== KALKULATOR OTOMATIS BELANJA & PESANAN ====================
+    let calcState = {
+      expr: '0',
+      justEvaluated: false,
+      targetId: null,
+      context: 'pesanan',
+      lastTrxMetrics: { count: 0, omzet: 0, masuk: 0, piutang: 0, selectedCount: 0 },
+      lastExpMetrics: { count: 0, qty: 0, total: 0, avg: 0 }
+    };
+
+    function updateTrxAutoCalcBar(filteredList) {
+      const list = Array.isArray(filteredList) ? filteredList : getFilteredTransactions();
+      const selectedRows = selectedPrintIds.length > 0
+        ? (allTransactions || []).filter(t => selectedPrintIds.includes(t.ID_Transaksi))
+        : list;
+      const omzet = selectedRows.reduce((s, t) => s + (Number(t.Total_Harga) || 0), 0);
+      const masuk = selectedRows.reduce((s, t) => s + (Number(t.DP_Bayar) || 0), 0);
+      const piutang = selectedRows.reduce((s, t) => s + (Number(t.Sisa_Tagihan) || 0), 0);
+
+      calcState.lastTrxMetrics = {
+        count: selectedRows.length,
+        omzet,
+        masuk,
+        piutang,
+        selectedCount: selectedPrintIds.length
+      };
+
+      const scopeEl = document.getElementById('trx-calc-scope');
+      const omzetEl = document.getElementById('trx-calc-omzet');
+      const masukEl = document.getElementById('trx-calc-masuk');
+      const piutangEl = document.getElementById('trx-calc-piutang');
+      if (scopeEl) {
+        scopeEl.innerText = selectedPrintIds.length > 0
+          ? `Kalkulator Otomatis • ${selectedRows.length} Pesanan Tercentang`
+          : `Kalkulator Otomatis • ${selectedRows.length} Pesanan Filter`;
+      }
+      if (omzetEl) omzetEl.innerText = formatRupiah(omzet);
+      if (masukEl) masukEl.innerText = formatRupiah(masuk);
+      if (piutangEl) piutangEl.innerText = formatRupiah(piutang);
+    }
+
+    function updateExpAutoCalcBar(filteredList) {
+      const list = Array.isArray(filteredList) ? filteredList : getFilteredExpenses();
+      const total = list.reduce((s, e) => s + (Number(e.Total_Belanja) || 0), 0);
+      const qty = list.reduce((s, e) => s + (Number(e.Qty) || 0), 0);
+      const avg = list.length > 0 ? Math.round(total / list.length) : 0;
+
+      calcState.lastExpMetrics = { count: list.length, qty, total, avg };
+
+      const scopeEl = document.getElementById('exp-calc-scope');
+      const qtyEl = document.getElementById('exp-calc-qty');
+      const avgEl = document.getElementById('exp-calc-avg');
+      const totalEl = document.getElementById('exp-calc-total');
+      if (scopeEl) scopeEl.innerText = `Kalkulator Otomatis • ${list.length} Catatan Filter`;
+      if (qtyEl) qtyEl.innerText = String(qty);
+      if (avgEl) avgEl.innerText = formatRupiah(avg);
+      if (totalEl) totalEl.innerText = formatRupiah(total);
+    }
+
+    // Parser aritmatika aman tanpa eval()
+    function evaluateCalcExpression(rawExpr) {
+      const clean = String(rawExpr || '0').replace(/\s+/g, '');
+      if (!clean || !/^[0-9+\-*/.%()]+$/.test(clean)) return 0;
+
+      const tokens = [];
+      let numBuf = '';
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if ((ch >= '0' && ch <= '9') || ch === '.') {
+          numBuf += ch;
+        } else {
+          if (numBuf !== '') {
+            tokens.push(numBuf);
+            numBuf = '';
+          }
+          if (ch === '-' && (tokens.length === 0 || ['+', '-', '*', '/'].includes(tokens[tokens.length - 1]))) {
+            numBuf = '-';
+          } else {
+            tokens.push(ch);
+          }
+        }
+      }
+      if (numBuf !== '' && numBuf !== '-') tokens.push(numBuf);
+      if (tokens.length === 0) return 0;
+
+      let pos = 0;
+      function parseExpr() {
+        let left = parseTerm();
+        while (pos < tokens.length && (tokens[pos] === '+' || tokens[pos] === '-')) {
+          const op = tokens[pos++];
+          const right = parseTerm();
+          left = op === '+' ? left + right : left - right;
+        }
+        return left;
+      }
+      function parseTerm() {
+        let left = parseFactor();
+        while (pos < tokens.length && (tokens[pos] === '*' || tokens[pos] === '/')) {
+          const op = tokens[pos++];
+          const right = parseFactor();
+          left = op === '*' ? left * right : (right === 0 ? 0 : left / right);
+        }
+        return left;
+      }
+      function parseFactor() {
+        const tok = tokens[pos++];
+        const val = parseFloat(tok);
+        return Number.isFinite(val) ? val : 0;
+      }
+
+      const res = parseExpr();
+      return Number.isFinite(res) ? res : 0;
+    }
+
+    function renderCalcDisplay() {
+      const exprEl = document.getElementById('calc-expr-display');
+      const mainEl = document.getElementById('calc-main-display');
+      const rpEl = document.getElementById('calc-rupiah-preview');
+      const prettyExpr = calcState.expr
+        .replace(/\*/g, ' × ')
+        .replace(/\//g, ' ÷ ')
+        .replace(/\+/g, ' + ')
+        .replace(/-/g, ' − ');
+      const val = evaluateCalcExpression(calcState.expr);
+      const rounded = Math.round(val * 100) / 100;
+      if (exprEl) exprEl.innerText = prettyExpr || '0';
+      if (mainEl) mainEl.innerText = Number.isFinite(rounded) ? rounded.toLocaleString('id-ID') : '0';
+      if (rpEl) rpEl.innerText = formatRupiah(Math.round(val));
+    }
+
+    function calcLoadValue(num) {
+      const val = Math.max(0, Math.round(Number(num) || 0));
+      calcState.expr = String(val);
+      calcState.justEvaluated = false;
+      renderCalcDisplay();
+    }
+
+    function calcInputChar(ch) {
+      if (calcState.justEvaluated) {
+        calcState.expr = ch === '.' ? '0.' : ch;
+        calcState.justEvaluated = false;
+        renderCalcDisplay();
+        return;
+      }
+      if (calcState.expr === '0' && ch !== '.') {
+        calcState.expr = (ch === '000' || ch === '0') ? '0' : ch;
+      } else {
+        calcState.expr += ch;
+      }
+      renderCalcDisplay();
+    }
+
+    function calcInputOp(op) {
+      calcState.justEvaluated = false;
+      const last = calcState.expr.slice(-1);
+      if (['+', '-', '*', '/'].includes(last)) {
+        calcState.expr = calcState.expr.slice(0, -1) + op;
+      } else {
+        calcState.expr += op;
+      }
+      renderCalcDisplay();
+    }
+
+    function calcAction(action) {
+      if (action === 'clear') {
+        calcState.expr = '0';
+        calcState.justEvaluated = false;
+      } else if (action === 'back') {
+        calcState.justEvaluated = false;
+        calcState.expr = calcState.expr.length > 1 ? calcState.expr.slice(0, -1) : '0';
+      } else if (action === 'percent') {
+        const val = evaluateCalcExpression(calcState.expr) / 100;
+        calcState.expr = String(Math.round(val * 10000) / 10000);
+        calcState.justEvaluated = true;
+      } else if (action === 'equals') {
+        const val = evaluateCalcExpression(calcState.expr);
+        calcState.expr = String(Math.round(val * 100) / 100);
+        calcState.justEvaluated = true;
+      }
+      renderCalcDisplay();
+    }
+
+    function renderCalcQuickChips(context) {
+      const container = document.getElementById('calc-quick-chips');
+      if (!container) return;
+      let chips = [];
+      if (context === 'belanja') {
+        updateExpAutoCalcBar();
+        const m = calcState.lastExpMetrics;
+        chips = [
+          { label: `Total Filter (${formatRupiah(m.total)})`, value: m.total },
+          { label: `Rata-rata (${formatRupiah(m.avg)})`, value: m.avg }
+        ];
+      } else {
+        updateTrxAutoCalcBar();
+        const m = calcState.lastTrxMetrics;
+        chips = [
+          { label: `Omzet (${formatRupiah(m.omzet)})`, value: m.omzet },
+          { label: `Masuk/DP (${formatRupiah(m.masuk)})`, value: m.masuk },
+          { label: `Piutang (${formatRupiah(m.piutang)})`, value: m.piutang }
+        ];
+      }
+      container.innerHTML = chips.map(c => `
+        <button type="button" onclick="calcLoadValue(${Math.round(c.value || 0)})" class="px-2.5 py-1 rounded-DEFAULT bg-light-secondary-container/70 hover:bg-light-primary text-light-primary hover:text-light-on-primary font-label text-label-sm transition-colors">
+          ${escapeHtml(c.label)}
+        </button>
+      `).join('');
+    }
+
+    function openCalculatorModal(opts) {
+      const options = opts || {};
+      calcState.context = options.context || 'pesanan';
+      calcState.targetId = options.targetId || null;
+
+      let initialVal = 0;
+      if (calcState.targetId) {
+        const targetEl = document.getElementById(calcState.targetId);
+        initialVal = targetEl ? (Number(targetEl.value) || 0) : 0;
+      }
+      calcState.expr = String(initialVal > 0 ? initialVal : 0);
+      calcState.justEvaluated = false;
+
+      const ctxLabel = document.getElementById('calc-context-label');
+      if (ctxLabel) {
+        ctxLabel.innerText = options.label
+          ? `Untuk: ${options.label}`
+          : (calcState.context === 'belanja' ? 'Panel Belanja & Pengeluaran' : 'Panel Daftar Pesanan');
+      }
+
+      const applyBtn = document.getElementById('calc-apply-btn');
+      if (applyBtn) {
+        applyBtn.classList.toggle('hidden', !calcState.targetId);
+      }
+
+      renderCalcQuickChips(calcState.context);
+      renderCalcDisplay();
+
+      const modal = document.getElementById('calc-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeCalculatorModal() {
+      const modal = document.getElementById('calc-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function applyCalcToTarget() {
+      if (!calcState.targetId) return closeCalculatorModal();
+      const targetEl = document.getElementById(calcState.targetId);
+      if (!targetEl) return closeCalculatorModal();
+
+      const result = Math.max(0, Math.round(evaluateCalcExpression(calcState.expr)));
+      targetEl.value = result;
+      if (calcState.targetId === 'trx-harga' || calcState.targetId === 'trx-dp') {
+        calculateTrx();
+      } else if (calcState.targetId === 'exp-harga') {
+        calcExpenseTotal();
+      }
+      closeCalculatorModal();
+      showToast(`Hasil ${formatRupiah(result)} diterapkan.`);
+    }
+
+    function copyCalcResult() {
+      const result = Math.round(evaluateCalcExpression(calcState.expr));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(String(result)).then(() => {
+          showToast(`Angka ${result.toLocaleString('id-ID')} disalin.`);
+        }).catch(() => {
+          showToast(`Hasil: ${formatRupiah(result)}`);
+        });
+      } else {
+        showToast(`Hasil: ${formatRupiah(result)}`);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('calc-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key >= '0' && e.key <= '9') { e.preventDefault(); calcInputChar(e.key); }
+      else if (['+', '-', '*', '/'].includes(e.key)) { e.preventDefault(); calcInputOp(e.key); }
+      else if (e.key === '.') { e.preventDefault(); calcInputChar('.'); }
+      else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calcAction('equals'); }
+      else if (e.key === 'Backspace') { e.preventDefault(); calcAction('back'); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeCalculatorModal(); }
+    });
   </script>
 
 
