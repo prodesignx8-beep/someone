@@ -564,9 +564,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-palette text-xs" aria-hidden="true"></i> Gaya</span>
             <span id="sidebar-style-badge" class="px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-[10px] leading-none truncate">Atelier</span>
           </button>
-          <button onclick="refreshAllData()" title="Sinkronkan Data" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
-            <i class="fa-solid fa-rotate text-xs" aria-hidden="true"></i>
-            <span>Sinkron</span>
+          <button id="btn-sync-desktop" onclick="manualSyncData()" title="Sinkronkan Data" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
+            <i id="sync-icon-desktop" class="fa-solid fa-rotate text-xs" aria-hidden="true"></i>
+            <span id="sync-label-desktop">Sinkron</span>
           </button>
         </div>
         <div class="grid grid-cols-2 gap-1.5">
@@ -597,8 +597,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button id="btn-install-pwa-mobile" onclick="triggerInstallPWA()" class="hidden px-3 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md">
           <i class="fa-solid fa-download mr-1" aria-hidden="true"></i> Install
         </button>
-        <button onclick="refreshAllData()" aria-label="Sinkronkan Data" class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container">
-          <i class="fa-solid fa-rotate text-sm" aria-hidden="true"></i>
+        <button id="btn-sync-mobile" onclick="manualSyncData()" aria-label="Sinkronkan Data" title="Sinkronkan Data" class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container">
+          <i id="sync-icon-mobile" class="fa-solid fa-rotate text-sm" aria-hidden="true"></i>
         </button>
         <button onclick="logoutApp()" aria-label="Kunci Aplikasi" class="w-9 h-9 rounded-DEFAULT bg-light-error-container/60 text-light-on-error-container flex items-center justify-center hover:bg-light-error-container">
           <i class="fa-solid fa-lock text-sm" aria-hidden="true"></i>
@@ -786,10 +786,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
             <div class="relative md:col-span-2 flex items-center">
               <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-light-on-surface-variant text-xs pointer-events-none" aria-hidden="true"></i>
-              <input id="filter-search" type="text" oninput="renderTransactions()" placeholder="Cari nama pelanggan, ID, atau jenis jasa..." class="w-full pl-10 pr-4 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+              <input id="filter-search" type="text" oninput="debouncedRenderTransactions()" placeholder="Cari nama pelanggan, ID, atau jenis jasa..." class="w-full pl-10 pr-4 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
             </div>
-            <input id="filter-date" type="date" onchange="renderTransactions()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
-            <select id="filter-status" onchange="renderTransactions()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            <input id="filter-date" type="date" onchange="debouncedRenderTransactions()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            <select id="filter-status" onchange="debouncedRenderTransactions()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
               <option value>Semua Status Bayar</option>
               <option value="Lunas">Lunas</option>
               <option value="DP">DP</option>
@@ -915,9 +915,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
             <div class="relative md:col-span-2 flex items-center">
               <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-light-on-surface-variant text-xs pointer-events-none" aria-hidden="true"></i>
-              <input id="exp-filter-search" type="text" oninput="renderExpenses()" placeholder="Cari nama barang, toko/supplier, atau catatan..." class="w-full pl-10 pr-4 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+              <input id="exp-filter-search" type="text" oninput="debouncedRenderExpenses()" placeholder="Cari nama barang, toko/supplier, atau catatan..." class="w-full pl-10 pr-4 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
             </div>
-            <select id="exp-filter-kategori" onchange="renderExpenses()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            <select id="exp-filter-kategori" onchange="debouncedRenderExpenses()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
               <option value>Semua Kategori</option>
               <option value="Bahan Baku">Bahan Baku</option>
               <option value="Operasional">Operasional</option>
@@ -925,7 +925,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="Gaji / Jasa">Gaji / Jasa</option>
               <option value="Lainnya">Lainnya</option>
             </select>
-            <input id="exp-filter-date" type="date" onchange="renderExpenses()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            <input id="exp-filter-date" type="date" onchange="debouncedRenderExpenses()" class="w-full px-3.5 py-2.5 bg-light-surface-container-low border border-light-outline-variant rounded-md font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
           </div>
 
           <!-- AUTO-KALKULATOR PANEL BELANJA -->
@@ -1475,7 +1475,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="pt-3 flex items-center justify-end gap-gutter-sm border-t border-light-surface-container">
           <button type="button" onclick="closeTransactionModal()" class="px-4 py-2.5 rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">Batal</button>
-          <button type="submit" class="px-6 py-2.5 rounded-md font-label text-label-lg bg-light-primary hover:bg-light-primary-container text-light-on-primary shadow-sm transition-colors duration-state-change">Simpan Pesanan</button>
+          <button id="trx-submit-btn" type="submit" class="px-6 py-2.5 rounded-md font-label text-label-lg bg-light-primary hover:bg-light-primary-container text-light-on-primary shadow-sm transition-colors duration-state-change">Simpan Pesanan</button>
         </div>
       </form>
     </div>
@@ -1749,7 +1749,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-light-surface-container">
           <button type="button" onclick="closeExpenseModal()" class="px-4 py-2.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-lg transition-colors">Batal</button>
-          <button type="submit" class="px-6 py-2.5 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-lg shadow-sm transition-colors">Simpan Belanja</button>
+          <button id="exp-submit-btn" type="submit" class="px-6 py-2.5 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-lg shadow-sm transition-colors">Simpan Belanja</button>
         </div>
       </form>
     </div>
@@ -2006,7 +2006,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const isAuthed = safeGetSession('someone_auth') === 'true';
       showLoginGate(isAuthed);
       if (isAuthed) {
-        refreshAllData();
+        hydrateFromCache();
+        refreshAllData({ silent: true });
       }
     }
 
@@ -2026,8 +2027,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         errEl.classList.add('hidden');
         safeSetSession('someone_auth', 'true');
         showLoginGate(true);
+        hydrateFromCache();
         showToast('Selamat datang kembali, ' + AUTH_USER + '!');
-        refreshAllData();
+        refreshAllData({ silent: true });
       } else {
         errEl.innerText = 'Username atau password salah.';
         errEl.classList.remove('hidden');
@@ -2517,7 +2519,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       initStandbyBlur();
       initLenisAndMotion();
       document.getElementById('trx-tanggal').value = getTodayDate();
-      refreshAllData();
+      initBackgroundSyncScheduler();
     });
 
     // ==================== PWA MANIFEST & INSTALLER ====================
@@ -2617,7 +2619,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // ==================== NAVIGASI TAB ====================
+    let activeTab = 'dashboard';
+    const dirtyTabs = { dashboard: true, transaksi: true, belanja: true, pelanggan: true, laporan: true };
+
+    function markTabsDirty(tabs) {
+      (tabs || ['dashboard', 'transaksi', 'belanja', 'pelanggan', 'laporan']).forEach(t => {
+        dirtyTabs[t] = true;
+      });
+    }
+
     function switchTab(tab) {
+      activeTab = tab;
+      safeSetSession('someone_active_tab', tab);
       ['dashboard', 'transaksi', 'belanja', 'pelanggan', 'laporan', 'pengaturan'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
@@ -2641,49 +2654,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         btn.classList.toggle('text-light-on-surface-variant', !active);
       });
       if (lenisInstance && typeof lenisInstance.scrollTo === 'function') {
-        lenisInstance.scrollTo(0, { immediate: false });
+        lenisInstance.scrollTo(0, { immediate: true });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
-      if (tab === 'belanja') {
+      if (tab === 'dashboard' && dirtyTabs.dashboard) {
+        renderDashboard();
+        dirtyTabs.dashboard = false;
+      } else if (tab === 'transaksi' && dirtyTabs.transaksi) {
+        renderTransactions();
+        dirtyTabs.transaksi = false;
+      } else if (tab === 'belanja' && dirtyTabs.belanja) {
         renderExpenses();
-      }
-      if (tab === 'pelanggan') {
+        dirtyTabs.belanja = false;
+      } else if (tab === 'pelanggan' && dirtyTabs.pelanggan) {
         renderCustomers();
-      }
-      if (tab === 'laporan') {
+        dirtyTabs.pelanggan = false;
+      } else if (tab === 'laporan') {
         if (!laporanInitialized) {
           setLaporanPreset('semua');
-        } else {
+          dirtyTabs.laporan = false;
+        } else if (dirtyTabs.laporan) {
           renderLaporan();
+          dirtyTabs.laporan = false;
         }
       }
       if (typeof gsap !== 'undefined' && !prefersReducedMotion()) {
         const activeSection = document.getElementById('tab-' + tab);
         if (activeSection) {
           gsap.fromTo(activeSection,
-            { opacity: 0, y: 14, scale: 0.985 },
-            { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' }
+            { opacity: 0, y: 10, scale: 0.99 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: 'power2.out', clearProps: 'transform,opacity' }
           );
           initWordRevealScrollTrigger(activeSection);
         }
         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
         if (tab === 'dashboard') animateDashboardKPIs();
-        if (tab === 'transaksi') {
-          animateListStagger(document.querySelectorAll('#trx-table-body > tr'), -8, 0, 0.99);
-          animateListStagger(document.querySelectorAll('#trx-card-list > article'), 0, 12, 0.97);
-        }
-        if (tab === 'belanja') {
-          animateListStagger(document.querySelectorAll('#exp-table-body > tr'), -8, 0, 0.99);
-          animateListStagger(document.querySelectorAll('#exp-card-list > article'), 0, 12, 0.97);
-        }
-        if (tab === 'pelanggan') {
-          animateListStagger(document.querySelectorAll('#cust-table-body > tr'), -8, 0, 0.99);
-          animateListStagger(document.querySelectorAll('#cust-card-list > article'), 0, 12, 0.97);
-        }
-        if (tab === 'laporan') {
-          animateListStagger(document.querySelectorAll('#laporan-kpi-grid > div'), 0, 12, 0.97);
-        }
       }
     }
 
@@ -2742,19 +2748,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     async function callGasWebApp(action, data = {}) {
       const url = getGasWebAppUrl();
       if (!url) throw new Error('URL Apps Script belum diatur.');
+      const startedAt = performance.now();
+      const timestamp = new Date().toISOString();
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
       let res;
-      if (action === 'getInitialData') {
-        const sep = url.includes('?') ? '&' : '?';
-        res = await fetch(url + sep + 'action=getInitialData', { method: 'GET' });
-      } else {
-        res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, ...data })
-        });
+      try {
+        if (action === 'getInitialData') {
+          const sep = url.includes('?') ? '&' : '?';
+          res = await fetch(url + sep + 'action=getInitialData', {
+            method: 'GET',
+            signal: controller ? controller.signal : undefined
+          });
+        } else {
+          res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, ...data }),
+            signal: controller ? controller.signal : undefined
+          });
+        }
+        if (timer) clearTimeout(timer);
+        const duration = Math.round(performance.now() - startedAt);
+        if (!res.ok) {
+          const errTag = res.status === 401 || res.status === 403 ? 'Auth/Akses ditolak' : (res.status >= 500 ? 'Server Error' : 'HTTP Error');
+          console.error(`[SOMEONE Sync] ${timestamp} | action=${action} | status=${res.status} (${errTag}) | ${duration}ms`);
+          const err = new Error(`HTTP ${res.status} (${errTag})`);
+          err.status = res.status;
+          throw err;
+        }
+        const json = await res.json();
+        console.info(`[SOMEONE Sync] ${timestamp} | action=${action} | status=${res.status} | ${duration}ms`);
+        return json;
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        const duration = Math.round(performance.now() - startedAt);
+        if (err && err.name === 'AbortError') {
+          console.error(`[SOMEONE Sync] ${timestamp} | action=${action} | status=TIMEOUT | ${duration}ms`);
+          throw new Error('Koneksi timeout (15 detik)');
+        }
+        if (!err.status) {
+          console.error(`[SOMEONE Sync] ${timestamp} | action=${action} | status=NETWORK/CORS | ${duration}ms | ${err.message}`);
+        }
+        throw err;
       }
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
     }
 
     function getAppsScriptTemplate() {
@@ -3113,8 +3150,124 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    function loadLocalDemoTransactions() {
-      allTransactions = JSON.parse(safeGetStorage('someone_demo_trx')) || [
+    // ==================== CACHE SWR, ANTREAN MUTASI & SINKRON NON-BLOCKING ====================
+    const CACHE_TTL_MS = 5 * 60 * 1000; // 5 menit
+    let syncInFlight = false;
+    let cacheHydrated = false;
+    let cachePersistTimer = null;
+    const pendingPersistKeys = new Set();
+
+    function getCacheMeta() {
+      try {
+        return JSON.parse(safeGetStorage('someone_cache_meta')) || { lastSyncAt: 0, lastSyncStatus: 'idle', lastSyncError: '' };
+      } catch (e) {
+        return { lastSyncAt: 0, lastSyncStatus: 'idle', lastSyncError: '' };
+      }
+    }
+
+    function setCacheMeta(patch) {
+      const next = Object.assign(getCacheMeta(), patch || {});
+      safeSetStorage('someone_cache_meta', JSON.stringify(next));
+      updateSyncTooltip(next);
+    }
+
+    function updateSyncTooltip(meta) {
+      const m = meta || getCacheMeta();
+      const timeStr = m.lastSyncAt ? new Date(m.lastSyncAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : 'Belum';
+      const qLen = getMutationQueue().length;
+      const statusText = m.lastSyncStatus === 'error'
+        ? `Gagal sinkron (${m.lastSyncError || 'Jaringan'}) • Cache: ${timeStr}`
+        : `Sinkron terakhir: ${timeStr}${qLen > 0 ? ` • ${qLen} antrean` : ''}`;
+      const dBtn = document.getElementById('btn-sync-desktop');
+      const mBtn = document.getElementById('btn-sync-mobile');
+      if (dBtn) dBtn.title = statusText;
+      if (mBtn) mBtn.title = statusText;
+    }
+
+    function setSyncIndicator(state, detail) {
+      const dIcon = document.getElementById('sync-icon-desktop');
+      const mIcon = document.getElementById('sync-icon-mobile');
+      const dLabel = document.getElementById('sync-label-desktop');
+      const dBtn = document.getElementById('btn-sync-desktop');
+      const isSyncing = state === 'syncing';
+      if (dIcon) dIcon.classList.toggle('fa-spin', isSyncing);
+      if (mIcon) mIcon.classList.toggle('fa-spin', isSyncing);
+      if (dBtn) dBtn.disabled = isSyncing;
+      if (dLabel) {
+        if (isSyncing) dLabel.innerText = 'Sinkron...';
+        else if (state === 'error') dLabel.innerText = 'Gagal';
+        else dLabel.innerText = 'Sinkron';
+      }
+      if (detail) updateSyncTooltip();
+    }
+
+    function scheduleCachePersist(keys) {
+      (keys || ['transactions', 'expenses', 'customers', 'kwitansi']).forEach(k => pendingPersistKeys.add(k));
+      if (cachePersistTimer) clearTimeout(cachePersistTimer);
+      cachePersistTimer = setTimeout(() => {
+        cachePersistTimer = null;
+        if (pendingPersistKeys.has('transactions')) safeSetStorage('someone_demo_trx', JSON.stringify(allTransactions || []));
+        if (pendingPersistKeys.has('expenses')) safeSetStorage('someone_expenses', JSON.stringify(allExpenses || []));
+        if (pendingPersistKeys.has('customers')) safeSetStorage('someone_customers', JSON.stringify(allCustomers || []));
+        if (pendingPersistKeys.has('kwitansi')) safeSetStorage('someone_kwitansi', JSON.stringify(allKwitansi || []));
+        pendingPersistKeys.clear();
+      }, 220);
+    }
+
+    function getMutationQueue() {
+      try {
+        return JSON.parse(safeGetStorage('someone_mutation_queue')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMutationQueue(queue) {
+      safeSetStorage('someone_mutation_queue', JSON.stringify(queue || []));
+      updateSyncTooltip();
+    }
+
+    function enqueueMutation(entry) {
+      const q = getMutationQueue();
+      q.push(Object.assign({ queuedAt: new Date().toISOString() }, entry));
+      saveMutationQueue(q);
+    }
+
+    async function flushMutationQueue() {
+      const gasUrl = getGasWebAppUrl();
+      if (!isGAS && !gasUrl) return { flushed: 0, remaining: 0 };
+      const queue = getMutationQueue();
+      if (queue.length === 0) return { flushed: 0, remaining: 0 };
+      const remaining = [];
+      let flushed = 0;
+      for (let i = 0; i < queue.length; i++) {
+        const item = queue[i];
+        try {
+          if (isGAS) {
+            await new Promise((resolve, reject) => {
+              const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+              if (item.action === 'saveExpense') runner.saveExpense(item.data.payload, item.data.isEdit);
+              else if (item.action === 'deleteExpense') runner.deleteExpense(item.data.id);
+              else if (item.action === 'saveTransaction') runner.saveTransaction(item.data.payload, item.data.isEdit);
+              else if (item.action === 'deleteTransaction') runner.deleteTransaction(item.data.id);
+              else resolve({ status: 'success' });
+            });
+          } else {
+            const res = await callGasWebApp(item.action, item.data || {});
+            if (!res || res.status !== 'success') throw new Error((res && res.message) || 'Mutation failed');
+          }
+          flushed++;
+        } catch (err) {
+          console.warn(`[SOMEONE Queue] Gagal retry ${item.action}:`, err && err.message ? err.message : err);
+          remaining.push(item);
+        }
+      }
+      saveMutationQueue(remaining);
+      return { flushed, remaining: remaining.length };
+    }
+
+    function getDefaultDemoTransactions() {
+      return [
         {
           ID_Transaksi: 'INV-20261218-001',
           Tanggal: getTodayDate(),
@@ -3161,8 +3314,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Status_Pesanan: 'Antrian'
         }
       ];
-      allCustomers = JSON.parse(safeGetStorage('someone_customers')) || [];
-      allExpenses = JSON.parse(safeGetStorage('someone_expenses')) || [
+    }
+
+    function getDefaultDemoExpenses() {
+      return [
         {
           ID_Belanja: 'BLJ-20261224-001',
           Tanggal: getTodayDate(),
@@ -3188,71 +3343,145 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Catatan: 'Operasional mingguan'
         }
       ];
-      allKwitansi = JSON.parse(safeGetStorage('someone_kwitansi')) || [];
-      renderAll();
     }
 
-    function refreshAllData() {
-      const gasUrl = getGasWebAppUrl();
-      if (!isGAS && !gasUrl) {
-        loadLocalDemoTransactions();
+    function hydrateFromCache() {
+      if (cacheHydrated) return;
+      cacheHydrated = true;
+      try {
+        const cachedTrx = JSON.parse(safeGetStorage('someone_demo_trx'));
+        allTransactions = Array.isArray(cachedTrx) ? cachedTrx : getDefaultDemoTransactions();
+      } catch (e) {
+        allTransactions = getDefaultDemoTransactions();
+      }
+      try {
+        const cachedCust = JSON.parse(safeGetStorage('someone_customers'));
+        allCustomers = Array.isArray(cachedCust) ? cachedCust : [];
+      } catch (e) {
+        allCustomers = [];
+      }
+      try {
+        const cachedExp = JSON.parse(safeGetStorage('someone_expenses'));
+        allExpenses = Array.isArray(cachedExp) ? cachedExp : getDefaultDemoExpenses();
+      } catch (e) {
+        allExpenses = getDefaultDemoExpenses();
+      }
+      try {
+        const cachedKwt = JSON.parse(safeGetStorage('someone_kwitansi'));
+        allKwitansi = Array.isArray(cachedKwt) ? cachedKwt : [];
+      } catch (e) {
+        allKwitansi = [];
+      }
+      renderAll({ forceAll: true });
+      updateSyncTooltip();
+    }
+
+    function loadLocalDemoTransactions() {
+      cacheHydrated = false;
+      hydrateFromCache();
+    }
+
+    function manualSyncData() {
+      if (syncInFlight) {
+        showToast('Sinkronisasi sedang berjalan...', 'info');
         return;
       }
-      setLoading(true, 'Menyinkronkan Google Sheets...');
-      if (isGAS) {
-        google.script.run
-          .withSuccessHandler(res => {
-            setLoading(false);
-            if (res.status === 'success') {
+      refreshAllData({ silent: false, force: true });
+    }
+
+    async function refreshAllData(opts) {
+      const options = opts || {};
+      const silent = options.silent !== false;
+      const force = Boolean(options.force);
+      const gasUrl = getGasWebAppUrl();
+
+      if (!cacheHydrated) hydrateFromCache();
+
+      if (!isGAS && !gasUrl) {
+        if (!silent) showToast('Mode Demo Lokal aktif (cache tersimpan).', 'info');
+        return;
+      }
+
+      if (!force) {
+        const meta = getCacheMeta();
+        const age = Date.now() - (meta.lastSyncAt || 0);
+        if (meta.lastSyncAt && age < CACHE_TTL_MS && getMutationQueue().length === 0) {
+          return;
+        }
+      }
+
+      if (syncInFlight) return;
+      syncInFlight = true;
+      setSyncIndicator('syncing');
+
+      try {
+        await flushMutationQueue();
+        if (isGAS) {
+          const res = await new Promise((resolve, reject) => {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getInitialData();
+          });
+          if (res && res.status === 'success') {
+            if (res.settings) {
               appSettings = res.settings;
               safeSetStorage('someone_settings', JSON.stringify(appSettings));
-              allTransactions = res.transactions || [];
-              allCustomers = res.customers || [];
-              allExpenses = res.expenses || [];
-              allKwitansi = res.kwitansi || [];
-              safeSetStorage('someone_customers', JSON.stringify(allCustomers));
-              safeSetStorage('someone_expenses', JSON.stringify(allExpenses));
-              safeSetStorage('someone_kwitansi', JSON.stringify(allKwitansi));
-              applySettingsToUI();
-              renderAll();
-            } else {
-              showToast(res.message, 'error');
             }
-          })
-          .withFailureHandler(err => {
-            setLoading(false);
-            showToast('Gagal memuat data: ' + err, 'error');
-          })
-          .getInitialData();
-      } else {
-        callGasWebApp('getInitialData')
-          .then(res => {
-            setLoading(false);
-            if (res && res.status === 'success') {
-              if (res.settings) {
-                appSettings = res.settings;
-                safeSetStorage('someone_settings', JSON.stringify(appSettings));
-              }
-              allTransactions = res.transactions || [];
-              allCustomers = res.customers || [];
-              allExpenses = res.expenses || [];
-              allKwitansi = res.kwitansi || [];
-              safeSetStorage('someone_customers', JSON.stringify(allCustomers));
-              safeSetStorage('someone_expenses', JSON.stringify(allExpenses));
-              safeSetStorage('someone_kwitansi', JSON.stringify(allKwitansi));
-              applySettingsToUI();
-              renderAll();
-              showToast('Data tersinkron dengan Google Sheet!');
-            } else {
-              showToast((res && res.message) || 'Respon tidak valid dari Apps Script.', 'error');
+            allTransactions = res.transactions || [];
+            allCustomers = res.customers || [];
+            allExpenses = res.expenses || [];
+            allKwitansi = res.kwitansi || [];
+            scheduleCachePersist(['transactions', 'customers', 'expenses', 'kwitansi']);
+            setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+            applySettingsToUI();
+            renderAll();
+            setSyncIndicator('idle', true);
+            if (!silent) showToast('Data tersinkron dengan Google Sheet!');
+          } else {
+            throw new Error((res && res.message) || 'Respon tidak valid.');
+          }
+        } else {
+          const res = await callGasWebApp('getInitialData');
+          if (res && res.status === 'success') {
+            if (res.settings) {
+              appSettings = res.settings;
+              safeSetStorage('someone_settings', JSON.stringify(appSettings));
             }
-          })
-          .catch(err => {
-            setLoading(false);
-            showToast('Gagal sinkron Google Sheet: ' + err.message, 'error');
-            loadLocalDemoTransactions();
-          });
+            allTransactions = res.transactions || [];
+            allCustomers = res.customers || [];
+            allExpenses = res.expenses || [];
+            allKwitansi = res.kwitansi || [];
+            scheduleCachePersist(['transactions', 'customers', 'expenses', 'kwitansi']);
+            setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+            applySettingsToUI();
+            renderAll();
+            setSyncIndicator('idle', true);
+            if (!silent) showToast('Data tersinkron dengan Google Sheet!');
+          } else {
+            throw new Error((res && res.message) || 'Respon tidak valid dari Apps Script.');
+          }
+        }
+      } catch (err) {
+        const msg = err && err.message ? err.message : String(err || 'Gagal koneksi');
+        setCacheMeta({ lastSyncStatus: 'error', lastSyncError: msg });
+        setSyncIndicator('error', true);
+        showToast(`Gagal sinkron (${msg}). Data cache tetap tampil.`, 'error');
+      } finally {
+        syncInFlight = false;
       }
+    }
+
+    function initBackgroundSyncScheduler() {
+      window.addEventListener('online', () => {
+        if (isAppUnlocked()) {
+          flushMutationQueue().then(r => {
+            if (r.flushed > 0) showToast(`${r.flushed} perubahan lokal berhasil disinkronkan!`);
+          });
+        }
+      });
+      setInterval(() => {
+        if (!document.hidden && isAppUnlocked()) {
+          refreshAllData({ silent: true, force: false });
+        }
+      }, CACHE_TTL_MS);
     }
 
     function renderLogoBoxes(logoUrl) {
@@ -3384,11 +3613,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // ==================== RENDER DASHBOARD, TRANSAKSI & PELANGGAN ====================
-    function renderAll() {
+    function renderAll(opts) {
+      const forceAll = Boolean(opts && opts.forceAll);
       renderDashboard();
-      renderTransactions();
-      renderCustomers();
+      dirtyTabs.dashboard = false;
       populateCustomerDatalist();
+
+      if (forceAll || activeTab === 'transaksi') {
+        renderTransactions();
+        dirtyTabs.transaksi = false;
+      } else {
+        dirtyTabs.transaksi = true;
+      }
+
+      if (forceAll || activeTab === 'belanja') {
+        renderExpenses();
+        dirtyTabs.belanja = false;
+      } else {
+        dirtyTabs.belanja = true;
+      }
+
+      if (forceAll || activeTab === 'pelanggan') {
+        renderCustomers();
+        dirtyTabs.pelanggan = false;
+      } else {
+        dirtyTabs.pelanggan = true;
+      }
+
+      if (activeTab === 'laporan' && laporanInitialized) {
+        renderLaporan();
+        dirtyTabs.laporan = false;
+      } else {
+        dirtyTabs.laporan = true;
+      }
     }
 
     function normalizePhoneKey(hp) {
@@ -3882,9 +4139,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (kwBtn) kwBtn.classList.toggle('hidden', selectedPrintIds.length === 0);
     }
 
+    let trxVisibleLimit = 50;
+    let trxFilterTimer = null;
+    let trxSaving = false;
+
+    function debouncedRenderTransactions() {
+      trxVisibleLimit = 50;
+      if (trxFilterTimer) clearTimeout(trxFilterTimer);
+      trxFilterTimer = setTimeout(() => {
+        renderTransactions();
+      }, 160);
+    }
+
+    function loadMoreTransactions() {
+      trxVisibleLimit += 50;
+      renderTransactions();
+    }
+
     function renderTransactions() {
       const list = getFilteredTransactions();
-      document.getElementById('trx-summary-count').innerText = `Menampilkan ${list.length} transaksi`;
+      const visible = list.slice(0, trxVisibleLimit);
+      const hasMore = list.length > visible.length;
+      document.getElementById('trx-summary-count').innerText = hasMore
+        ? `Menampilkan ${visible.length} dari ${list.length} transaksi`
+        : `Menampilkan ${list.length} transaksi`;
       updateSelectedButton();
       if (typeof updateTrxAutoCalcBar === 'function') updateTrxAutoCalcBar(list);
       const tbody = document.getElementById('trx-table-body');
@@ -3895,7 +4173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
 
-      tbody.innerHTML = list.map(t => {
+      const rowsHtml = visible.map(t => {
         const checked = selectedPrintIds.includes(t.ID_Transaksi) ? 'checked' : '';
         return `
         <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
@@ -3936,7 +4214,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </tr>`;
       }).join('');
 
-      cards.innerHTML = list.map(t => {
+      const loadMoreRowHtml = hasMore
+        ? `<tr><td colspan="7" class="p-4 text-center bg-light-surface-container-low/40"><button type="button" onclick="loadMoreTransactions()" class="px-4 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant/60 hover:bg-light-surface-container font-label text-label-md text-light-primary transition-colors">Muat lebih banyak (${list.length - visible.length} tersisa)</button></td></tr>`
+        : '';
+      tbody.innerHTML = rowsHtml + loadMoreRowHtml;
+
+      const cardsHtml = visible.map(t => {
         const checked = selectedPrintIds.includes(t.ID_Transaksi) ? 'checked' : '';
         return `
         <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-sm">
@@ -3970,8 +4253,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>`;
       }).join('');
 
-      animateListStagger(tbody.querySelectorAll('tr'), 0, 8);
-      animateListStagger(cards.querySelectorAll('article'), 0, 10);
+      const loadMoreCardHtml = hasMore
+        ? `<button type="button" onclick="loadMoreTransactions()" class="w-full py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant/60 hover:bg-light-surface-container font-label text-label-md text-light-primary transition-colors">Muat lebih banyak (${list.length - visible.length} tersisa)</button>`
+        : '';
+      cards.innerHTML = cardsHtml + loadMoreCardHtml;
     }
 
     // ==================== MODAL DETAIL TRANSAKSI ====================
@@ -4100,6 +4385,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function handleSaveTransaction(e) {
       e.preventDefault();
+      if (trxSaving) return;
+      trxSaving = true;
+      const submitBtn = document.getElementById('trx-submit-btn');
+      if (submitBtn) submitBtn.disabled = true;
+
       const isEdit = document.getElementById('trx-is-edit').value === 'true';
       const payload = {
         ID_Transaksi: document.getElementById('trx-id').value,
@@ -4113,111 +4403,162 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         DP_Bayar: Number(document.getElementById('trx-dp').value) || 0,
         Status_Pesanan: document.getElementById('trx-status-pesanan').value
       };
+      const total = payload.Qty * payload.Harga_Satuan;
+      const sisa = Math.max(0, total - payload.DP_Bayar);
+      payload.Total_Harga = total;
+      payload.Sisa_Tagihan = sisa;
+      payload.Status_Pembayaran = (total > 0 && sisa === 0) ? 'Lunas' : (payload.DP_Bayar > 0 ? 'DP' : 'Belum Bayar');
+
+      if (isEdit) {
+        allTransactions = allTransactions.map(x => x.ID_Transaksi === payload.ID_Transaksi ? payload : x);
+      } else {
+        if (!payload.ID_Transaksi) {
+          payload.ID_Transaksi = 'INV-' + payload.Tanggal.replace(/-/g, '') + '-' + String(allTransactions.length + 1).padStart(3, '0');
+        }
+        allTransactions.unshift(payload);
+      }
+
+      scheduleCachePersist(['transactions', 'customers']);
+      closeTransactionModal();
+      renderDashboard();
+      if (activeTab === 'transaksi') {
+        renderTransactions();
+        dirtyTabs.transaksi = false;
+      } else {
+        dirtyTabs.transaksi = true;
+      }
+      dirtyTabs.pelanggan = true;
+      dirtyTabs.laporan = true;
+
+      trxSaving = false;
+      if (submitBtn) submitBtn.disabled = false;
+
       const gasUrl = getGasWebAppUrl();
       if (!isGAS && !gasUrl) {
-        const total = payload.Qty * payload.Harga_Satuan;
-        const sisa = Math.max(0, total - payload.DP_Bayar);
-        payload.Total_Harga = total;
-        payload.Sisa_Tagihan = sisa;
-        payload.Status_Pembayaran = (total > 0 && sisa === 0) ? 'Lunas' : (payload.DP_Bayar > 0 ? 'DP' : 'Belum Bayar');
-        if (isEdit) {
-          allTransactions = allTransactions.map(x => x.ID_Transaksi === payload.ID_Transaksi ? payload : x);
-        } else {
-          payload.ID_Transaksi = 'INV-' + payload.Tanggal.replace(/-/g, '') + '-' + String(allTransactions.length + 1).padStart(3, '0');
-          allTransactions.unshift(payload);
-        }
-        safeSetStorage('someone_demo_trx', JSON.stringify(allTransactions));
-        closeTransactionModal();
-        renderAll();
         showToast('Disimpan (Mode Demo Lokal)');
         return;
       }
-      setLoading(true, isEdit ? 'Memperbarui transaksi...' : 'Menyimpan pesanan baru...');
+
+      showToast(isEdit ? 'Pesanan diperbarui, menyinkronkan...' : 'Pesanan disimpan, menyinkronkan...');
+      setSyncIndicator('syncing');
+
       if (isGAS) {
         google.script.run
           .withSuccessHandler(res => {
-            setLoading(false);
-            if (res.status === 'success') {
-              allTransactions = res.transactions;
-              if (res.customers) {
-                allCustomers = res.customers;
-                safeSetStorage('someone_customers', JSON.stringify(allCustomers));
-              }
-              closeTransactionModal();
+            if (res && res.status === 'success') {
+              allTransactions = res.transactions || allTransactions;
+              if (res.customers) allCustomers = res.customers;
+              scheduleCachePersist(['transactions', 'customers']);
+              setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+              setSyncIndicator('idle', true);
               renderAll();
-              showToast(res.message);
-            } else showToast(res.message, 'error');
+            } else {
+              enqueueMutation({ action: 'saveTransaction', data: { payload, isEdit } });
+              setSyncIndicator('error', true);
+              showToast((res && res.message) || 'Tersimpan lokal, antre sinkron.', 'info');
+            }
           })
-          .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+          .withFailureHandler(err => {
+            enqueueMutation({ action: 'saveTransaction', data: { payload, isEdit } });
+            setCacheMeta({ lastSyncStatus: 'error', lastSyncError: err.toString() });
+            setSyncIndicator('error', true);
+            showToast('Tersimpan lokal, akan disinkronkan saat koneksi pulih.', 'info');
+          })
           .saveTransaction(payload, isEdit);
       } else {
         callGasWebApp('saveTransaction', { payload, isEdit })
           .then(res => {
-            setLoading(false);
             if (res && res.status === 'success') {
               allTransactions = res.transactions || allTransactions;
-              if (res.customers) {
-                allCustomers = res.customers;
-                safeSetStorage('someone_customers', JSON.stringify(allCustomers));
-              }
-              closeTransactionModal();
+              if (res.customers) allCustomers = res.customers;
+              scheduleCachePersist(['transactions', 'customers']);
+              setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+              setSyncIndicator('idle', true);
               renderAll();
-              showToast(res.message || 'Tersimpan ke Google Sheet!');
             } else {
-              showToast((res && res.message) || 'Gagal menyimpan ke Google Sheet.', 'error');
+              enqueueMutation({ action: 'saveTransaction', data: { payload, isEdit } });
+              setSyncIndicator('error', true);
+              showToast((res && res.message) || 'Tersimpan lokal, antre sinkron.', 'info');
             }
           })
-          .catch(err => { setLoading(false); showToast('Gagal menyimpan: ' + err.message, 'error'); });
+          .catch(err => {
+            enqueueMutation({ action: 'saveTransaction', data: { payload, isEdit } });
+            setCacheMeta({ lastSyncStatus: 'error', lastSyncError: err.message });
+            setSyncIndicator('error', true);
+            showToast('Tersimpan lokal, akan disinkronkan ulang.', 'info');
+          });
       }
     }
 
     function deleteTrx(id) {
       if (!confirm('Hapus transaksi ' + id + ' secara permanen?')) return;
+      allTransactions = allTransactions.filter(x => x.ID_Transaksi !== id);
+      selectedPrintIds = selectedPrintIds.filter(x => x !== id);
+      scheduleCachePersist(['transactions', 'customers']);
+      renderDashboard();
+      if (activeTab === 'transaksi') {
+        renderTransactions();
+        dirtyTabs.transaksi = false;
+      } else {
+        dirtyTabs.transaksi = true;
+      }
+      dirtyTabs.pelanggan = true;
+      dirtyTabs.laporan = true;
+
       const gasUrl = getGasWebAppUrl();
       if (!isGAS && !gasUrl) {
-        allTransactions = allTransactions.filter(x => x.ID_Transaksi !== id);
-        selectedPrintIds = selectedPrintIds.filter(x => x !== id);
-        safeSetStorage('someone_demo_trx', JSON.stringify(allTransactions));
-        renderAll();
         showToast('Transaksi dihapus (Demo)');
         return;
       }
-      setLoading(true, 'Menghapus transaksi...');
+
+      showToast('Transaksi dihapus, menyinkronkan...');
+      setSyncIndicator('syncing');
+
       if (isGAS) {
         google.script.run
           .withSuccessHandler(res => {
-            setLoading(false);
-            if (res.status === 'success') {
-              allTransactions = res.transactions;
-              if (res.customers) {
-                allCustomers = res.customers;
-                safeSetStorage('someone_customers', JSON.stringify(allCustomers));
-              }
-              selectedPrintIds = selectedPrintIds.filter(x => x !== id);
+            if (res && res.status === 'success') {
+              allTransactions = res.transactions || allTransactions;
+              if (res.customers) allCustomers = res.customers;
+              scheduleCachePersist(['transactions', 'customers']);
+              setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+              setSyncIndicator('idle', true);
               renderAll();
-              showToast(res.message);
-            } else showToast(res.message, 'error');
+            } else {
+              enqueueMutation({ action: 'deleteTransaction', data: { id } });
+              setSyncIndicator('error', true);
+              showToast((res && res.message) || 'Dihapus lokal, antre sinkron.', 'info');
+            }
           })
-          .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+          .withFailureHandler(err => {
+            enqueueMutation({ action: 'deleteTransaction', data: { id } });
+            setCacheMeta({ lastSyncStatus: 'error', lastSyncError: err.toString() });
+            setSyncIndicator('error', true);
+            showToast('Dihapus lokal, akan disinkronkan saat koneksi pulih.', 'info');
+          })
           .deleteTransaction(id);
       } else {
         callGasWebApp('deleteTransaction', { id })
           .then(res => {
-            setLoading(false);
             if (res && res.status === 'success') {
-              allTransactions = res.transactions || allTransactions.filter(x => x.ID_Transaksi !== id);
-              if (res.customers) {
-                allCustomers = res.customers;
-                safeSetStorage('someone_customers', JSON.stringify(allCustomers));
-              }
-              selectedPrintIds = selectedPrintIds.filter(x => x !== id);
+              allTransactions = res.transactions || allTransactions;
+              if (res.customers) allCustomers = res.customers;
+              scheduleCachePersist(['transactions', 'customers']);
+              setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+              setSyncIndicator('idle', true);
               renderAll();
-              showToast(res.message || 'Transaksi dihapus dari Google Sheet!');
             } else {
-              showToast((res && res.message) || 'Gagal menghapus di Google Sheet.', 'error');
+              enqueueMutation({ action: 'deleteTransaction', data: { id } });
+              setSyncIndicator('error', true);
+              showToast((res && res.message) || 'Dihapus lokal, antre sinkron.', 'info');
             }
           })
-          .catch(err => { setLoading(false); showToast('Gagal menghapus: ' + err.message, 'error'); });
+          .catch(err => {
+            enqueueMutation({ action: 'deleteTransaction', data: { id } });
+            setCacheMeta({ lastSyncStatus: 'error', lastSyncError: err.message });
+            setSyncIndicator('error', true);
+            showToast('Dihapus lokal, akan disinkronkan ulang.', 'info');
+          });
       }
     }
 
@@ -5196,8 +5537,27 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
       });
     }
 
+    let expVisibleLimit = 50;
+    let expFilterTimer = null;
+    let expSaving = false;
+
+    function debouncedRenderExpenses() {
+      expVisibleLimit = 50;
+      if (expFilterTimer) clearTimeout(expFilterTimer);
+      expFilterTimer = setTimeout(() => {
+        renderExpenses();
+      }, 160);
+    }
+
+    function loadMoreExpenses() {
+      expVisibleLimit += 50;
+      renderExpenses();
+    }
+
     function renderExpenses() {
       const list = getFilteredExpenses();
+      const visible = list.slice(0, expVisibleLimit);
+      const hasMore = list.length > visible.length;
       const all = allExpenses || [];
       const totalAll = all.reduce((s, e) => s + (Number(e.Total_Belanja) || 0), 0);
       const thisMonthPrefix = getTodayDate().slice(0, 7);
@@ -5213,7 +5573,11 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
       if (statCountEl) statCountEl.innerText = String(all.length);
 
       const countEl = document.getElementById('exp-summary-count');
-      if (countEl) countEl.innerText = `Menampilkan ${list.length} data belanja`;
+      if (countEl) {
+        countEl.innerText = hasMore
+          ? `Menampilkan ${visible.length} dari ${list.length} data belanja`
+          : `Menampilkan ${list.length} data belanja`;
+      }
       if (typeof updateExpAutoCalcBar === 'function') updateExpAutoCalcBar(list);
 
       const tbody = document.getElementById('exp-table-body');
@@ -5226,7 +5590,7 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
         return;
       }
 
-      tbody.innerHTML = list.map(e => `
+      const rowsHtml = visible.map(e => `
         <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
           <td class="p-4">
             <div class="font-mono text-mono-sm text-light-on-surface">${escapeHtml(e.ID_Belanja)}</div>
@@ -5258,7 +5622,12 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
           </td>
         </tr>`).join('');
 
-      cards.innerHTML = list.map(e => `
+      const loadMoreRowHtml = hasMore
+        ? `<tr><td colspan="7" class="p-4 text-center bg-light-surface-container-low/40"><button type="button" onclick="loadMoreExpenses()" class="px-4 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant/60 hover:bg-light-surface-container font-label text-label-md text-light-primary transition-colors">Muat lebih banyak (${list.length - visible.length} tersisa)</button></td></tr>`
+        : '';
+      tbody.innerHTML = rowsHtml + loadMoreRowHtml;
+
+      const cardsHtml = visible.map(e => `
         <article class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 atelier-card flex flex-col gap-gutter-sm">
           <div class="flex items-start justify-between gap-gutter-sm">
             <div>
@@ -5282,6 +5651,11 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
             <button type="button" onclick="deleteExpenseItem('${escapeHtml(e.ID_Belanja)}')" aria-label="Hapus Belanja" class="px-3 py-1.5 rounded-DEFAULT bg-light-error-container text-light-on-error-container font-label text-label-md"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
           </div>
         </article>`).join('');
+
+      const loadMoreCardHtml = hasMore
+        ? `<button type="button" onclick="loadMoreExpenses()" class="w-full py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant/60 hover:bg-light-surface-container font-label text-label-md text-light-primary transition-colors">Muat lebih banyak (${list.length - visible.length} tersisa)</button>`
+        : '';
+      cards.innerHTML = cardsHtml + loadMoreCardHtml;
     }
 
     function openExpenseModal() {
@@ -5339,6 +5713,11 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
 
     function handleSaveExpense(e) {
       e.preventDefault();
+      if (expSaving) return;
+      expSaving = true;
+      const submitBtn = document.getElementById('exp-submit-btn');
+      if (submitBtn) submitBtn.disabled = true;
+
       const isEdit = document.getElementById('exp-is-edit').value === 'true';
       const qty = Number(document.getElementById('exp-qty').value) || 1;
       const harga = Number(document.getElementById('exp-harga').value) || 0;
@@ -5361,88 +5740,148 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
         Catatan: document.getElementById('exp-catatan').value.trim()
       };
 
+      if (isEdit) {
+        const idx = (allExpenses || []).findIndex(x => x.ID_Belanja === id);
+        if (idx >= 0) allExpenses[idx] = payload;
+        else allExpenses.unshift(payload);
+      } else {
+        allExpenses.unshift(payload);
+      }
+
+      scheduleCachePersist(['expenses']);
+      closeExpenseModal();
+      renderDashboard();
+      if (activeTab === 'belanja') {
+        renderExpenses();
+        dirtyTabs.belanja = false;
+      } else {
+        dirtyTabs.belanja = true;
+      }
+      dirtyTabs.laporan = true;
+
+      expSaving = false;
+      if (submitBtn) submitBtn.disabled = false;
+
       const gasUrl = getGasWebAppUrl();
       if (!isGAS && !gasUrl) {
-        if (isEdit) {
-          const idx = allExpenses.findIndex(x => x.ID_Belanja === id);
-          if (idx >= 0) allExpenses[idx] = payload;
-        } else {
-          allExpenses.unshift(payload);
-        }
-        safeSetStorage('someone_expenses', JSON.stringify(allExpenses));
-        closeExpenseModal();
-        renderAll();
         showToast(isEdit ? 'Data belanja diperbarui!' : 'Belanja baru disimpan!');
         return;
       }
 
-      setLoading(true, 'Menyimpan data belanja...');
+      showToast(isEdit ? 'Data belanja diperbarui, menyinkronkan...' : 'Belanja disimpan, menyinkronkan...');
+      setSyncIndicator('syncing');
+
       if (isGAS) {
         google.script.run
           .withSuccessHandler(res => {
-            setLoading(false);
-            if (res.status === 'success') {
-              allExpenses = res.expenses || [];
-              safeSetStorage('someone_expenses', JSON.stringify(allExpenses));
-              closeExpenseModal();
+            if (res && res.status === 'success') {
+              allExpenses = res.expenses || allExpenses;
+              scheduleCachePersist(['expenses']);
+              setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+              setSyncIndicator('idle', true);
               renderAll();
-              showToast(res.message || 'Data belanja disimpan!');
-            } else showToast(res.message, 'error');
+            } else {
+              enqueueMutation({ action: 'saveExpense', data: { payload, isEdit } });
+              setSyncIndicator('error', true);
+              showToast((res && res.message) || 'Tersimpan lokal, antre sinkron.', 'info');
+            }
           })
-          .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+          .withFailureHandler(err => {
+            enqueueMutation({ action: 'saveExpense', data: { payload, isEdit } });
+            setCacheMeta({ lastSyncStatus: 'error', lastSyncError: err.toString() });
+            setSyncIndicator('error', true);
+            showToast('Tersimpan lokal, akan disinkronkan saat koneksi pulih.', 'info');
+          })
           .saveExpense(payload, isEdit);
       } else {
         callGasWebApp('saveExpense', { payload, isEdit })
           .then(res => {
-            setLoading(false);
             if (res && res.status === 'success') {
-              allExpenses = res.expenses || [];
-              safeSetStorage('someone_expenses', JSON.stringify(allExpenses));
-              closeExpenseModal();
+              allExpenses = res.expenses || allExpenses;
+              scheduleCachePersist(['expenses']);
+              setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+              setSyncIndicator('idle', true);
               renderAll();
-              showToast(res.message || 'Data belanja disimpan ke Google Sheet!');
-            } else showToast((res && res.message) || 'Gagal menyimpan belanja.', 'error');
+            } else {
+              enqueueMutation({ action: 'saveExpense', data: { payload, isEdit } });
+              setSyncIndicator('error', true);
+              showToast((res && res.message) || 'Tersimpan lokal, antre sinkron.', 'info');
+            }
           })
-          .catch(err => { setLoading(false); showToast('Gagal menyimpan: ' + err.message, 'error'); });
+          .catch(err => {
+            enqueueMutation({ action: 'saveExpense', data: { payload, isEdit } });
+            setCacheMeta({ lastSyncStatus: 'error', lastSyncError: err.message });
+            setSyncIndicator('error', true);
+            showToast('Tersimpan lokal, akan disinkronkan ulang.', 'info');
+          });
       }
     }
 
     function deleteExpenseItem(id) {
       if (!confirm(`Hapus catatan belanja ${id}?`)) return;
+      allExpenses = (allExpenses || []).filter(x => x.ID_Belanja !== id);
+      scheduleCachePersist(['expenses']);
+      renderDashboard();
+      if (activeTab === 'belanja') {
+        renderExpenses();
+        dirtyTabs.belanja = false;
+      } else {
+        dirtyTabs.belanja = true;
+      }
+      dirtyTabs.laporan = true;
+
       const gasUrl = getGasWebAppUrl();
       if (!isGAS && !gasUrl) {
-        allExpenses = (allExpenses || []).filter(x => x.ID_Belanja !== id);
-        safeSetStorage('someone_expenses', JSON.stringify(allExpenses));
-        renderAll();
         showToast('Data belanja dihapus.');
         return;
       }
-      setLoading(true, 'Menghapus data belanja...');
+
+      showToast('Data belanja dihapus, menyinkronkan...');
+      setSyncIndicator('syncing');
+
       if (isGAS) {
         google.script.run
           .withSuccessHandler(res => {
-            setLoading(false);
-            if (res.status === 'success') {
-              allExpenses = res.expenses || [];
-              safeSetStorage('someone_expenses', JSON.stringify(allExpenses));
+            if (res && res.status === 'success') {
+              allExpenses = res.expenses || allExpenses;
+              scheduleCachePersist(['expenses']);
+              setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+              setSyncIndicator('idle', true);
               renderAll();
-              showToast(res.message || 'Data belanja dihapus.');
-            } else showToast(res.message, 'error');
+            } else {
+              enqueueMutation({ action: 'deleteExpense', data: { id } });
+              setSyncIndicator('error', true);
+              showToast((res && res.message) || 'Dihapus lokal, antre sinkron.', 'info');
+            }
           })
-          .withFailureHandler(err => { setLoading(false); showToast(err.toString(), 'error'); })
+          .withFailureHandler(err => {
+            enqueueMutation({ action: 'deleteExpense', data: { id } });
+            setCacheMeta({ lastSyncStatus: 'error', lastSyncError: err.toString() });
+            setSyncIndicator('error', true);
+            showToast('Dihapus lokal, akan disinkronkan saat koneksi pulih.', 'info');
+          })
           .deleteExpense(id);
       } else {
         callGasWebApp('deleteExpense', { id })
           .then(res => {
-            setLoading(false);
             if (res && res.status === 'success') {
-              allExpenses = res.expenses || [];
-              safeSetStorage('someone_expenses', JSON.stringify(allExpenses));
+              allExpenses = res.expenses || allExpenses;
+              scheduleCachePersist(['expenses']);
+              setCacheMeta({ lastSyncAt: Date.now(), lastSyncStatus: 'ok', lastSyncError: '' });
+              setSyncIndicator('idle', true);
               renderAll();
-              showToast(res.message || 'Data belanja dihapus.');
-            } else showToast((res && res.message) || 'Gagal menghapus belanja.', 'error');
+            } else {
+              enqueueMutation({ action: 'deleteExpense', data: { id } });
+              setSyncIndicator('error', true);
+              showToast((res && res.message) || 'Dihapus lokal, antre sinkron.', 'info');
+            }
           })
-          .catch(err => { setLoading(false); showToast('Gagal menghapus: ' + err.message, 'error'); });
+          .catch(err => {
+            enqueueMutation({ action: 'deleteExpense', data: { id } });
+            setCacheMeta({ lastSyncStatus: 'error', lastSyncError: err.message });
+            setSyncIndicator('error', true);
+            showToast('Dihapus lokal, akan disinkronkan ulang.', 'info');
+          });
       }
     }
 
