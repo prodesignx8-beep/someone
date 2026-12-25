@@ -583,25 +583,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </aside>
 
     <!-- HEADER MOBILE -->
-    <header class="md:hidden bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 py-3 sticky top-0 z-30 flex items-center justify-between">
-      <div class="flex items-center gap-gutter-sm">
+    <header class="md:hidden bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-3 py-2.5 sticky top-0 z-30 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
         <div id="mobile-logo-box" class="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary font-headline font-bold flex items-center justify-center text-title-md overflow-hidden shrink-0">
           S
         </div>
-        <div>
-          <h1 id="mobile-brand-name" class="font-headline text-title-md text-light-on-surface leading-tight">SOMEONE</h1>
-          <p class="font-body text-body-sm text-light-on-surface-variant">Manajemen Jasa &amp; Pesanan</p>
+        <div class="min-w-0">
+          <h1 id="mobile-brand-name" class="font-headline text-title-md text-light-on-surface leading-tight truncate">SOMEONE</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant truncate">Manajemen Jasa &amp; Pesanan</p>
         </div>
       </div>
-      <div class="flex items-center gap-gutter-sm">
-        <button id="btn-install-pwa-mobile" onclick="triggerInstallPWA()" class="hidden px-3 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-install-pwa-mobile" onclick="triggerInstallPWA()" class="hidden px-2.5 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-sm">
           <i class="fa-solid fa-download mr-1" aria-hidden="true"></i> Install
         </button>
-        <button id="btn-sync-mobile" onclick="manualSyncData()" aria-label="Sinkronkan Data" title="Sinkronkan Data" class="w-9 h-9 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container">
-          <i id="sync-icon-mobile" class="fa-solid fa-rotate text-sm" aria-hidden="true"></i>
+        <button id="btn-cycle-style-mobile" onclick="cycleUIStyle()" aria-label="Ganti Gaya UI" title="Ganti Gaya UI" class="w-8 h-8 rounded-DEFAULT bg-light-secondary-container/70 text-light-primary flex items-center justify-center hover:bg-light-secondary-container">
+          <i class="fa-solid fa-palette text-xs" aria-hidden="true"></i>
         </button>
-        <button onclick="logoutApp()" aria-label="Kunci Aplikasi" class="w-9 h-9 rounded-DEFAULT bg-light-error-container/60 text-light-on-error-container flex items-center justify-center hover:bg-light-error-container">
-          <i class="fa-solid fa-lock text-sm" aria-hidden="true"></i>
+        <button id="btn-sync-mobile" onclick="manualSyncData()" aria-label="Sinkronkan Data" title="Sinkronkan Data" class="w-8 h-8 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container">
+          <i id="sync-icon-mobile" class="fa-solid fa-rotate text-xs" aria-hidden="true"></i>
+        </button>
+        <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" aria-label="Pengaturan" title="Pengaturan" class="nav-btn-mob w-8 h-8 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container">
+          <i class="fa-solid fa-gear text-xs" aria-hidden="true"></i>
+        </button>
+        <button onclick="logoutApp()" aria-label="Kunci Aplikasi" title="Logout" class="w-8 h-8 rounded-DEFAULT bg-light-error-container/60 text-light-on-error-container flex items-center justify-center hover:bg-light-error-container">
+          <i class="fa-solid fa-lock text-xs" aria-hidden="true"></i>
         </button>
       </div>
     </header>
@@ -1366,6 +1372,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <i class="fa-solid fa-file-invoice-dollar text-base" aria-hidden="true"></i>
         <span class="font-label text-label-sm">Pesanan</span>
       </button>
+      <button onclick="switchTab(&#39;belanja&#39;)" data-nav="belanja" class="nav-btn-mob flex flex-col items-center gap-1 px-1.5 py-1 rounded-md text-light-on-surface-variant">
+        <i class="fa-solid fa-cart-shopping text-base" aria-hidden="true"></i>
+        <span class="font-label text-label-sm">Belanja</span>
+      </button>
       <button onclick="openTransactionModal()" aria-label="Catat Pesanan Baru" class="flex flex-col items-center justify-center -mt-6 w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg border-4 border-light-surface shrink-0">
         <i class="fa-solid fa-plus text-base" aria-hidden="true"></i>
       </button>
@@ -1376,10 +1386,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button onclick="switchTab(&#39;laporan&#39;)" data-nav="laporan" class="nav-btn-mob flex flex-col items-center gap-1 px-1.5 py-1 rounded-md text-light-on-surface-variant">
         <i class="fa-solid fa-chart-column text-base" aria-hidden="true"></i>
         <span class="font-label text-label-sm">Laporan</span>
-      </button>
-      <button onclick="switchTab(&#39;pengaturan&#39;)" data-nav="pengaturan" class="nav-btn-mob flex flex-col items-center gap-1 px-1.5 py-1 rounded-md text-light-on-surface-variant">
-        <i class="fa-solid fa-gear text-base" aria-hidden="true"></i>
-        <span class="font-label text-label-sm">Setelan</span>
       </button>
     </nav>
   </div>
