@@ -1856,14 +1856,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- Pratinjau Kwitansi A4 -->
+        <!-- Pratinjau Kwitansi -->
         <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between">
-            <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Pratinjau Kertas A4 (Margin 1 cm Kanan &amp; Kiri)</p>
-            <span id="kw-mode-badge" class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-light-secondary-container text-light-primary">1 Kwitansi</span>
+          <div class="flex items-center justify-between gap-2">
+            <p id="kw-preview-title" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Pratinjau Kwitansi Satuan (Ukuran Menyesuaikan)</p>
+            <span id="kw-mode-badge" class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-light-secondary-container text-light-primary shrink-0">1 Kwitansi (Pas Konten)</span>
           </div>
           <div id="kw-preview-wrapper" class="bg-light-surface-container-low p-3 sm:p-4 rounded-lg border border-light-outline-variant/70 overflow-x-auto max-h-[655px] overflow-y-auto" data-stitch-vh="max-h-[655px]===max-h-[64vh]">
-            <div id="kw-preview-box" class="bg-white text-light-on-surface mx-auto border border-light-outline-variant shadow-sm" style="width:210mm;max-width:100%;padding:10mm;box-sizing:border-box;">
+            <div id="kw-preview-box" class="bg-white text-light-on-surface mx-auto border border-light-outline-variant shadow-sm" style="width:198mm;max-width:100%;padding:4mm;box-sizing:border-box;">
               <!-- Dirender dinamis oleh JavaScript -->
             </div>
           </div>
@@ -1879,8 +1879,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" onclick="printKwitansi()" class="px-4 py-2 rounded-md bg-info hover:opacity-90 text-on-info font-label text-label-md flex items-center gap-1.5">
             <i class="fa-solid fa-print" aria-hidden="true"></i> Cetak Langsung
           </button>
+          <button type="button" onclick="downloadKwitansiPNG()" class="px-4 py-2 rounded-md bg-light-secondary-container hover:bg-light-primary text-light-primary hover:text-light-on-primary font-label text-label-md flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-image" aria-hidden="true"></i> Download PNG
+          </button>
           <button type="button" onclick="downloadKwitansiPDF()" class="px-4 py-2 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-md flex items-center gap-1.5">
-            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download PDF A4
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> <span id="btn-kw-download-pdf-label">Download PDF</span>
           </button>
           <button type="button" onclick="shareKwitansiWA()" class="px-4 py-2 rounded-md bg-success hover:opacity-90 text-on-success font-label text-label-md flex items-center gap-1.5">
             <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Share WA
@@ -5961,7 +5964,7 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
       if (singleForm) singleForm.classList.toggle('hidden', kwPrintMode === 'diff4');
       if (diffPanel) diffPanel.classList.toggle('hidden', kwPrintMode !== 'diff4');
       if (badge) {
-        badge.innerText = kwPrintMode === 'single' ? '1 Kwitansi (A4)' : (kwPrintMode === 'same4' ? '4 Baris Sama (A4)' : '4 Baris Berbeda (A4)');
+        badge.innerText = kwPrintMode === 'single' ? '1 Kwitansi (Pas Konten)' : (kwPrintMode === 'same4' ? '4 Baris Sama (A4)' : '4 Baris Berbeda (A4)');
       }
       if (kwPrintMode === 'diff4') {
         initKwDiffSlotsIfEmpty();
@@ -6366,8 +6369,23 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
     }
 
     function renderKwitansiPreview() {
+      const isSingle = kwPrintMode === 'single';
       const box = document.getElementById('kw-preview-box');
-      if (box) box.innerHTML = buildKwitansiSheetHTML();
+      const titleEl = document.getElementById('kw-preview-title');
+      const pdfLabelEl = document.getElementById('btn-kw-download-pdf-label');
+      if (titleEl) {
+        titleEl.innerText = isSingle
+          ? 'Pratinjau Kwitansi Satuan (Ukuran Menyesuaikan)'
+          : 'Pratinjau Kertas A4 (Margin 1 cm Kanan & Kiri)';
+      }
+      if (pdfLabelEl) {
+        pdfLabelEl.innerText = isSingle ? 'Download PDF' : 'Download PDF A4';
+      }
+      if (box) {
+        box.style.width = isSingle ? '198mm' : '210mm';
+        box.style.padding = isSingle ? '4mm' : '10mm';
+        box.innerHTML = buildKwitansiSheetHTML();
+      }
     }
 
     function saveKwitansiRecord() {
@@ -6416,20 +6434,64 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
 
     function printKwitansi() {
       const html = buildKwitansiSheetHTML();
+      const isSingle = kwPrintMode === 'single';
       const win = window.open('', '_blank', 'width=860,height=900');
       if (!win) {
         showToast('Izinkan pop-up browser untuk mencetak kwitansi.', 'info');
         return;
       }
-      win.document.write(`<!DOCTYPE html><html><head><title>Cetak Kwitansi A4</title><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&family=Space+Mono:wght@700&display=swap" rel="stylesheet"><style>@page{size:A4 portrait;margin:10mm;}*{box-sizing:border-box;}body{margin:0;padding:0;background:#fff;width:190mm;}</style></head><body>${html}<script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>`);
+      const pageCss = isSingle
+        ? '@page{size:198mm auto;margin:4mm;}*{box-sizing:border-box;}body{margin:0;padding:0;background:#fff;width:190mm;}'
+        : '@page{size:A4 portrait;margin:10mm;}*{box-sizing:border-box;}body{margin:0;padding:0;background:#fff;width:190mm;}';
+      win.document.write(`<!DOCTYPE html><html><head><title>${isSingle ? 'Cetak Kwitansi' : 'Cetak Kwitansi A4'}</title><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&family=Space+Mono:wght@700&display=swap" rel="stylesheet"><style>${pageCss}</style></head><body>${html}<script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>`);
       win.document.close();
     }
 
-    async function buildKwitansiPDFBlob() {
+    function getKwitansiBaseFileName() {
       const no = kwPrintMode === 'diff4'
         ? `MultiBaris_${getTodayDate()}`
         : ((document.getElementById('kw-no') && document.getElementById('kw-no').value.trim()) || getTodayDate());
-      const fileName = `Kwitansi_A4_${no}.pdf`;
+      const prefix = kwPrintMode === 'single' ? 'Kwitansi' : 'Kwitansi_A4';
+      return `${prefix}_${no}`;
+    }
+
+    async function renderKwitansiCanvas(padMm) {
+      const container = document.createElement('div');
+      container.style.width = `${190 + padMm * 2}mm`;
+      container.style.padding = `${padMm}mm`;
+      container.style.background = '#ffffff';
+      container.style.boxSizing = 'border-box';
+      container.innerHTML = buildKwitansiSheetHTML();
+      return await renderHtmlElementToCanvas(container, `${190 + padMm * 2}mm`);
+    }
+
+    async function canvasToFitContentPdfBlob(canvas, contentWidthMm) {
+      const wMm = contentWidthMm || 198;
+      const hMm = Math.max(40, (canvas.height * wMm) / canvas.width);
+      const orientation = wMm > hMm ? 'landscape' : 'portrait';
+      let pdf;
+      if (window.jspdf && window.jspdf.jsPDF) {
+        pdf = new window.jspdf.jsPDF({ unit: 'mm', format: [wMm, hMm], orientation });
+      } else {
+        const dummy = document.createElement('div');
+        dummy.style.width = '1px';
+        dummy.style.height = '1px';
+        pdf = await html2pdf().set({ margin: 0, jsPDF: { unit: 'mm', format: [wMm, hMm], orientation } }).from(dummy).toPdf().get('pdf');
+      }
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      pdf.addImage(imgData, 'JPEG', 0, 0, pageW, pageH);
+      return pdf.output('blob');
+    }
+
+    async function buildKwitansiPDFBlob() {
+      const fileName = `${getKwitansiBaseFileName()}.pdf`;
+      if (kwPrintMode === 'single') {
+        const canvas = await renderKwitansiCanvas(4);
+        const pdfBlob = await canvasToFitContentPdfBlob(canvas, 198);
+        return { pdfBlob, fileName };
+      }
       const container = document.createElement('div');
       container.style.width = '190mm';
       container.style.background = '#ffffff';
@@ -6440,13 +6502,54 @@ _${appSettings.Nama_Instansi} (${appSettings.No_HP})_`;
       return { pdfBlob, fileName };
     }
 
+    async function buildKwitansiPNGBlob() {
+      const padMm = kwPrintMode === 'single' ? 4 : 8;
+      const canvas = await renderKwitansiCanvas(padMm);
+      const fileName = `${getKwitansiBaseFileName()}.png`;
+      const pngBlob = await new Promise((resolve, reject) => {
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('Gagal mengonversi kwitansi ke PNG.'));
+          }, 'image/png');
+        } else {
+          try {
+            const dataUrl = canvas.toDataURL('image/png');
+            const arr = dataUrl.split(',');
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) u8arr[n] = bstr.charCodeAt(n);
+            resolve(new Blob([u8arr], { type: 'image/png' }));
+          } catch (e) {
+            reject(e);
+          }
+        }
+      });
+      return { pngBlob, fileName };
+    }
+
+    async function downloadKwitansiPNG() {
+      setLoading(true, 'Menyiapkan gambar PNG kwitansi...');
+      try {
+        const { pngBlob, fileName } = await buildKwitansiPNGBlob();
+        setLoading(false);
+        triggerBlobDownload(pngBlob, fileName);
+        showToast('Kwitansi PNG berhasil diunduh!');
+      } catch (err) {
+        setLoading(false);
+        showToast('Gagal membuat PNG kwitansi: ' + (err && err.message ? err.message : 'Error'), 'error');
+      }
+    }
+
     async function downloadKwitansiPDF() {
-      setLoading(true, 'Menyiapkan PDF Kwitansi A4 (margin 1 cm)...');
+      const isSingle = kwPrintMode === 'single';
+      setLoading(true, isSingle ? 'Menyiapkan PDF Kwitansi (pas konten)...' : 'Menyiapkan PDF Kwitansi A4 (margin 1 cm)...');
       try {
         const { pdfBlob, fileName } = await buildKwitansiPDFBlob();
         setLoading(false);
         triggerBlobDownload(pdfBlob, fileName);
-        showToast('Kwitansi PDF A4 berhasil diunduh!');
+        showToast(isSingle ? 'Kwitansi PDF berhasil diunduh!' : 'Kwitansi PDF A4 berhasil diunduh!');
       } catch (err) {
         setLoading(false);
         showToast('Gagal membuat PDF kwitansi: ' + (err && err.message ? err.message : 'Error'), 'error');
