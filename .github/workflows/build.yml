@@ -1,49 +1,12 @@
-name: Build Windows Installer
-
-on:
-  workflow_dispatch:
-
-jobs:
-  build-tauri:
-    runs-on: windows-latest
-    steps:
-      - name: Ambil kode dari repositori
-        uses: actions/checkout@v4
-
-      - name: Siapkan Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Siapkan Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Siapkan folder web
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path dist
-          Get-ChildItem -Exclude dist,.github,.git | Copy-Item -Destination dist -Recurse -Force
-
-      - name: Inisialisasi Tauri Otomatis
+- name: Inisialisasi Tauri Otomatis
         shell: pwsh
         run: |
           npm init -y
           npm install --save-dev @tauri-apps/cli@latest
-          npx tauri init --app-name "AplikasiSaya" --window-title "Someone" --frontend-dist "../dist" --dev-url "http://localhost:8080" --before-dev-command "" --before-build-command "" --ci
-          
+          npx tauri init --app-name "AplikasiSaya" --window-title "Someone" --frontend-dist "../dist" --dev-url "http://localhost:8080" --ci
+
           $conf = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
           $conf.identifier = "com.someone.app"
           $conf.build.beforeBuildCommand = ""
           $conf.build.beforeDevCommand = ""
           $conf | ConvertTo-Json -Depth 10 | Set-Content src-tauri/tauri.conf.json
-
-      - name: Build Installer Windows
-        run: npx tauri build
-
-      - name: Simpan Hasil Installer
-        uses: actions/upload-artifact@v4
-        with:
-          name: Installer-Windows
-          path: |
-            src-tauri/target/release/bundle/msi/*.msi
-            src-tauri/target/release/bundle/nsis/*.exe
