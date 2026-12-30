@@ -20,14 +20,14 @@ jobs:
 
       - name: Siapkan folder web
         run: |
-          mkdir dist
-          Copy-Item -Path * -Destination dist -Exclude dist,.github -Recurse
+          New-Item -ItemType Directory -Force -Path dist
+          Get-ChildItem -Exclude dist,.github | Copy-Item -Destination dist -Recurse -Force
 
       - name: Inisialisasi Tauri Otomatis
         run: |
           npm init -y
           npm install --save-dev @tauri-apps/cli@latest
-          npx tauri init --app-name "Someone" --window-title "Someone" --frontend-dist "../dist" --dev-url "../dist" --ci
+          npx tauri init --app-name "AplikasiSaya" --window-title "Aplikasi Saya" --frontend-dist "../dist" --dev-url "http://localhost:8080" --identifier "com.aplikasi.saya" --ci
 
       - name: Build Installer Windows
         run: npx tauri build
