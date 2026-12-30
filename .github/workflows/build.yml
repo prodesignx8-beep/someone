@@ -27,7 +27,7 @@ jobs:
         run: |
           npm init -y
           npm install --save-dev @tauri-apps/cli@latest
-          npx tauri init --app-name "AplikasiSaya" --window-title "Someone" --frontend-dist "../dist" --dev-url "http://localhost:8080" --identifier "com.Someone" --ci
+          npx tauri init --app-name "Someone" --window-title "Someone" --frontend-dist "../dist" --dev-url "http://localhost:8080" --ci
 
       - name: Build Installer Windows
         run: npx tauri build
