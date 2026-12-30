@@ -1,0 +1,39 @@
+name: Build Windows Installer
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-tauri:
+    runs-on: windows-latest
+    steps:
+      - name: Ambil kode dari repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Siapkan Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Siapkan folder web
+        run: |
+          mkdir dist
+          Copy-Item -Path * -Destination dist -Exclude dist,.github -Recurse
+
+      - name: Inisialisasi Tauri Otomatis
+        run: |
+          npm init -y
+          npm install --save-dev @tauri-apps/cli@latest
+          npx tauri init --app-name "Someone" --window-title "Someone" --frontend-dist "../dist" --dev-url "../dist" --ci
+
+      - name: Build Installer Windows
+        run: npx tauri build
+
+      - name: Simpan Hasil Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Installer-Windows
+          path: src-tauri/target/release/bundle/msi/*.msi
