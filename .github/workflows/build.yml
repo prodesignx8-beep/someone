@@ -28,7 +28,7 @@ jobs:
           npm init -y
           npm install --save-dev @tauri-apps/cli@latest
           npx tauri init --app-name "AplikasiSaya" --window-title "Someone" --frontend-dist "../dist" --dev-url "http://localhost:8080" --ci
-          (Get-Content src-tauri/tauri.conf.json) -replace 'com.tauri.dev', 'com.Someone' -replace '"beforeBuildCommand": "npm run build",', '' | Set-Content src-tauri/tauri.conf.json
+          (Get-Content src-tauri/tauri.conf.json) -replace 'com.tauri.dev', 'com.Someone' -replace '"beforeBuildCommand": "",', '' | Set-Content src-tauri/tauri.conf.json
 
       - name: Build Installer Windows
         run: npx tauri build
